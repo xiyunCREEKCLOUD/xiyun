@@ -51,15 +51,7 @@
       "quickSearch": 1,
       "changeable": 1
     },
-   {
-      "key": "影视",
-      "name": "HG| 影视",
-      "type": 3,
-      "api": "./py/hgyx.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
+ {"key":"hgyx","name":"HG| 影视","type":3,"api":"https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/py/hgyx.py","searchable":1,"quickSearch":1,"filterable":1}
     {
       "key": "一起看.py",
       "name": "一起看 | 影视",
