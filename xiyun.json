@@ -52,19 +52,19 @@
       "changeable": 1
     },
    {
-      "key": "山楂",
-      "name": "山楂| 影视",
+      "key": "咸鱼影视",
+      "name": "咸鱼| 影视",
       "type": 3,
-      "api": "./py/1山楂影视.py",
+      "api": "./py/[影]咸鱼影视.py.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "4KVM.py",
-      "name": "4KVM | 影视",
+      "key": "剧迷.py",
+      "name": "剧迷 | 影视",
       "type": 3,
-      "api": "./py/4KVM.py",
+      "api": "./py/剧迷APP.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -114,7 +114,7 @@
     },
     {
       "key": "独播影视",
-      "name": "独播 • 影视",
+      "name": "独播  |  影视",
       "type": 3,
       "api": "csp_Duboku"
     },
