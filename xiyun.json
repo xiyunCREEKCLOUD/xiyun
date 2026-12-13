@@ -52,24 +52,33 @@
       "changeable": 1
     },
    {
-      "key": "咸鱼影视",
+      "key": "影视",
       "name": "咸鱼| 影视",
       "type": 3,
-      "api": "./py/[影]咸鱼影视.py.py",
+      "api": "./py/[影]咸鱼影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "剧迷.py",
-      "name": "剧迷 | 影视",
+      "key": "一起看.py",
+      "name": "一起看 | 影视",
       "type": 3,
-      "api": "./py/剧迷APP.py",
+      "api": "./py/一起看.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
-    {
+  {
+      "key": "西瓜1(1).py",
+      "name": "西瓜 | 影视",
+      "type": 3,
+      "api": "./py/西瓜1(1).py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+      {
       "key": "可可影视",
       "name": "可可 | 影视",
       "type": 3,
@@ -525,6 +534,16 @@
       "quickSearch": 1,
       "filterable": 1
     },
+     {
+      "key": "剧迷.py",
+      "name": "剧迷 | 免扫4K",
+      "type": 3,
+      "api": "./py/剧迷APP.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+
       {
       "key": "快映fox",
       "name": "快速播 | 免扫4K",
