@@ -51,6 +51,16 @@
       "quickSearch": 1,
       "changeable": 1
     },
+   {
+      "key": "HG",
+      "name": "HG | 影视",
+      "type": 3,
+      "api": "./py/hgys.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+
     {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
