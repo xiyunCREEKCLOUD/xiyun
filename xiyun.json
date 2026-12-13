@@ -51,25 +51,7 @@
       "quickSearch": 1,
       "changeable": 1
     },
-   {
-      "key": "一起看.py",
-      "name": "HG | 影视",
-      "type": 3,
-      "api": "./py/hgys.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
     {
-      "key": "一起看.py",
-      "name": "一起看 | 影视",
-      "type": 3,
-      "api": "./py/一起看.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-   {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
       "type": 3,
@@ -534,25 +516,7 @@
       "quickSearch": 1,
       "filterable": 1
     },
-     {
-      "key": "珀末.py",
-      "name": "珀末 | 免扫4K",
-      "type": 3,
-      "api": "./py/py_珀末4k.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
- {
-      "key": "波莫4K(1).py",
-      "name": "波莫  | 免扫4K",
-      "type": 3,
-      "api": "./py/波莫4K(1).py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-
+    
      {
       "key": "剧迷.py",
       "name": "剧迷 | 免扫4K",
