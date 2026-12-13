@@ -55,7 +55,7 @@
       "key": "影视",
       "name": "HG| 影视",
       "type": 3,
-      "api": "./py/hgyx (1).py",
+      "api": "./py/hgyx.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -69,13 +69,7 @@
       "quickSearch": 1,
       "filterable": 1
     },
-  {
-      "key": "影视iy",
-      "name": "影视| iy",
-      "type": 3,
-      "api": "./py/a9b8ced9c81a230f4239c7c6f4e4d3d3.py"
-    },
-  {
+   {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
       "type": 3,
