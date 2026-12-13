@@ -55,7 +55,7 @@
       "key": "影视",
       "name": "HG| 影视",
       "type": 3,
-      "api": "./py/hgyx.py",
+      "api": "./py/hgyx (1).py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -73,7 +73,7 @@
       "key": "影视iy",
       "name": "影视| iy",
       "type": 3,
-      "api": "./lib/a9b8ced9c81a230f4239c7c6f4e4d3d3.py"
+      "api": "./py/a9b8ced9c81a230f4239c7c6f4e4d3d3.py"
     },
   {
       "key": "西瓜1(1).py",
@@ -541,18 +541,6 @@
       "filterable": 1
     },
      {
-      "key": "分享1",
-      "name": "枫叶",
-      "type": 3,
-      "api": "./py/枫叶.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "playable": 1
-    },
-
-     {
       "key": "剧迷.py",
       "name": "剧迷 | 免扫4K",
       "type": 3,
@@ -561,18 +549,7 @@
       "quickSearch": 1,
       "filterable": 1
     },
-     {
-  "key": "新剧吧get",
-  "name": "新剧 | 免扫4K",
-  "type": 3,
-  "api": "csp_AppGet",
-  "ext": {
-    "host": "https://appto2-1316376600.cos.ap-beijing.myqcloud.com/appto.txt",
-    "key": "685bf108bc47b67d",
-     "ua":"okhttp/3.14.9"
-  }
-},
-      {
+           {
       "key": "快映fox",
       "name": "快速播 | 免扫4K",
       "type": 3,
