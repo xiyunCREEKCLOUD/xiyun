@@ -51,11 +51,21 @@
       "quickSearch": 1,
       "changeable": 1
     },
+  {
+      "key": "尊享兔",
+      "name": "尊享兔| 影视",
+      "type": 3,
+      "api": "./lib/VIP兔py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+
    {
       "key": "1.py",
-      "name": "hg | 影视",
+      "name": "OK| 影视",
       "type": 3,
-      "api": "./lib/HGTY.py",
+      "api": "./lib/FreeOK.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -73,7 +83,7 @@
       "key": "可可影视",
       "name": "可可 | 影视",
       "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/可可影视.py",
+      "api": "./lib/可可影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -516,6 +526,25 @@
       },
       "timeout": 60
     },
+   {
+      "key": "珀末.py",
+      "name": "珀末 | 免扫4K",
+      "type": 3,
+      "api": "./py/py_珀末4k.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+ {
+      "key": "波莫4K(1).py",
+      "name": "波莫  | 免扫4K",
+      "type": 3,
+      "api": "./py/波莫4K(1).py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+
       {
       "key": "河豚影视",
       "name": "胖豚 | 免扫4K",
