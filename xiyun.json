@@ -46,7 +46,7 @@
       "key": "猎手.py",
       "name": "猎手 | 影视",
       "type": 3,
-      "api": "./py/猎手.py",
+      "api": "./lib/猎手.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
