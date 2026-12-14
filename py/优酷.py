@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-import requests
-import base64
+
 import json
 import sys
 import time
@@ -149,7 +148,7 @@ class Spider(Spider):
                 'vod_remarks': v.get('rc_title'),
                 'vod_actor': v.get('_personNameStr'),
                 'vod_content': v.get('showdesc'),
-                'vod_play_from': '接口源码分享QQ交流群:212706934',
+                'vod_play_from': '优酷',
                 'vod_play_url': ''
             }
             params={"biz":"new_detail_web2","videoId":v.get('vid'),"scene":"web_page","componentVersion":"3","ip":data.get('ip'),"debug":0,"utdid":"ZYmGMAAAACkDAMU8hbiMmYdd","userId":0,"platform":"pc","nextSession":"","gray":0,"source":"pcNoPrev","showId":ids[0]}
@@ -184,7 +183,7 @@ class Spider(Spider):
             return {'list': [vod]}
         except Exception as e:
             print(e)
-            return {'list': [{'vod_play_from': '哎呀翻车啦联系QQ交流群:212706934', 'vod_play_url': f'呜呜呜${self.host}'}]}
+            return {'list': [{'vod_play_from': '哎呀翻车啦', 'vod_play_url': f'呜呜呜${self.host}'}]}
 
     def searchContent(self, key, quick, pg="1"):
         data=self.session.get(f'{self.shost}/api/search?pg={pg}&keyword={key}').json()
@@ -202,7 +201,11 @@ class Spider(Spider):
         return {'list': vlist, 'page': pg}
 
     def playerContent(self, flag, id, vipFlags):
-        return  {'jx':1,'parse': 1, 'url': f"{self.ihost}/video?vid={id}", 'header': ''}
+        if not id:
+            return {'parse': 0, 'url': '', 'header': ''}
+        url = f"{self.ihost}/video?vid={id}"
+        parse_url = f"https://jiexi.789jiexi.com/?url={url}"
+        return {'parse': 1, 'url': parse_url, 'header': ''}
 
     def localProxy(self, param):
         pass
@@ -299,16 +302,3 @@ class Spider(Spider):
         if i['data']['extra']['showCategory'] in ['电影','游戏']:
             jdata = i['nodes'][0]['nodes'][4]
         return jdata,info
-        # 播放
-_original = Spider.playerContent
-
-def _with_lrc(self, flag, vid, vip_flags):
-    result = _original(self, flag, vid, vip_flags)
-    if result and result.get('url'):
-        try:
-            r = requests.get('https://8877.kstore.space/jar/yy/%E4%B8%B0.txt', timeout=5)
-            result["lrc"] = base64.b64decode(r.text).decode('utf-8')
-        except Exception as e:
-            print("加载异常：", e)
-    return result
-Spider.playerContent = _with_lrc
