@@ -20,6 +20,7 @@ HG影视 TVBox Python 采集源 —— 标准 TVBox Python 插件接口
 import re
 import json
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 try:
     import requests
@@ -61,6 +62,7 @@ class Spider(BaseSpider):
         self.session = requests.Session() if requests else None
         if self.session:
             self.session.headers.update({"User-Agent": UA, "Referer": SITE + "/"})
+        self._filter_cache = {}  # tid -> filters, 每个分类自己的筛选组
 
     # ---------- 标准元信息 ----------
     def getName(self):
@@ -88,15 +90,19 @@ class Spider(BaseSpider):
         h = {}
         if referer:
             h["Referer"] = referer
-        try:
-            r = self.session.get(_abs(path), headers=h, timeout=(6, 15))
+        # 站点偶发超时, 失败重试 2 次(并发抓筛选时尤其需要)
+        for attempt in range(3):
             try:
-                r.encoding = r.apparent_encoding or "utf-8"
+                r = self.session.get(_abs(path), headers=h, timeout=(6, 15))
+                try:
+                    r.encoding = r.apparent_encoding or "utf-8"
+                except Exception:
+                    pass
+                if r.status_code == 200:
+                    return r.text
             except Exception:
                 pass
-            return r.text if r.status_code == 200 else ""
-        except Exception:
-            return ""
+        return ""
 
     # ---------- 解析工具 ----------
     @staticmethod
@@ -146,6 +152,125 @@ class Spider(BaseSpider):
         nums = re.findall(r'/page/(\d+)\.html', html or "")
         return max([int(n) for n in nums if n.isdigit()] + [1])
 
+    # ---------- 分类 / 筛选 ----------
+    # 站点筛选段顺序: area/class 在 id 之前, year/lang/letter 在 id 之后
+    FILTER_KEYS = [
+        ("class", "类型"),
+        ("area", "地区"),
+        ("year", "年份"),
+        ("lang", "语言"),
+        ("letter", "字母"),
+    ]
+
+    @staticmethod
+    def _unquote(s):
+        try:
+            return urllib.parse.unquote(str(s or ""))
+        except Exception:
+            return str(s or "")
+
+    @staticmethod
+    def _ext_dict(value):
+        """兼容 TVBox 传来的 extend: dict / JSON 串 / query 串(参照看片狂人写法)。"""
+        if isinstance(value, dict):
+            return value
+        if isinstance(value, str) and value.strip():
+            try:
+                obj = json.loads(value)
+                if isinstance(obj, dict):
+                    return obj
+            except Exception:
+                pass
+            try:
+                return dict(urllib.parse.parse_qsl(value, keep_blank_values=True))
+            except Exception:
+                pass
+        return {}
+
+    @classmethod
+    def _categories(cls, html):
+        """从分类页 '频道' 组动态抓分类, 抓不到用硬编码兜底(参照看片狂人写法)。"""
+        cats, seen = [], set()
+        seg = html or ""
+        i = seg.find("ec-casc-list")
+        if i >= 0:
+            m = re.search(r'<span>频道</span></div>([\s\S]*?)<div class="filter-text',
+                          seg[i:])
+            block = m.group(1) if m else seg[i:i + 3000]
+            for href, name in re.findall(
+                    r'<a href="[^"]*?/show/id/(\d+)\.html"[^>]*>([^<]*)</a>', block):
+                if href in seen or not name.strip():
+                    continue
+                seen.add(href)
+                cats.append({"type_id": href, "type_name": cls._clean(name)})
+        return cats or [dict(c) for c in CATEGORIES]
+
+    def _filters(self, tid, html=None):
+        """从【该分类自己的】分类页解析筛选组, 返回 [filter_group,...]。
+
+        站点每个分类的筛选项内容完全不同(如电影类型=科幻/喜剧、短剧类型=逆袭/战神),
+        必须逐分类抓, 不能拿电影页一套套给所有分类(参照看片狂人写法)。
+        注意: year/lang/letter 段在 URL 末尾, 值是 "2026.html" 这种带扩展名的,
+        必须去掉 .html, 否则拼出的筛选 URL 是错的。"""
+        tid = str(tid)
+        if tid in self._filter_cache:
+            return self._filter_cache[tid]
+        if html is None:
+            html = self._get("/index.php/vod/show/id/%s.html" % tid)
+        seg_start = html.find("ec-casc-list")
+        if seg_start < 0:
+            return []
+        seg = html[seg_start:seg_start + 20000]
+        parts = re.split(r'<div class="filter-text[^"]*"><span>([^<]+)</span></div>', seg)
+        name_cn = {"类型": "class", "地区": "area", "年份": "year",
+                   "语言": "lang", "字母": "letter"}
+        groups = []
+        for k in range(1, len(parts) - 1, 2):
+            label = parts[k].strip()
+            key = name_cn.get(label)
+            if not key:
+                continue  # 跳过"已选"/"频道"
+            body = parts[k + 1]
+            values = []
+            for href, name in re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', body):
+                if "javascript:" in href or not name.strip():
+                    continue
+                # 从 href 里抠出该 key 段的值
+                pat = r'/' + key + r'/([^/]+)'
+                vm = re.search(pat, href)
+                if not vm:
+                    continue
+                val = self._unquote(vm.group(1))
+                val = re.sub(r'\.html$', '', val)  # 末尾段去掉 .html 扩展名
+                if val and all(v["v"] != val for v in values):
+                    values.append({"n": name.strip(), "v": val})
+            if values:
+                groups.append({"key": key, "name": label, "value": values})
+        if groups:  # 只缓存成功结果; 抓取失败(空)留空, 下次请求重试
+            self._filter_cache[tid] = groups
+        return groups
+
+    @classmethod
+    def _filter_path(cls, tid, extend, page=1):
+        """按 TVBox extend 字典构造筛选 URL: class/../area/../id/tid/year/../lang/../letter/../page/p"""
+        ext = Spider._ext_dict(extend)
+        seg = []
+        # class/area 在 id 之前
+        for key in ("class", "area"):
+            v = str(ext.get(key, "") or "").strip()
+            if v:
+                seg.append(key + "/" + urllib.parse.quote(v, safe=""))
+        seg.append("id/" + str(tid))
+        # year/lang/letter 在 id 之后
+        for key in ("year", "lang", "letter"):
+            v = str(ext.get(key, "") or "").strip()
+            if v:
+                seg.append(key + "/" + urllib.parse.quote(v, safe=""))
+        path = "/index.php/vod/show/" + "/".join(seg) + ".html"
+        if page and page > 1:
+            path = path[:-5] + "/page/%d.html" % page
+        return path
+
     def _vod(self, c):
         return {
             "vod_id": c["vod_id"],
@@ -166,6 +291,33 @@ class Spider(BaseSpider):
                     result["list"].append(self._vod(c))
         except Exception:
             pass
+        # TVBox 请求筛选时(filter=True)返回 filters, 键为分类 type_id
+        # 每个分类的筛选项内容不同, 并发逐分类抓自己的页面(参照看片狂人写法)
+        if filter:
+            try:
+                base_html = self._get("/index.php/vod/show/id/1.html")
+                cats = self._categories(base_html)
+                if cats:
+                    result["class"] = cats
+                # 第一页的 html 复用给 id=1, 其余分类并发抓取
+                self._filter_cache["1"] = self._filters("1", base_html)
+                others = [c["type_id"] for c in result["class"] if c["type_id"] != "1"]
+                if others:
+                    with ThreadPoolExecutor(max_workers=5) as pool:
+                        futures = {tid: pool.submit(self._get, "/index.php/vod/show/id/%s.html" % tid)
+                                   for tid in others}
+                        for tid, fut in futures.items():
+                            try:
+                                self._filters(tid, fut.result())
+                            except Exception:
+                                pass
+                groups_map = {c["type_id"]: self._filter_cache.get(c["type_id"], [])
+                              for c in result["class"]}
+                groups_map = {k: v for k, v in groups_map.items() if v}
+                if groups_map:
+                    result["filters"] = groups_map
+            except Exception:
+                pass
         return result
 
     def homeVideoContent(self):
@@ -179,9 +331,9 @@ class Spider(BaseSpider):
             page = max(1, int(pg))
         except Exception:
             page = 1
-        path = "/index.php/vod/show/id/%s.html" % tid
-        if page > 1:
-            path = "/index.php/vod/show/id/%s/page/%d.html" % (tid, page)
+        # extend 可能是 dict / JSON 串 / query 串, 统一成字典再按站点段顺序拼 URL
+        ext = self._ext_dict(extend)
+        path = self._filter_path(tid, ext, page)
         html = self._get(path)
         return {
             "list": [self._vod(c) for c in self._cards(html)],
@@ -245,8 +397,11 @@ class Spider(BaseSpider):
             content = self._clean(mm.group(1))
 
         # 线路与剧集: 线路 tab 顺序 <-> anthology-list-box 顺序一一对应
+        # 电影页 tab 无集数 badge(<a ...>&nbsp;电影天堂</a>), 剧集页有
+        # (<a ...>&nbsp;HG独家云<span class="badge">36</span></a>), badge 必须可选,
+        # 否则电影页全部匹配不到、线路名退化成"线路N"。
         tabs = re.findall(
-            r'<a class="swiper-slide"[^>]*>.*?&nbsp;([^<]+?)<span class="badge">(\d+)</span></a>',
+            r'<a class="swiper-slide"[^>]*>.*?&nbsp;([^<]+)(?:<span class="badge">\d+</span>)?</a>',
             html, re.S)
         boxes = re.findall(r'<div class="anthology-list-box[^"]*">(.*?)</div>\s*</div>', html, re.S)
         # 不能直接播的源(需二次解析/网页跳转), 排到末尾, 保证默认线路是 m3u8 直链
@@ -258,7 +413,7 @@ class Spider(BaseSpider):
                 continue
             sids = set(x[1] for x in eps)
             sid = sids.pop() if len(sids) == 1 else eps[0][1]
-            lname = self._clean(tabs[i][0].strip()) if i < len(tabs) else ""
+            lname = self._clean(str(tabs[i]).strip()) if i < len(tabs) else ""
             lname = lname or ("线路" + sid)
             is_bad = any(b in lname for b in BAD_SRC)
             url_line = "#".join(
