@@ -1,5 +1,5 @@
 {
-  "spider": "./xiyun.jar",
+  "spider": "./xiyun1214.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -51,16 +51,6 @@
       "quickSearch": 1,
       "changeable": 1
     },
-   {
-      "key": "HG",
-      "name": "HG | 影视",
-      "type": 3,
-      "api": "./py/hgys.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-
     {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
@@ -536,17 +526,29 @@
       "quickSearch": 1,
       "filterable": 1
     },
-           {
-      "key": "快映fox",
-      "name": "快速播 | 免扫4K",
+      {
+      "key": "一起看影视",
+      "name": "一起看 | 免扫4K",
       "type": 3,
-      "api": "csp_AppFox",
+      "api": "csp_AppYQK",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 0,
-      "ext": "./lib/ky4kbgq7b273.json"
+      "filterable": 0
     },
     {
+      "key": "极影",
+      "name": "极限 | 免扫4K",
+      "type": 3,
+      "api": "./lib/极影.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "playable": 1,
+      "ext": "http://cmsyun2.qijiyun.vip/api.php/app/"
+    },
+
+     {
       "key": "一起影视",
       "name": "一起  | 免扫4K",
       "type": 3,
