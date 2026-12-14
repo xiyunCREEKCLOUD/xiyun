@@ -43,17 +43,6 @@
       }
     },
     {
-      "key": "开心影院.py",
-      "name": "开心影院 | 影视",
-      "type": 3,
-      "api": "./lib/开心影院.py",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-    {
       "key": "猎手.py",
       "name": "猎手 | 影视",
       "type": 3,
