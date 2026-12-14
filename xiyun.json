@@ -43,10 +43,10 @@
       }
     },
     {
-      "key": "南瓜JS",
-      "name": "南瓜 | 影视",
+      "key": "猎手.py",
+      "name": "猎手 | 影视",
       "type": 3,
-      "api": "./py/南瓜影视.js",
+      "api": "./py/猎手.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
@@ -62,6 +62,18 @@
       "quickSearch": 1,
       "changeable": 1
     },
+  {
+      "key": "南瓜JS",
+      "name": "南瓜 | 影视",
+      "type": 3,
+      "api": "./py/南瓜影视.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
 {
       "key": "4K影院",
       "name": "4K影院 | 影视",
