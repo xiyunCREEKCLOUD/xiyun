@@ -1,5 +1,5 @@
 {
-  "spider": "./xiyun1214.jar",
+  "spider": "./iyun12141507.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
   "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/Creek Cloud_3507485b5e251.png",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -41,6 +41,16 @@
       "ext": {
         "url": "http://v.rbotv.cn"
       }
+    },
+  {
+      "key": "cy_moviehunter",
+      "name": "电影猎手| 影视",
+      "type": 3,
+      "api": "csp_MovieHunter",
+      "group": "影视",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
     },
   {
       "key": "南瓜JS",
