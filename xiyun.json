@@ -1,12 +1,12 @@
 {
   "spider": "./xiyun1214.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
-  "logo": "https://pic7.fukit.cn/autoupload/gE6Y0Af2tjXBCNig6CtNDI12_FRYNb81z6UPhMWD8iI/20251224/dJkT/1080X1080/logo.jpg/webp",
+  "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/Creek Cloud_3507485b5e251.png",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
     {
       "key": "豆瓣",
-      "name": "豆瓣 | 首页",
+      "name": "豆瓣 | 首页防失联1139944964",
       "type": 3,
       "api": "csp_Douban",
       "searchable": 0
@@ -42,6 +42,17 @@
         "url": "http://v.rbotv.cn"
       }
     },
+  {
+      "key": "南瓜JS",
+      "name": "南瓜 | 影视",
+      "type": 3,
+      "api": "./py/南瓜影视.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
     {
       "key": "八戒影视",
       "name": "八戒 | 影视",
@@ -51,25 +62,48 @@
       "quickSearch": 1,
       "changeable": 1
     },
-  {
-      "key": "尊享兔",
-      "name": "尊享兔| 影视",
+{
+      "key": "独播库.py",
+      "name": "独播库 | 影视",
       "type": 3,
-      "api": "./lib/VIP兔py",
+      "api": "./py/独播.py",
       "searchable": 1,
+      "changeable": 1,
       "quickSearch": 1,
-      "filterable": 1
+      "filterable": 1,
+      "playerType": 2
     },
 
-   {
-      "key": "1.py",
-      "name": "OK| 影视",
+{
+      "key": "柠檬",
+      "name": "青柠檬| 影视",
       "type": 3,
-      "api": "./lib/FreeOK.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "api": "csp_Nmvod",
+      "playerType": 2,
+      "jar": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png;md5;939FFBC2941A28CA533F2653FA4B449E",
+      "ext": "7lj763gg402i7942503g839jg74h8h88highi40799jh6i6k454419l0l5184k0g549h0kg2i01i838i2h42g891lgg1"
     },
+    {
+      "key": "Cat_荐片",
+      "name": "荐片| 影视",
+      "type": 3,
+      "api": "./js/jianpian_open.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "类型": "影视"
+    },
+    {
+            "key": "cat_优夏网",
+            "name": "优夏| 影视",
+            "type": 3,
+            "api": "./js/优夏.js",
+            "style": {
+                "type": "rect",
+                "ratio": 1
+            },
+            "changeable": 1
+        },
     {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
@@ -88,14 +122,16 @@
       "quickSearch": 1,
       "filterable": 1
     },
-    {
-      "key": "FreeOK",
-      "name": "OK通 | 影视",
+  {
+      "key": "cat_永乐网",
+      "name": "永乐| 影视",
       "type": 3,
-      "api": "./lib/FreeOK.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "api": "./js/永乐视频.js",
+      "style": {
+        "type": "rect",
+        "ratio": 1
+      },
+      "changeable": 1
     },
    {
       "key": "看剧",
@@ -535,6 +571,20 @@
       "quickSearch": 1,
       "filterable": 1
     },
+{
+      "key": "新剧吧",
+      "name": "新剧吧| 免扫4K",
+      "type": 3,
+      "api": "csp_AppGet",
+      "searchable": 1,
+      "changeable": 1,
+      "ext": {
+        "url": "https://appto2-1316376600.cos.ap-beijing.myqcloud.com/appto.txt",
+        "dataKey": "685bf108bc47b67d",
+        "dataIv": "685bf108bc47b67d"
+      }
+    },
+
  {
       "key": "波莫4K(1).py",
       "name": "波莫  | 免扫4K",
