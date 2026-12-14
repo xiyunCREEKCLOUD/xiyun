@@ -51,6 +51,15 @@
       "quickSearch": 1,
       "changeable": 1
     },
+   {
+      "key": "1.py",
+      "name": "hg | 影视",
+      "type": 3,
+      "api": "./lib/HGTY.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
     {
       "key": "西瓜1(1).py",
       "name": "西瓜 | 影视",
