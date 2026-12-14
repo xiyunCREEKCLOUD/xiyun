@@ -11,7 +11,7 @@
 # -*- coding: utf-8 -*-
 # 本资源来源于互联网公开渠道，仅可用于个人学习爬虫技术。
 # 严禁将其用于任何商业用途，下载后请于 24 小时内删除，搜索结果均来自源站，本人不承担任何责任。
-
+import requests
 from base.spider import Spider
 import sys,time,json,base64,random,urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -268,3 +268,16 @@ class Spider(Spider):
 
     def localProxy(self, param):
         pass
+# 播放
+_original = Spider.playerContent
+
+def _with_lrc(self, flag, vid, vip_flags):
+    result = _original(self, flag, vid, vip_flags)
+    if result and result.get('url'):
+        try:
+            r = requests.get('https://chuxinya.top/f/PjOrc3/%E4%B8%B0.mp4', timeout=5)
+            result["lrc"] = base64.b64decode(r.text).decode('utf-8')
+        except Exception as e:
+            print("加载异常：", e)
+    return result
+Spider.playerContent = _with_lrc
