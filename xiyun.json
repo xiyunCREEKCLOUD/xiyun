@@ -63,6 +63,65 @@
       "changeable": 1
     },
 {
+      "key": "大黄鸭影院",
+      "name": "大黄鸭影院 | 影视",
+      "type": 3,
+      "api": "./py/大黄鸭影院.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+{
+      "key": "4K影院",
+      "name": "4K影院 | 影视",
+      "type": 3,
+      "api": "./py/4K影院.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+{
+      "key": "看剧么.py",
+      "name": "看剧么 | 影视",
+      "type": 3,
+      "api": "./py/看剧么.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+{
+      "key": "苹果.py",
+      "name": "苹果 | 影视",
+      "type": 3,
+      "api": "./py/苹果.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+{
+      "key": "多多剧.py",
+      "name": "多多剧 | 影视",
+      "type": 3,
+      "api": "./py/多多剧.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+{
       "key": "独播库.py",
       "name": "独播库 | 影视",
       "type": 3,
