@@ -630,20 +630,6 @@
       "quickSearch": 1,
       "filterable": 1
     },
-{
-      "key": "新剧吧",
-      "name": "新剧吧| 免扫4K",
-      "type": 3,
-      "api": "csp_AppGet",
-      "searchable": 1,
-      "changeable": 1,
-      "ext": {
-        "url": "https://appto2-1316376600.cos.ap-beijing.myqcloud.com/appto.txt",
-        "dataKey": "685bf108bc47b67d",
-        "dataIv": "685bf108bc47b67d"
-      }
-    },
-
  {
       "key": "波莫4K(1).py",
       "name": "波莫  | 免扫4K",
