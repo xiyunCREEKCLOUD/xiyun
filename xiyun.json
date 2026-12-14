@@ -65,10 +65,10 @@
       "playerType": 2
     },
   {
-      "key": "开心影院.py",
-      "name": "开心 | 影视",
+      "key": "看片狂人.py",
+      "name": "狂人 | 影视",
       "type": 3,
-      "api": "./py/开心影院.py",
+      "api": "./py/看片狂人.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
