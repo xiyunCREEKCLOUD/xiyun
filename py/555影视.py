@@ -158,8 +158,9 @@ class Spider(_BaseSpider):
         self._page_urls = {}
         self._blocked = {}
         self._lock = threading.RLock()
+        # 走系统代理（若播放器/系统配置了）；无代理环境等同直连，不影响。
         self._opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({}),
+            urllib.request.ProxyHandler(),
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def getName(self):
@@ -193,6 +194,20 @@ class Spider(_BaseSpider):
                    "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
                    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
                    "Accept-Encoding": "gzip, deflate"}
+        # 优先使用播放器内置 fetch：它与浏览器走同一网络栈，能访问需要系统
+        # 代理/白名单的站点；urllib 裸连在部分环境会失败导致列表与详情全空。
+        base_fetch = getattr(self, "fetch", None)
+        if callable(base_fetch):
+            for call in (lambda: base_fetch(url, headers), lambda: base_fetch(url)):
+                try:
+                    result = call()
+                    if isinstance(result, bytes):
+                        result = result.decode("utf-8", "replace")
+                    if isinstance(result, str) and result.strip():
+                        return result
+                except Exception as error:
+                    self._note("播放器fetch: " + str(error))
+                    continue
         request = urllib.request.Request(url, headers=headers)
         with self._opener.open(request, timeout=TIMEOUT) as response:
             raw = response.read(12 * 1024 * 1024)
