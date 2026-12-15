@@ -36,10 +36,11 @@ SITE_NAME = "咸鱼影视"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 TIMEOUT = 12
 
-# 一级导航分类（与站点首页 chips 一致，不含“全部”）
+# 一级导航分类（与站点首页 chips 完全一致，含“全部”）
 CATEGORIES = [
-    ("kids", "儿童专区"), ("1", "电影片"), ("2", "连续剧"), ("3", "综艺片"),
-    ("4", "动漫片"), ("35", "电影解说"), ("36", "体育"), ("46", "短剧剧场"),
+    ("0", "全部"), ("kids", "儿童专区"), ("1", "电影片"), ("2", "连续剧"),
+    ("3", "综艺片"), ("4", "动漫片"), ("35", "电影解说"), ("36", "体育"),
+    ("46", "短剧剧场"),
 ]
 
 
@@ -360,7 +361,9 @@ class Spider(_BaseSpider):
                 if "chip" not in cls.split():
                     continue
                 tid = None
-                if "kids.php" in href:
+                if re.fullmatch(r"/", href):
+                    tid = "0"
+                elif "kids.php" in href:
                     tid = "kids"
                 else:
                     match = re.fullmatch(r"/list/(\d+)/?\.?.*", href)
@@ -415,7 +418,7 @@ class Spider(_BaseSpider):
                 groups = {}
                 with ThreadPoolExecutor(max_workers=4) as pool:
                     jobs = [(cat["type_id"], pool.submit(self._filters, cat["type_id"]))
-                            for cat in result["class"]]
+                            for cat in result["class"] if cat["type_id"] not in ("0", "kids")]
                     for tid, job in jobs:
                         try:
                             values = job.result()
@@ -471,6 +474,13 @@ class Spider(_BaseSpider):
         tid = str(tid)
         if tid.startswith("t_"):
             tid = tid[2:]
+        if tid == "0":
+            try:
+                root = self._home()
+                return self._page_result(self._items(root), page, 1)
+            except Exception as error:
+                self._note(error)
+                return self._page_result([], page)
         if tid == "kids":
             try:
                 url = "/kids.php" + ("?pg={}".format(page) if page > 1 else "")
