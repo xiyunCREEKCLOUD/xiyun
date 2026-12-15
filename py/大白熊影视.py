@@ -1942,7 +1942,7 @@ class Spider(BaseSpider):
                 nid = n.group(1) if n else (href.rstrip("/").split("-")[-1].split(".")[0])
                 if not name or not nid:
                     continue
-                eps.append("$%s@%s" % (name, "/vodplay/%s-%s-%s.html" % (vid, sid, nid)))
+                eps.append("%s$%s" % (name, "/vodplay/%s-%s-%s.html" % (vid, sid, nid)))
             if eps:
                 btn = soup.select_one('[data-line="%s"]' % sid)
                 lname = btn.get("title") or (btn.get_text(strip=True) if btn else ("线路" + str(sid)))
