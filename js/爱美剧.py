@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 爱美剧 · TVBox Python 源
-网站：https://amj9.com.cn
-支持：首页、分类、网站筛选、搜索、详情、资源列表。
-仅用标准库 + BeautifulSoup；页面为服务端渲染的展示站，播放走嗅探。
+网站：https://www.myooni.com
+支持：首页、分类、筛选、搜索、详情、资源列表、选集、播放直链解析。
+仅用标准库 + BeautifulSoup；页面为服务端渲染。
 """
 
 import gzip
@@ -28,25 +28,53 @@ except ImportError:
     class BaseSpider(object):
         pass
 
-SITE = "https://www.amj9.com.cn"
+SITE = "https://www.myooni.com"
 UA = "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
 TIMEOUT = 12
 
-# 分类：id 对应站点栏目路径
+# 分类：id 对应站点栏目 /mj/<tid>.html
 CATEGORIES = [
-    ("drama", "美剧精选"),
-    ("short", "短剧速看"),
-    ("anime", "动漫番剧"),
-    ("variety", "热门综艺"),
-    ("movie", "高分电影"),
+    ("1", "最新美剧"),
+    ("2", "美国电影"),
+    ("3", "美国综艺"),
+    ("4", "美国动漫"),
 ]
 
-# 页面内 data-meta 形如「悬疑 / 犯罪 · 全10集 · 2025」，据此生成网站筛选
+# 筛选维度（站点走 search.php?searchtype=5&tid=..&area/year/letter/order）
 FILTER_DEFS = [
-    ("by", "排序", ["default", "score", "year"], ["默认", "评分", "年份"]),
-    ("year", "年份", ["2025", "2024", "2023"], ["2025", "2024", "2023"]),
-    ("area", "地区", ["美剧", "国产", "日韩", "欧美"], ["美剧", "国产", "日韩", "欧美"]),
+    ("area", "地区", "按地区", [
+        ("", "全部"), ("法国", "法国"), ("美国", "美国"), ("英国", "英国"),
+        ("西班牙", "西班牙"), ("印度", "印度"), ("加拿大", "加拿大"),
+        ("俄罗斯", "俄罗斯"), ("澳大利亚", "澳大利亚"), ("巴西", "巴西"),
+        ("德国", "德国"), ("意大利", "意大利"), ("日本", "日本"),
+        ("韩国", "韩国"), ("中国", "中国"), ("其他", "其他"),
+    ]),
+    ("year", "年份", "按年份", [
+        ("", "全部"), ("2026", "2026"), ("2025", "2025"), ("2024", "2024"),
+        ("2023", "2023"), ("2022", "2022"), ("2021", "2021"), ("2020", "2020"),
+        ("2019", "2019"), ("2018", "2018"), ("2017", "2017"), ("2016", "2016"),
+        ("2015", "2015"),
+    ]),
+    ("letter", "字母", "按字母", [
+        ("", "全部")] + [(c, c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]),
+    ("order", "排序", "排序", [
+        ("", "默认"), ("time", "按时间"), ("hit", "按人气"), ("commend", "按推荐")]),
 ]
+
+# 屏蔽关键词：标题或备注命中即在首页/分类/筛选/搜索/详情中隐藏。
+# 需要增删词直接改下面列表即可。
+BLOCK_WORDS = [
+    "伦理", "福利", "乱伦", "成人", "色情", "情色",
+]
+
+
+def _blocked(*texts):
+    """任一文本命中屏蔽词返回 True。"""
+    blob = " ".join(str(t or "") for t in texts)
+    for word in BLOCK_WORDS:
+        if word and word in blob:
+            return True
+    return False
 
 
 def _https(url):
@@ -62,9 +90,28 @@ def _text(node):
     return node.get_text(" ", strip=True) if node is not None else ""
 
 
+def _page_count(html):
+    """从翻页区提取尾页页码。"""
+    if not html:
+        return 1
+    if not BeautifulSoup:
+        m = re.search(r'href="[^"]*(?:page=(\d+)|-(\d+)\.html)[^"]*"[^>]*>\s*尾页', html)
+        if m:
+            return max(1, int(m.group(1) or m.group(2)))
+        return 1
+    soup = BeautifulSoup(html, "html.parser")
+    for a in soup.select("ul.stui-page a"):
+        if "尾页" in a.get_text():
+            href = a.get("href") or ""
+            m = re.search(r"page=(\d+)", href) or re.search(r"-(\d+)\.html", href)
+            if m:
+                return max(1, int(m.group(1)))
+    return 1
+
+
 class Spider(BaseSpider):
 
-    VERSION = "爱美剧 v3.0"
+    VERSION = "爱美剧 v4.0"
 
     def __init__(self):
         if BaseSpider is not object:
@@ -163,115 +210,137 @@ class Spider(BaseSpider):
     # ---------- 解析 ----------
 
     def _cards(self, html):
-        """解析 article.poster-card：详情链接 /v/<id>.html。"""
+        """解析 li.stui-vodlist__item：详情链接 /meiju/<id>.html。"""
         if not BeautifulSoup:
             return []
         soup = BeautifulSoup(html or "", "html.parser")
         items, seen = [], set()
-        for card in soup.select("article.poster-card"):
-            link = card.select_one("h3.poster-title a[href]")
+        for card in soup.select("li.stui-vodlist__item"):
+            thumb = card.select_one("a.stui-vodlist__thumb[href]")
+            title = card.select_one("h4.stui-vodlist__title a[href]")
+            link = title or thumb
             if not link:
                 continue
-            match = re.search(r"/v/(\d+)\.html", link.get("href") or "")
+            match = re.search(r"/meiju/(\d+)\.html", link.get("href") or "")
             if not match:
                 continue
             vid = match.group(1)
             if vid in seen:
                 continue
             seen.add(vid)
-            image = card.select_one("img")
-            score = _text(card.select_one(".poster-score"))
-            state = _text(card.select_one(".badge-update"))
-            meta = card.get("data-meta") or _text(card.select_one(".poster-sub"))
-            pic = (image.get("src") if image else "") or card.get("data-img") or ""
+            pic = ""
+            if thumb:
+                pic = thumb.get("data-original") or thumb.get("data-src") or thumb.get("src") or ""
+            state = "".join([_text(s) for s in card.select(".pic-text")]).strip()
+            name = (link.get("title") or _text(link))[:80]
+            if _blocked(name, state):
+                continue
             items.append({
                 "vod_id": vid,
-                "vod_name": (link.get("title") or _text(link)
-                             or card.get("data-title") or "")[:80],
+                "vod_name": name,
                 "vod_pic": _abs(_https(pic), self.host + "/") if pic else "",
-                "vod_remarks": state or score or "",
-                "vod_content": (card.get("data-desc") or "")[:400],
-                "vod_year": (re.search(r"(19|20)\d{2}", meta).group(0)
-                             if re.search(r"(19|20)\d{2}", meta) else ""),
-                "vod_type": meta,
-                "vod_score": score,
+                "vod_remarks": state,
             })
         return items
 
     def _detail(self, vid):
-        html = self._get("/v/%s.html" % vid)
+        html = self._get("/meiju/%s.html" % vid)
         if not BeautifulSoup:
             return None
         soup = BeautifulSoup(html or "", "html.parser")
-        card = soup.select_one(".detail-card")
-        if card is None:
+        box = soup.select_one(".stui-content__detail")
+        if box is None:
             return None
-        title = card.select_one("h1")
-        if not _text(title):
+
+        name_node = box.select_one("h1.title")
+        if not _text(name_node):
             return None
-        image = card.select_one(".poster img")
-        facts = _text(card.select_one(".detail-facts"))
-        content = _text(card.select_one(".prose"))
-        # 年份/题材在页面的 schema.org/ld+json 里
-        year = ""
-        genre = ""
-        for script in soup.select('script[type="application/ld+json"]'):
-            try:
-                data = json.loads(script.get_text())
-            except Exception:
+        score_node = box.select_one("h1.title .score")
+        score = _text(score_node) if score_node else ""
+        name = _text(name_node)
+        if score:
+            name = name.replace(score, "").strip()
+        m_score = re.search(r"(\d+\.\d+)", score)
+        score = m_score.group(1) if m_score else ""
+
+        pic_node = soup.select_one(".stui-content__thumb img")
+        pic = ""
+        if pic_node:
+            pic = (pic_node.get("data-original") or pic_node.get("src") or "").strip()
+
+        year, area, category = "", "", ""
+        actor, director, content = "", "", ""
+        for p in box.select("p.data"):
+            full = _text(p)
+            links = p.select("a[href]")
+            if "主演" in full:
+                actor = ", ".join(_text(a) for a in links
+                                  if _text(a) and _text(a) != "未知")
+                actor = actor or full.replace("主演：", "").strip()
+            elif "导演" in full:
+                director = ", ".join(_text(a) for a in links
+                                     if _text(a) and "未知" not in _text(a))
+            else:
+                # 类型/地区/年份常在同一 p.data，逐个 label 取紧随其后的 a
+                for lab in p.select("span.text-muted"):
+                    key = _text(lab).replace(":", "").replace("：", "").strip()
+                    nxt = lab.find_next_sibling("a")
+                    val = _text(nxt) if nxt else ""
+                    if key == "地区":
+                        area = val
+                    elif key == "年份":
+                        year = val
+                    elif key == "类型":
+                        category = val
+        desc = box.select_one("p.desc")
+        if desc:
+            content = _text(desc).replace("简介：", "").replace("详细 >", "").strip()
+        remarks = ""
+        thumb = soup.select_one(".stui-content__thumb .pic-text")
+        if thumb:
+            remarks = _text(thumb)
+
+        # 选集：ul.stui-content__playlist a[href*="/play/"]
+        seen_ep, ep_list = set(), []
+        for a in soup.select('ul.stui-content__playlist a[href*="/play/"]'):
+            href = a.get("href") or ""
+            m = re.search(r"(/play/\d+-\d+-\d+\.html)", href)
+            if not m or m.group(1) in seen_ep:
                 continue
-            if data.get("@type") in ("Movie", "TVEpisode", "VideoObject"):
-                year = str(data.get("datePublished") or "")[:4]
-                g = data.get("genre") or []
-                genre = "/".join(g) if isinstance(g, list) else str(g)
-                break
-        if not year:
-            m = re.search(r"(19|20)\d{2}", facts)
-            year = m.group(0) if m else ""
-        score = (re.search(r"(\d+\.\d+)\s*分", facts).group(1)
-                 if re.search(r"(\d+\.\d+)\s*分", facts) else "")
+            seen_ep.add(m.group(1))
+            ep_name = (a.get("title") or _text(a) or "播放").strip()
+            ep_list.append("%s$%s" % (ep_name, _abs(m.group(1), self.host + "/")))
+        if not ep_list:
+            ep_list = ["播放$%s" % _abs("/play/%s-0-0.html" % vid, self.host + "/")]
+
         return {
             "vod_id": vid,
-            "vod_name": _text(title),
-            "vod_pic": _abs(_https(image.get("src") or ""), self.host + "/") if image else "",
-            "vod_remarks": facts,
+            "vod_name": name,
+            "vod_pic": _abs(_https(pic), self.host + "/") if pic else "",
+            "vod_remarks": remarks or category,
             "vod_year": year,
-            "vod_type": genre or facts,
+            "vod_area": area,
+            "vod_actor": actor,
+            "vod_director": director,
+            "vod_type": category,
             "vod_score": score,
             "vod_content": content[:2000],
-            "vod_play_from": "嗅探",
-            "vod_play_url": "播放$%s" % _abs("/v/%s.html" % vid, self.host + "/"),
+            "vod_play_from": "云播资源",
+            "vod_play_url": "#".join(ep_list),
         }
 
     @staticmethod
     def _filters():
-        groups = {}
-        for key, name, values, labels in FILTER_DEFS:
-            groups[key] = {"key": key, "name": name,
-                           "value": [{"n": labels[i], "v": values[i]}
-                                     for i in range(len(values))]}
+        groups = []
+        for key, name, cname, values in FILTER_DEFS:
+            groups.append({"key": key, "name": cname,
+                           "value": [{"n": n, "v": v} for v, n in values]})
         return groups
-
-    @staticmethod
-    def _sort(items, extend):
-        """按网站筛选条件本地排序/过滤（页面本身筛选是前端 JS）。"""
-        if not isinstance(extend, dict) or not extend:
-            return items
-        by = extend.get("by") or ""
-        if by == "score":
-            return sorted(items, key=lambda x: float(x.get("vod_score") or 0), reverse=True)
-        if by == "year":
-            return sorted(items, key=lambda x: x.get("vod_year") or "", reverse=True)
-        year = extend.get("year") or ""
-        if year:
-            hit = [x for x in items if x.get("vod_year") == year]
-            if hit:
-                return hit
-        return items
 
     # ---------- 接口 ----------
 
     def homeContent(self, filter):
+        self.init("")
         classes = [{"type_id": t, "type_name": n} for t, n in CATEGORIES]
         try:
             root = self._get("/")
@@ -280,10 +349,12 @@ class Spider(BaseSpider):
             root = ""
         result = {"class": classes, "list": self._cards(root)[:60]}
         if filter:
-            result["filters"] = {"drama": list(self._filters().values())}
+            groups = self._filters()
+            result["filters"] = {tid: groups for tid, _ in CATEGORIES}
         return result
 
     def homeVideoContent(self):
+        self.init("")
         try:
             return {"list": self._cards(self._get("/"))[:60]}
         except Exception as error:
@@ -291,6 +362,7 @@ class Spider(BaseSpider):
             return {"list": []}
 
     def categoryContent(self, tid, pg, filter, extend):
+        self.init("")
         try:
             page = max(1, int(pg))
         except Exception:
@@ -299,55 +371,76 @@ class Spider(BaseSpider):
         if tid.startswith("t_"):
             tid = tid[2:]
         if tid not in dict(CATEGORIES):
-            tid = "drama"
+            tid = "1"
         try:
             ext = extend if isinstance(extend, dict) else json.loads(extend or "{}")
         except Exception:
             ext = {}
+
+        # 筛选参数：走 search.php
+        area = str(ext.get("area") or "").strip()
+        year = str(ext.get("year") or "").strip()
+        letter = str(ext.get("letter") or "").strip()
+        order = str(ext.get("order") or "").strip()
+        has_filter = any([area, year, letter, order])
+        if has_filter:
+            params = {"page": page, "searchtype": "5", "tid": tid}
+            if area:
+                params["area"] = area
+            if year:
+                params["year"] = year
+            if letter:
+                params["letter"] = letter
+            if order:
+                params["order"] = order
+            path = "/search.php?" + urllib.parse.urlencode(params)
+        elif page == 1:
+            path = "/mj/%s.html" % tid
+        else:
+            path = "/mj/%s-%d.html" % (tid, page)
+
         try:
-            html = self._get("/%s/" % tid)
+            html = self._get(path)
         except Exception as error:
             self._note(error)
             html = ""
-        items = self._sort(self._cards(html), ext)
-        return {"page": page, "pagecount": 1, "limit": 48,
-                "total": len(items), "list": items}
+        items = self._cards(html)
+        pages = max(page, _page_count(html))
+        return {"page": page, "pagecount": pages, "limit": 36,
+                "total": len(items) * pages, "list": items}
 
     def searchContent(self, key, quick, pg="1"):
-        """站点无搜索接口：在本地已抓资源标题中匹配。"""
+        self.init("")
         try:
             page = max(1, int(pg))
         except Exception:
             page = 1
         keyword = str(key or "").strip()
         if not keyword:
-            return {"page": page, "pagecount": 1, "limit": 48, "total": 0, "list": []}
-        pool = []
-        for tid, _ in CATEGORIES:
-            try:
-                pool.extend(self._cards(self._get("/%s/" % tid)))
-            except Exception as error:
-                self._note(error)
-        seen, items = set(), []
-        for item in pool:
-            if item["vod_id"] in seen:
-                continue
-            if keyword.lower() in (item.get("vod_name") or "").lower() \
-                    or keyword.lower() in (item.get("vod_content") or "").lower():
-                seen.add(item["vod_id"])
-                items.append(item)
-        return {"page": page, "pagecount": 1, "limit": 48,
-                "total": len(items), "list": items}
+            return {"page": page, "pagecount": 1, "limit": 36, "total": 0, "list": []}
+        params = {"page": page, "searchword": keyword}
+        path = "/search.php?" + urllib.parse.urlencode(params)
+        try:
+            html = self._get(path, ref=self.host + "/")
+        except Exception as error:
+            self._note(error)
+            html = ""
+        items = self._cards(html)
+        pages = max(page, _page_count(html))
+        return {"page": page, "pagecount": pages, "limit": 36,
+                "total": len(items) * pages, "list": items}
 
     def detailContent(self, ids):
         self.init("")
         value = ids[0] if isinstance(ids, (list, tuple)) and ids else ids
         value = str(value)
-        match = re.search(r"/v/(\d+)", value)
+        match = re.search(r"/meiju/(\d+)", value)
         vid = match.group(1) if match else (value if value.isdigit() else "")
         try:
             detail = self._detail(vid) if vid else None
             if detail:
+                if _blocked(detail.get("vod_name"), detail.get("vod_content")):
+                    return {"list": []}
                 return {"list": [detail]}
         except Exception as error:
             self._note(error)
@@ -359,7 +452,22 @@ class Spider(BaseSpider):
         if "$" in raw:
             raw = raw.rsplit("$", 1)[-1]
         play_url = _abs(raw, self.host + "/")
-        # 站点无真实播放地址，交给 App 嗅探播放页
+        if self.isVideoFormat(play_url):
+            return {"parse": 0, "jx": 0, "url": _https(play_url),
+                    "header": {"User-Agent": UA, "Referer": self.host + "/"}}
+        # 播放页：从 var now="m3u8" 提取直链
+        try:
+            html = self._get(play_url, ref=self.host + "/")
+            m = re.search(r'\bvar\s+now\s*=\s*["\']([^"\']+)["\']', html or "")
+            direct = m.group(1) if m else ""
+            if not direct:
+                m = re.search(r'https?://[^"\'\s>]+\.m3u8[^"\'\s>]*', html or "")
+                direct = m.group(0) if m else ""
+            if direct:
+                return {"parse": 0, "jx": 0, "url": _https(direct),
+                        "header": {"User-Agent": UA, "Referer": self.host + "/"}}
+        except Exception as error:
+            self._note(error)
         return {"parse": 1, "jx": 0, "url": play_url,
                 "header": {"User-Agent": UA, "Referer": self.host + "/"}}
 
