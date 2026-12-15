@@ -166,7 +166,9 @@ class Spider(_BaseSpider):
             except Exception:
                 pass
         self.host = SITE
+        self._hosts = [SITE]
         self.img_proxy = ""
+        self._debug = False
         self.inited = False
         self.last_error = ""
         self._seq = 0
@@ -177,6 +179,16 @@ class Spider(_BaseSpider):
         self._opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self._opener_alt = self._opener
+        try:
+            import ssl
+            context = ssl._create_unverified_context()
+            self._opener_alt = urllib.request.build_opener(
+                urllib.request.ProxyHandler({}),
+                urllib.request.HTTPSHandler(context=context),
+                urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        except Exception:
+            pass
 
     def getName(self):
         return SITE_NAME + "┃[py]"
@@ -191,16 +203,33 @@ class Spider(_BaseSpider):
         if _http_url(address):
             parts = urllib.parse.urlsplit(address)
             self.host = urllib.parse.urlunsplit((parts.scheme, parts.netloc, "", "", ""))
+        self._hosts = [self.host]
+        for candidate in ("https://www.aimeiju3.com", "https://aimeiju.org"):
+            if candidate not in self._hosts:
+                self._hosts.append(candidate)
         self.img_proxy = str(config.get("img_proxy") or "")
+        self._debug = str(config.get("debug") or "") in ("1", "true", "True")
         self.inited = True
         return None
 
     def _note(self, error):
         self.last_error = str(error)
+        if not hasattr(self, "_errors"):
+            self._errors = []
+        self._errors.append(self.last_error)
+        if len(self._errors) > 12:
+            self._errors.pop(0)
         try:
             self.log("[" + SITE_NAME + "] " + self.last_error)
         except Exception:
             pass
+
+    def _diagnose(self, items):
+        if self._debug and not items:
+            detail = " | ".join(getattr(self, "_errors", [])[-3:]) or "未知错误"
+            return [{"vod_id": "0", "vod_name": "诊断：" + detail[:100],
+                     "vod_pic": "", "vod_remarks": "仅调试模式显示"}]
+        return items
 
     def _abs(self, value, base=""):
         return urllib.parse.urljoin(base or self.host + "/", unescape(str(value or "")).strip())
@@ -217,9 +246,12 @@ class Spider(_BaseSpider):
 
     def _request(self, url, ref="", form=None):
         target = self._abs(url)
+        origin = urllib.parse.urlunsplit(
+            (urllib.parse.urlsplit(target).scheme,
+             urllib.parse.urlsplit(target).netloc, "", "", ""))
         headers = {
             "User-Agent": UA,
-            "Referer": ref or self.host + "/",
+            "Referer": ref or origin + "/",
             "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
             "Accept-Encoding": "gzip, deflate",
         }
@@ -230,27 +262,42 @@ class Spider(_BaseSpider):
         else:
             target = self._bust(target)
 
-        for attempt in range(2):
+        last_error = None
+        openers = [self._opener]
+        if self._opener_alt is not self._opener:
+            openers.append(self._opener_alt)
+        for attempt in range(3):
+            opener = openers[1] if attempt == 2 and len(openers) > 1 else openers[0]
             request = urllib.request.Request(target, data=payload, headers=headers)
-            with self._opener.open(request, timeout=TIMEOUT) as response:
-                encoding = (response.headers.get("Content-Encoding") or "").lower()
-                if encoding == "zstd" and attempt == 0 and form is None:
-                    target = self._bust(target)
-                    continue
-                raw = response.read(8 * 1024 * 1024)
-                if encoding == "gzip":
-                    raw = gzip.decompress(raw)
-                elif encoding == "deflate":
-                    try:
-                        raw = zlib.decompress(raw)
-                    except zlib.error:
-                        raw = zlib.decompress(raw, -zlib.MAX_WBITS)
-                if encoding == "zstd":
-                    raise IOError("无法解码站点压缩响应")
-                charset = response.headers.get_content_charset() or "utf-8"
-                if charset.lower() in ("gbk", "gb2312"):
-                    charset = "gb18030"
-                return raw.decode(charset, errors="replace")
+            try:
+                with opener.open(request, timeout=TIMEOUT) as response:
+                    encoding = (response.headers.get("Content-Encoding") or "").lower()
+                    if encoding == "zstd" and attempt < 2 and form is None:
+                        target = self._bust(target)
+                        continue
+                    raw = response.read(8 * 1024 * 1024)
+                    if encoding == "gzip":
+                        raw = gzip.decompress(raw)
+                    elif encoding == "deflate":
+                        try:
+                            raw = zlib.decompress(raw)
+                        except zlib.error:
+                            raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+                    if encoding == "zstd":
+                        raise IOError("无法解码站点压缩响应")
+                    charset = response.headers.get_content_charset() or "utf-8"
+                    if charset.lower() in ("gbk", "gb2312"):
+                        charset = "gb18030"
+                    return raw.decode(charset, errors="replace")
+            except urllib.error.HTTPError:
+                raise
+            except Exception as error:
+                last_error = error
+                if form is not None or attempt >= 2:
+                    break
+                target = self._bust(target)
+        if last_error is not None:
+            raise last_error
         return ""
 
     def _fetch(self, url, ttl=120, ref="", form=None):
@@ -280,11 +327,68 @@ class Spider(_BaseSpider):
             self._cache[url] = (now, result)
         return result
 
-    def _document(self, url, ttl=120):
-        return _Document(self._fetch(url, ttl)).root
+    def _page(self, url, ttl=120, ref=""):
+        """同一路径依次尝试可用域名，任一返回成功即止。"""
+        raw = str(url or "")
+        absolute = _http_url(raw)
+        if absolute:
+            parts = urllib.parse.urlsplit(raw)
+            path = parts.path or "/"
+            if parts.query:
+                path += "?" + parts.query
+            candidates = [raw]
+            for host in self._hosts:
+                target = host.rstrip("/") + path
+                if target not in candidates:
+                    candidates.append(target)
+        else:
+            candidates = [host.rstrip("/") + "/" + raw.lstrip("/")
+                          for host in self._hosts]
+        last_error = None
+        for target in candidates:
+            try:
+                return self._fetch(target, ttl, ref or target)
+            except Exception as error:
+                last_error = error
+                self._note("页面请求失败 %s：%s" % (target[:70], error))
+        if last_error is not None:
+            raise last_error
+        return ""
+
+    def _document(self, url, ttl=120, ref=""):
+        return _Document(self._page(url, ttl, ref)).root
 
     def _home(self):
-        return self._document(self.host + "/")
+        last_error = None
+        for path in ("/", "/index.html", "/?v=1"):
+            try:
+                root = self._document(path)
+                if root.find(cls="film-card") or root.find(cls="feature-card"):
+                    return root
+            except Exception as error:
+                last_error = error
+        if last_error is not None:
+            self._note("首页加载失败：" + str(last_error))
+        return _Node()
+
+    def _items_loose(self, html):
+        """页面结构变化时的正则兜底，只取详情页链接附近的海报与标题。"""
+        found = {}
+        for match in re.finditer(r"<a[^>]*href=[\"'](/voddetail/(\d+)\.html)[\"'][^>]*>(.*?)</a>",
+                                 html or "", re.S | re.I):
+            vid = match.group(2)
+            info = found.setdefault(vid, {"name": "", "pic": ""})
+            block = match.group(3)
+            image = re.search(r"<img[^>]*src=[\"']([^\"']+)[\"']", block, re.I)
+            if image and not info["pic"]:
+                info["pic"] = self._picture([image.group(1)])
+            name = re.sub(r"<[^>]+>", " ", block)
+            name = unescape(unescape(name)).strip()
+            if name and not info["name"]:
+                info["name"] = name[:80]
+        return [{"vod_id": vid, "vod_name": info["name"], "vod_pic": info["pic"],
+                 "vod_remarks": "", "vod_content": ""}
+                for vid, info in found.items() if info["name"]]
 
     def _picture(self, candidates):
         if isinstance(candidates, str):
@@ -380,14 +484,24 @@ class Spider(_BaseSpider):
 
     def homeContent(self, filter):
         self.init("")
+        root, html = _Node(), ""
         try:
-            root = self._home()
-            result = {"class": self._categories(root), "list": self._items(root)[:60]}
-            if filter:
-                groups = {}
-                with ThreadPoolExecutor(max_workers=5) as pool:
-                    jobs = [(cat["type_id"], pool.submit(self._filters, cat["type_id"]))
-                            for cat in result["class"]]
+            html = self._page(self.host + "/")
+            root = _Document(html).root
+        except Exception as error:
+            self._note(error)
+        classes = self._categories(root)
+        items = self._items(root)
+        if not items:
+            items = self._items_loose(html)
+            self._note("首页卡片结构未匹配，已用详情页链接兜底解析：" + str(len(items)) + " 条")
+        result = {"class": classes, "list": self._diagnose(items)[:60]}
+        if filter:
+            groups = {}
+            tids = [cat["type_id"] for cat in classes]
+            try:
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    jobs = [(tid, pool.submit(self._filters, tid)) for tid in tids]
                     for tid, job in jobs:
                         try:
                             values = job.result()
@@ -395,18 +509,27 @@ class Spider(_BaseSpider):
                                 groups[tid] = values
                         except Exception as error:
                             self._note(error)
-                if groups:
-                    result["filters"] = groups
-            return result
-        except Exception as error:
-            self._note(error)
-            return {"class": [{"type_id": t, "type_name": n} for t, n in FALLBACK_CATEGORIES],
-                    "list": []}
+            except Exception as error:
+                self._note("并发筛选不可用，改用串行：" + str(error))
+                for tid in tids:
+                    try:
+                        values = self._filters(tid)
+                        if values:
+                            groups[tid] = values
+                    except Exception as fallback_error:
+                        self._note(fallback_error)
+            if groups:
+                result["filters"] = groups
+        return result
 
     def homeVideoContent(self):
         self.init("")
         try:
-            return {"list": self._items(self._home())[:60]}
+            html = self._page(self.host + "/")
+            items = self._items(_Document(html).root)
+            if not items:
+                items = self._items_loose(html)
+            return {"list": self._diagnose(items)[:60]}
         except Exception as error:
             self._note(error)
             return {"list": []}
@@ -461,16 +584,22 @@ class Spider(_BaseSpider):
             segments[8] = str(page)
         path = "/vodshow/" + "-".join(segments) + ".html"
         try:
-            root = self._document(path)
+            html = self._page(path)
+            root = _Document(html).root
             items = self._items(root)
+            if not items:
+                items = self._items_loose(html)
             pages = self._pagination(root, page, self._abs(path))
-            return self._page_result(items, page, max(pages), len(items) * max(pages) if items else 0)
+            return self._page_result(self._diagnose(items), page, max(pages),
+                                     len(items) * max(pages) if items else 0)
         except Exception as error:
             self._note(error)
             if page == 1 and not values:
                 try:
-                    items = self._items(self._document("/vodshow/%s-----------.html" % tid))
-                    return self._page_result(items, 1, 1, len(items))
+                    html = self._page("/vodshow/%s-----------.html" % tid)
+                    root = _Document(html).root
+                    items = self._items(root) or self._items_loose(html)
+                    return self._page_result(self._diagnose(items), 1, 1, len(items))
                 except Exception as fallback_error:
                     self._note(fallback_error)
             return self._page_result([], page)
@@ -485,9 +614,10 @@ class Spider(_BaseSpider):
         if page > 1:
             path += "&page=%d" % page
         try:
-            items = self._items(self._document(path, ttl=60))
-            return self._page_result(items, page, 1 if len(items) < 48 else page + 1,
-                                     len(items))
+            html = self._page(path, ttl=60)
+            items = self._items(_Document(html).root) or self._items_loose(html)
+            return self._page_result(self._diagnose(items), page,
+                                     1 if len(items) < 48 else page + 1, len(items))
         except Exception as error:
             self._note(error)
             return {"list": [], "page": page, "pagecount": 1, "limit": 48, "total": 0}
@@ -621,7 +751,7 @@ class Spider(_BaseSpider):
 
         play_url = self._abs(raw)
         try:
-            html = self._fetch(play_url, ttl=20, ref=play_url)
+            html = self._page(play_url, ttl=20, ref=play_url)
         except Exception as error:
             self._note(error)
             return self._sniff(play_url)
