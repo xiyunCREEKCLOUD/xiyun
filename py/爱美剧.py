@@ -11,11 +11,13 @@ import gzip
 import http.cookiejar
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 
 try:
     from bs4 import BeautifulSoup
@@ -30,7 +32,7 @@ except ImportError:
 
 SITE = "https://aimeiju3.com"
 UA = "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
-TIMEOUT = 12
+TIMEOUT = 8
 
 CATEGORIES = [
     ("1", "电影"), ("2", "连续剧"), ("126", "短剧"),
@@ -75,6 +77,9 @@ class Spider(BaseSpider):
         self.last_error = ""
         self._det_cache = {}
         self._cache_at = 0
+        self._cache = {}
+        self._blocked = {}
+        self._lock = threading.RLock()
         self._opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -117,8 +122,33 @@ class Spider(BaseSpider):
                 charset = "gb18030"
             return raw.decode(charset, errors="replace")
 
+    def _fetch(self, path, ttl=120, ref=""):
+        url = _abs(path, self.host + "/")
+        parts = urllib.parse.urlsplit(url)
+        scope = (parts.netloc, parts.path.strip("/").split("/")[0])
+        now = time.time()
+        with self._lock:
+            cached = self._cache.get(url)
+            if ttl and cached and now - cached[0] < ttl:
+                return cached[1]
+            if now - self._blocked.get(scope, -1000) < 180:
+                raise IOError("该页面暂不可访问，稍后重试")
+        try:
+            result = self._request(url, ref or self.host + "/")
+        except urllib.error.HTTPError as error:
+            if error.code in (403, 429):
+                with self._lock:
+                    self._blocked[scope] = now
+            raise
+        with self._lock:
+            if len(self._cache) >= 80:
+                oldest = min(self._cache, key=lambda key: self._cache[key][0])
+                self._cache.pop(oldest, None)
+            self._cache[url] = (now, result)
+        return result
+
     def _get(self, path, ref=""):
-        return self._request(_abs(path, self.host + "/"), self.host + "/")
+        return self._fetch(path, ttl=120, ref=ref)
 
     # ---------- 解析 ----------
 
@@ -283,21 +313,24 @@ class Spider(BaseSpider):
 
     def homeContent(self, filter):
         classes = [{"type_id": tid, "type_name": name} for tid, name in CATEGORIES]
-        cards = []
         try:
-            cards = self._cards(self._get("/"))[:60]
+            root = self._get("/")
         except Exception as error:
             self._note(error)
-        result = {"class": classes, "list": cards}
+            return {"class": classes, "list": []}
+        result = {"class": classes, "list": self._cards(root)[:60]}
         if filter:
             groups = {}
-            for tid, _ in CATEGORIES:
-                try:
-                    values = self._filters(tid)
-                    if values:
-                        groups[tid] = values
-                except Exception as error:
-                    self._note(error)
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [(tid, pool.submit(self._filters, tid))
+                        for tid, _ in CATEGORIES]
+                for tid, job in jobs:
+                    try:
+                        values = job.result()
+                        if values:
+                            groups[tid] = values
+                    except Exception as error:
+                        self._note(error)
             if groups:
                 result["filters"] = groups
         return result
