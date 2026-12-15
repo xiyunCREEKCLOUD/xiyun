@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-爱美剧 TVBox Python 源
-站点：https://aimeiju3.com
-页面：首页、分类、筛选、搜索、详情、多线路选集、播放解析
+爱美剧 · TVBox Python 源
+网站：https://aimeiju3.com
+支持：首页、分类、网站筛选、搜索、详情、多线路选集、播放。
+仅用标准库 + BeautifulSoup；抓取与解析均沿用通用网页爬取写法。
 """
 
 import base64
+import gzip
+import http.cookiejar
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
-
-try:
-    import requests
-except Exception:
-    requests = None
+import urllib.request
+import zlib
 
 try:
     from bs4 import BeautifulSoup
@@ -23,22 +24,23 @@ except Exception:
 
 try:
     from base.spider import Spider as BaseSpider
-except Exception:
+except ImportError:
     class BaseSpider(object):
         pass
 
-HOST = "https://aimeiju3.com"
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+SITE = "https://aimeiju3.com"
+UA = "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+TIMEOUT = 12
 
 CATEGORIES = [
     ("1", "电影"), ("2", "连续剧"), ("126", "短剧"),
     ("4", "动漫"), ("3", "综艺"),
 ]
-
+# 筛选路径共 12 段：tid-class-area-by-lang-letter-year-state-page-...
 FILTER_NAMES = {"剧情": "class", "地区": "area", "年份": "year",
                 "语言": "lang", "排序": "by"}
 FILTER_SLOTS = {"area": 1, "by": 2, "class": 3, "lang": 4, "year": 11}
+PAGE_SLOT = 8
 
 
 def _https(url):
@@ -46,220 +48,16 @@ def _https(url):
     return "https://" + url[7:] if url.startswith("http://") else url
 
 
-def _abs(path):
-    path = str(path or "").strip()
-    if path.startswith("http"):
-        return path
-    return HOST + (path if path.startswith("/") else "/" + path)
+def _abs(value, base=""):
+    return urllib.parse.urljoin(base or SITE + "/", str(value or "").strip())
 
 
 def _text(node):
     return node.get_text(" ", strip=True) if node is not None else ""
 
 
-class _HTTP(object):
-    """单个 Session，带唯一查询参数绕开 CDN 的压缩缓存。"""
-
-    def __init__(self):
-        self.s = requests.Session() if requests else None
-        self.last_error = ""
-        self.seq = 0
-
-    def _url(self, url):
-        self.seq += 1
-        sep = "&" if "?" in url else "?"
-        return "%s%scb=%d%d" % (url, sep, int(time.time()), self.seq % 1000)
-
-    def get(self, url, referer=None, timeout=15):
-        if not self.s:
-            self.last_error = "缺少 requests 模块"
-            return ""
-        headers = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate"}
-        if referer:
-            headers["Referer"] = referer
-        # 本站 CDN 对不带查询串的请求返回 zstd（requests 默认无法解码），
-        # 因此所有 GET 默认带一个变化参数绕开边缘缓存，这是必须的本机适配。
-        target = _abs(url)
-        try:
-            resp = self.s.get(self._url(target), headers=headers, timeout=(6, timeout))
-            if (resp.headers.get("Content-Encoding") or "").lower() == "zstd":
-                resp = self.s.get(self._url(target), headers=headers, timeout=(6, timeout))
-            resp.encoding = resp.apparent_encoding or "utf-8"
-            self.last_error = ""
-            return resp.text
-        except Exception as error:
-            self.last_error = str(error)
-            return ""
-
-    def post(self, url, data, referer=None, timeout=15):
-        if not self.s:
-            self.last_error = "缺少 requests 模块"
-            return ""
-        headers = {"User-Agent": UA}
-        if referer:
-            headers["Referer"] = referer
-        try:
-            resp = self.s.post(url, data=data, headers=headers, timeout=(6, timeout))
-            resp.encoding = resp.apparent_encoding or "utf-8"
-            self.last_error = ""
-            return resp.text
-        except Exception as error:
-            self.last_error = str(error)
-            return ""
-
-
-def parse_cards(html):
-    """首页、分类页、搜索页统一用 CSS 选择器解析。"""
-    if not BeautifulSoup:
-        return []
-    soup = BeautifulSoup(html or "", "html.parser")
-    items, seen = [], set()
-
-    for link in soup.select("article.feature-card h2 a[href]"):
-        match = re.search(r"/voddetail/(\d+)\.html", link.get("href") or "")
-        if not match or match.group(1) in seen:
-            continue
-        vid = match.group(1)
-        card = link.find_parent("article")
-        image = card.select_one("a.feature-poster img") or card.select_one("img.feature-backdrop")
-        seen.add(vid)
-        items.append({
-            "vod_id": vid,
-            "vod_name": link.get("title") or _text(link),
-            "vod_pic": _https(image.get("src") or "") if image else "",
-            "vod_remarks": _text(card.select_one(".feature-meta")),
-            "vod_content": _text(card.select_one(".feature-summary"))[:400],
-        })
-
-    for card in soup.select("article.film-card"):
-        link = card.select_one("a.poster-link[href]") or card.select_one("h3 a[href]")
-        if not link:
-            continue
-        match = re.search(r"/voddetail/(\d+)\.html", link.get("href") or "")
-        if not match or match.group(1) in seen:
-            continue
-        vid = match.group(1)
-        image = card.select_one("img")
-        title = card.select_one("h3 a")
-        seen.add(vid)
-        items.append({
-            "vod_id": vid,
-            "vod_name": (title.get("title") or _text(title)
-                         or (link.get("aria-label") or "").replace("查看", "").replace("详情", "")),
-            "vod_pic": _https(image.get("src") or "") if image else "",
-            "vod_remarks": _text(card.select_one(".film-state")),
-            "vod_content": _text(card.select_one("p")),
-        })
-    return items
-
-
-def parse_cards_loose(html):
-    """选择器失配时从详情页链接兜底取标题。"""
-    if not BeautifulSoup:
-        return []
-    soup = BeautifulSoup(html or "", "html.parser")
-    items, seen = [], set()
-    for link in soup.select("a[href*='/voddetail/']"):
-        match = re.search(r"/voddetail/(\d+)\.html", link.get("href") or "")
-        if not match or match.group(1) in seen:
-            continue
-        vid = match.group(1)
-        name = _text(link)
-        image = link.find("img")
-        if not name:
-            continue
-        seen.add(vid)
-        items.append({
-            "vod_id": vid,
-            "vod_name": name[:80],
-            "vod_pic": _https(image.get("src") or "") if image is not None else "",
-            "vod_remarks": "",
-            "vod_content": "",
-        })
-    return items
-
-
-def parse_page_count(html):
-    if not BeautifulSoup:
-        return 1
-    soup = BeautifulSoup(html or "", "html.parser")
-    pages = 1
-    for link in soup.select("#page a[href]"):
-        match = re.search(r"/vodshow/([^/]+?)\.html", link.get("href") or "")
-        if match:
-            parts = match.group(1).split("-")
-            if len(parts) == 12 and parts[8].isdigit():
-                pages = max(pages, int(parts[8]))
-        if _text(link).isdigit():
-            pages = max(pages, int(_text(link)))
-    return pages
-
-
-def parse_detail(html, vid):
-    if not BeautifulSoup:
-        return None
-    soup = BeautifulSoup(html or "", "html.parser")
-    section = soup.select_one(".pk-detail")
-    if section is None:
-        return None
-    title = section.select_one("h1")
-    if not _text(title):
-        return None
-
-    image = section.select_one("img.pk-detail-poster") or section.select_one("img")
-    meta = section.select_one(".pk-meta")
-    values = [v for v in meta.get_text("|", strip=True).split("|") if v] if meta else []
-    year = next((v for v in values if re.fullmatch(r"(19|20)\d{2}", v)), "")
-    area = next((v for v in values if v != year and "," not in v and "，" not in v), "")
-    genre = next((v for v in values if "," in v or "，" in v), "")
-
-    info = {}
-    for dl in section.select("dl"):
-        label = ""
-        for child in dl.children:
-            if getattr(child, "name", None) == "dt":
-                label = _text(child).rstrip(":： ")
-            elif getattr(child, "name", None) == "dd" and label:
-                info[label] = _text(child)
-                label = ""
-
-    sources = {}
-    for link in soup.select("a[data-detail-source][data-source-sid]"):
-        sid = link.get("data-source-sid") or ""
-        if sid and sid not in sources:
-            sources[sid] = (link.get("data-source-name")
-                            or _text(link.select_one(".amj-source-name"))
-                            or "线路" + sid)
-
-    lines, groups = [], []
-    for sid, name in sources.items():
-        panel = soup.select_one('div[data-pk-source-panel="%s"]' % sid)
-        episodes = []
-        if panel is not None:
-            for link in panel.select("a.module-play-list-link[href]"):
-                if not re.search(r"/vodplay/\d+-%s-\d+\.html" % re.escape(sid),
-                                 link.get("href") or ""):
-                    continue
-                episodes.append("%s$%s" % (_text(link) or "播放", _abs(link.get("href"))))
-        if not episodes:
-            episodes = ["正片$%s" % _abs("/vodplay/%s-%s-1.html" % (vid, sid))]
-        lines.append(name)
-        groups.append("#".join(episodes))
-
-    return {
-        "vod_id": vid,
-        "vod_name": _text(title),
-        "vod_pic": _https(image.get("src") or "") if image else "",
-        "vod_remarks": info.get("状态") or info.get("更新") or (values[-1] if values else ""),
-        "vod_year": year,
-        "vod_area": area,
-        "vod_type": genre,
-        "vod_actor": info.get("主演", ""),
-        "vod_director": info.get("导演", ""),
-        "vod_content": _text(section.select_one(".pk-synopsis"))[:2000],
-        "vod_play_from": "$$$".join(lines),
-        "vod_play_url": "$$$".join(groups),
-    }
+def _path(url):
+    return urllib.parse.urlsplit(str(url)).path.lower()
 
 
 class Spider(BaseSpider):
@@ -267,71 +65,123 @@ class Spider(BaseSpider):
     VERSION = "爱美剧 v1.0"
 
     def __init__(self):
-        self.http = _HTTP()
-        self.show_diag = True
-        self.host = HOST
+        if BaseSpider is not object:
+            try:
+                BaseSpider.__init__(self)
+            except Exception:
+                pass
+        self.host = SITE
+        self.inited = False
+        self.last_error = ""
         self._det_cache = {}
-        self._det_at = 0
+        self._cache_at = 0
+        self._opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}),
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def getName(self):
         return "爱美剧┃[py]"
 
     def init(self, extend=""):
-        config = {}
-        if isinstance(extend, dict):
-            config = extend
-        elif isinstance(extend, str) and extend.strip():
-            try:
-                config = json.loads(extend)
-            except Exception:
-                config = {}
-            if extend.startswith("http"):
-                self.host = extend.rstrip("/")
-        if not isinstance(config, dict):
-            config = {}
-        host = str(config.get("host") or "")
-        if host.startswith("http"):
-            self.host = host.rstrip("/")
-        if str(config.get("debug") or "") in ("0", "false", "False"):
-            self.show_diag = False
+        if self.inited:
+            return
+        if isinstance(extend, str) and extend.startswith("http"):
+            self.host = extend.rstrip("/")
+        self.inited = True
         return None
 
-    def _get(self, path, referer=None):
-        return self.http.get(_abs(path), referer=referer or self.host + "/")
+    def _note(self, error):
+        self.last_error = str(error)
+        try:
+            self.log("[爱美剧] " + self.last_error)
+        except Exception:
+            pass
 
-    def _diag(self, items):
-        if items or not self.show_diag:
-            return items
-        return [{"vod_id": "0", "vod_name": "诊断：" + (self.http.last_error or "页面无数据")[:100],
-                 "vod_pic": "", "vod_remarks": "仅调试显示"}]
-
-    @staticmethod
-    def _result(items, page=1, pagecount=1, total=None):
-        return {"page": page, "pagecount": max(1, pagecount), "limit": 48,
-                "total": total if total is not None else pagecount * 48,
-                "list": items}
-
-    def homeContent(self, filter):
-        classes = [{"type_id": tid, "type_name": name} for tid, name in CATEGORIES]
-        html = self._get("/")
-        cards = parse_cards(html) or parse_cards_loose(html)
-        result = {"class": classes, "list": self._diag(cards)[:60]}
-        if filter:
-            groups = {}
-            for tid, _ in CATEGORIES:
+    def _request(self, url, ref=""):
+        headers = {"User-Agent": UA, "Referer": ref or self.host + "/",
+                   "Accept": "text/html,application/json;q=0.9,*/*;q=0.8",
+                   "Accept-Encoding": "gzip, deflate"}
+        request = urllib.request.Request(url, headers=headers)
+        with self._opener.open(request, timeout=TIMEOUT) as response:
+            raw = response.read(8 * 1024 * 1024)
+            encoding = (response.headers.get("Content-Encoding") or "").lower()
+            if encoding == "gzip":
+                raw = gzip.decompress(raw)
+            elif encoding == "deflate":
                 try:
-                    values = self._filters(tid)
-                    if values:
-                        groups[tid] = values
-                except Exception:
-                    pass
-            if groups:
-                result["filters"] = groups
-        return result
+                    raw = zlib.decompress(raw)
+                except zlib.error:
+                    raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+            charset = response.headers.get_content_charset() or "utf-8"
+            if charset.lower() in ("gbk", "gb2312"):
+                charset = "gb18030"
+            return raw.decode(charset, errors="replace")
 
-    def homeVideoContent(self):
-        html = self._get("/")
-        return {"list": self._diag(parse_cards(html) or parse_cards_loose(html))[:60]}
+    def _get(self, path, ref=""):
+        return self._request(_abs(path, self.host + "/"), self.host + "/")
+
+    # ---------- 解析 ----------
+
+    def _cards(self, html):
+        if not BeautifulSoup:
+            return []
+        soup = BeautifulSoup(html or "", "html.parser")
+        items, seen = [], set()
+
+        for link in soup.select("article.feature-card h2 a[href]"):
+            match = re.search(r"/voddetail/(\d+)\.html", link.get("href") or "")
+            if not match or match.group(1) in seen:
+                continue
+            vid = match.group(1)
+            card = link.find_parent("article")
+            image = (card.select_one("a.feature-poster img")
+                     or card.select_one("img.feature-backdrop")
+                     or card.select_one("img")) if card else None
+            seen.add(vid)
+            items.append({
+                "vod_id": vid,
+                "vod_name": link.get("title") or _text(link),
+                "vod_pic": _https(image.get("src") or "") if image else "",
+                "vod_remarks": _text(card.select_one(".feature-meta")) if card else "",
+                "vod_content": "",
+            })
+
+        for card in soup.select("article.film-card"):
+            link = card.select_one("a.poster-link[href]") or card.select_one("h3 a[href]")
+            if not link:
+                continue
+            match = re.search(r"/voddetail/(\d+)\.html", link.get("href") or "")
+            if not match or match.group(1) in seen:
+                continue
+            vid = match.group(1)
+            title = card.select_one("h3 a")
+            image = card.select_one("img")
+            seen.add(vid)
+            items.append({
+                "vod_id": vid,
+                "vod_name": (title.get("title") or _text(title)
+                             or _text(link))[:80],
+                "vod_pic": _https(image.get("src") or "") if image else "",
+                "vod_remarks": _text(card.select_one(".film-state")),
+                "vod_content": _text(card.select_one("p")),
+            })
+        return items
+
+    def _page_count(self, html):
+        if not BeautifulSoup:
+            return 1
+        soup = BeautifulSoup(html or "", "html.parser")
+        pages = 1
+        for link in soup.select("#page a[href]"):
+            match = re.search(r"/vodshow/([^/?]+)\.html", link.get("href") or "")
+            if match:
+                parts = match.group(1).split("-")
+                if len(parts) == 12 and parts[PAGE_SLOT].isdigit():
+                    pages = max(pages, int(parts[PAGE_SLOT]))
+            name = _text(link)
+            if name.isdigit():
+                pages = max(pages, int(name))
+        return pages
 
     def _filters(self, tid):
         html = self._get("/vodshow/%s-----------.html" % tid)
@@ -346,7 +196,7 @@ class Spider(BaseSpider):
                 continue
             entries = []
             for link in row.select("a[href]"):
-                match = re.search(r"/vodshow/([^/]+?)\.html", link.get("href") or "")
+                match = re.search(r"/vodshow/([^/?]+)\.html", link.get("href") or "")
                 if not match:
                     continue
                 parts = match.group(1).split("-")
@@ -359,6 +209,105 @@ class Spider(BaseSpider):
             if entries:
                 filters.append({"key": key, "name": _text(label), "value": entries})
         return filters
+
+    def _detail(self, vid):
+        html = self._get("/voddetail/%s.html" % vid)
+        if not BeautifulSoup:
+            return None
+        soup = BeautifulSoup(html or "", "html.parser")
+        section = soup.select_one(".pk-detail")
+        if section is None:
+            return None
+        title = section.select_one("h1")
+        if not _text(title):
+            return None
+
+        image = section.select_one("img.pk-detail-poster") or section.select_one("img")
+        meta = section.select_one(".pk-meta")
+        values = [v for v in meta.get_text("|", strip=True).split("|") if v] if meta else []
+        year = next((v for v in values if re.fullmatch(r"(19|20)\d{2}", v)), "")
+        area = next((v for v in values if v != year and "," not in v and "，" not in v), "")
+        genre = next((v for v in values if "," in v or "，" in v), "")
+
+        info = {}
+        for dl in section.select("dl"):
+            label = ""
+            for child in dl.children:
+                if getattr(child, "name", None) == "dt":
+                    label = _text(child).rstrip(":： ")
+                elif getattr(child, "name", None) == "dd" and label:
+                    info[label] = _text(child)
+                    label = ""
+
+        sources = {}
+        for link in soup.select("a[data-detail-source][data-source-sid]"):
+            sid = link.get("data-source-sid") or ""
+            if sid and sid not in sources:
+                sources[sid] = (link.get("data-source-name")
+                                or _text(link.select_one(".amj-source-name"))
+                                or "线路" + sid)
+
+        lines, groups = [], []
+        for sid, name in sources.items():
+            panel = soup.select_one('div[data-pk-source-panel="%s"]' % sid)
+            episodes = []
+            if panel is not None:
+                for link in panel.select("a.module-play-list-link[href]"):
+                    if not re.search(r"/vodplay/\d+-%s-\d+\.html" % re.escape(sid),
+                                     link.get("href") or ""):
+                        continue
+                    episodes.append("%s$%s" % (_text(link) or "播放",
+                                               _abs(link.get("href"), self.host + "/")))
+            if not episodes:
+                episodes = ["正片$%s" % _abs("/vodplay/%s-%s-1.html" % (vid, sid),
+                                             self.host + "/")]
+            lines.append(name)
+            groups.append("#".join(episodes))
+
+        return {
+            "vod_id": vid,
+            "vod_name": _text(title),
+            "vod_pic": _https(image.get("src") or "") if image else "",
+            "vod_remarks": info.get("状态") or info.get("更新") or (values[-1] if values else ""),
+            "vod_year": year,
+            "vod_area": area,
+            "vod_type": genre,
+            "vod_actor": info.get("主演", ""),
+            "vod_director": info.get("导演", ""),
+            "vod_content": _text(section.select_one(".pk-synopsis"))[:2000],
+            "vod_play_from": "$$$".join(lines),
+            "vod_play_url": "$$$".join(groups),
+        }
+
+    # ---------- 接口 ----------
+
+    def homeContent(self, filter):
+        classes = [{"type_id": tid, "type_name": name} for tid, name in CATEGORIES]
+        cards = []
+        try:
+            cards = self._cards(self._get("/"))[:60]
+        except Exception as error:
+            self._note(error)
+        result = {"class": classes, "list": cards}
+        if filter:
+            groups = {}
+            for tid, _ in CATEGORIES:
+                try:
+                    values = self._filters(tid)
+                    if values:
+                        groups[tid] = values
+                except Exception as error:
+                    self._note(error)
+            if groups:
+                result["filters"] = groups
+        return result
+
+    def homeVideoContent(self):
+        try:
+            return {"list": self._cards(self._get("/"))[:60]}
+        except Exception as error:
+            self._note(error)
+            return {"list": []}
 
     def categoryContent(self, tid, pg, filter, extend):
         try:
@@ -381,26 +330,28 @@ class Spider(BaseSpider):
             if values.get(key):
                 segments[slot] = urllib.parse.quote(values[key], safe="")
         if page > 1:
-            segments[8] = str(page)
+            segments[PAGE_SLOT] = str(page)
         html = self._get("/vodshow/" + "-".join(segments) + ".html")
-        cards = parse_cards(html) or parse_cards_loose(html)
-        count = parse_page_count(html)
-        return self._result(self._diag(cards), page, count, len(cards) * count if cards else 0)
+        return self._result(self._cards(html), page, self._page_count(html))
 
     def searchContent(self, key, quick, pg="1"):
         try:
             page = max(1, int(pg))
         except Exception:
             page = 1
-        keyword = str(key or "").strip()[:80]
+        keyword = str(key or "").strip()
         if not keyword:
             return self._result([], page)
         path = "/vodsearch/-------------.html?wd=" + urllib.parse.quote(keyword)
         if page > 1:
             path += "&page=%d" % page
         html = self._get(path)
-        cards = parse_cards(html) or parse_cards_loose(html)
-        return self._result(self._diag(cards), page, 1, len(cards))
+        return self._result(self._cards(html), page, 1)
+
+    @staticmethod
+    def _result(items, page=1, pagecount=1):
+        return {"page": page, "pagecount": max(1, pagecount), "limit": 48,
+                "total": 0, "list": items}
 
     def _video_id(self, value):
         value = str(value)
@@ -410,52 +361,50 @@ class Spider(BaseSpider):
         return match.group(1) if match else ""
 
     def detailContent(self, ids):
+        self.init("")
         value = ids[0] if isinstance(ids, (list, tuple)) and ids else ids
         vid = self._video_id(value)
-        if not vid:
-            return {"list": []}
         now = time.time()
         hit = self._det_cache.get(vid)
-        if hit and now - self._det_at < 120:
+        if hit and (now - self._cache_at) < 120:
             return {"list": [hit]}
-        html = self._get("/voddetail/%s.html" % vid)
-        detail = parse_detail(html, vid)
-        if detail:
-            self._det_cache[vid] = detail
-            self._det_at = now
-            return {"list": [detail]}
-        if self.show_diag and not html:
-            return {"list": [{
-                "vod_id": vid, "vod_name": "诊断：详情页面为空",
-                "vod_content": self.http.last_error or "请求未返回内容",
-                "vod_play_from": "", "vod_play_url": "",
-            }]}
-        return {"list": []}
+        try:
+            detail = self._detail(vid) if vid else None
+            if detail:
+                self._det_cache[vid] = detail
+                self._cache_at = now
+            return {"list": [detail] if detail else []}
+        except Exception as error:
+            self._note(error)
+            return {"list": []}
 
     def _play(self, url, kind=""):
-        path = urllib.parse.urlsplit(str(url)).path.lower()
         ctype = ""
-        if path.endswith(".m3u8") or "m3u8" in str(kind).lower():
+        path = _path(url)
+        if "m3u8" in str(kind).lower() or path.endswith(".m3u8"):
             ctype = "application/vnd.apple.mpegurl"
         elif path.endswith((".mp4", ".m4v", ".mov")):
             ctype = "video/mp4"
-        elif path.endswith(".mpd"):
-            ctype = "application/dash+xml"
         return {"parse": 0, "jx": 0, "url": url,
                 "header": {"Referer": self.host + "/", "User-Agent": UA},
                 "contentType": ctype}
 
     def playerContent(self, flag, id, vipFlags):
+        self.init("")
         raw = str(id or "").strip()
         if "$" in raw:
             raw = raw.rsplit("$", 1)[-1]
         if not raw:
             return {"parse": 1, "jx": 0, "url": "", "header": {}}
-        if re.search(r"\.(m3u8|mp4|m4v|mov|mpd)(?:\?|$)", raw, re.I):
+        if self.isVideoFormat(raw):
             return self._play(raw)
 
-        play_url = _abs(raw)
-        html = self._get(play_url, referer=play_url)
+        play_url = _abs(raw, self.host + "/")
+        try:
+            html = self._request(play_url, play_url)
+        except Exception as error:
+            self._note(error)
+            html = ""
         config = {}
         match = re.search(r'<script[^>]*id="amj-player-data"[^>]*>([\s\S]*?)</script>', html)
         if match:
@@ -463,14 +412,6 @@ class Spider(BaseSpider):
                 config = json.loads(match.group(1))
             except Exception:
                 pass
-        if not config:
-            match = re.search(r"player_[a-zA-Z0-9_]+\s*=\s*(\{.*?\})", html, re.S)
-            if match:
-                try:
-                    config = json.loads(match.group(1))
-                except Exception:
-                    pass
-
         token = str(config.get("url") or "").replace("\\/", "/")
         encrypt = int(config.get("encrypt") or 0)
         if encrypt == 1:
@@ -482,18 +423,20 @@ class Spider(BaseSpider):
             except Exception:
                 token = ""
         elif encrypt >= 4:
-            response = self.http.post(self.host + "/amj-play.php",
-                                      data={"token": str(config.get("url") or "")},
-                                      referer=play_url)
             try:
-                payload = json.loads(response)
-            except Exception:
-                payload = {}
-            if payload.get("error") or not payload.get("url"):
-                return {"parse": 1, "jx": 0, "url": play_url,
-                        "header": {"User-Agent": UA}}
-            return self._play(str(payload["url"]).replace("\\/", "/"),
-                              payload.get("type") or "")
+                form = urllib.parse.urlencode({"token": str(config.get("url") or "")}).encode()
+                req = urllib.request.Request(
+                    self.host + "/amj-play.php", data=form,
+                    headers={"User-Agent": UA, "Referer": play_url,
+                             "Content-Type": "application/x-www-form-urlencoded"})
+                with self._opener.open(req, timeout=TIMEOUT) as response:
+                    payload = json.loads(response.read().decode("utf-8", "replace"))
+                if payload.get("url"):
+                    return self._play(str(payload["url"]).replace("\\/", "/"),
+                                      payload.get("type") or "")
+            except Exception as error:
+                self._note(error)
+            return {"parse": 1, "jx": 0, "url": play_url, "header": {"User-Agent": UA}}
 
         if token.startswith("http"):
             return self._play(token, config.get("type") or "")
@@ -512,8 +455,4 @@ class Spider(BaseSpider):
         return [404, "text/plain", "", None]
 
     def destroy(self):
-        try:
-            if self.http.s:
-                self.http.s.close()
-        except Exception:
-            pass
+        return "destroy"
