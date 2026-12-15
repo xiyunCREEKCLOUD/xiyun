@@ -599,17 +599,17 @@ class Spider(_BaseSpider):
                     flag = site
                 merged.append([flag, site, list(episodes)])
 
-            # 静态排序：已知可直连解析的 maccms 站排前面（TVBox 默认点第一条），需外部解析的排后面兜底
-            direct_keys = ("饭搭子", "fdzys", "番茄", "fqdm")
-            parse_keys = ("sotvla", "ikanbot", "爱看", "机器人")
-
+            # 静态排序：优先同域、无加密、标准端口的直链站（FongMi/TVBox 默认点第一条）
+            # 番茄(fqdm)的分片在 9999 非标准端口、部分盒子网络连不上，降级到第二梯队。
             def _rank(entry):
                 low = (entry[0] + entry[1]).lower()
-                if any(k in low for k in direct_keys):
+                if any(k in low for k in ("饭搭子", "fdzys", "lzfile")):
                     return 0
-                if any(k in low for k in parse_keys):
-                    return 2
-                return 1
+                if any(k in low for k in ("番茄", "fqdm", "xluuss")):
+                    return 1
+                if any(k in low for k in ("sotvla", "ikanbot", "爱看", "机器人", "netflix")):
+                    return 3
+                return 2
 
             merged.sort(key=_rank)
 
@@ -725,6 +725,26 @@ class Spider(_BaseSpider):
                 return unescape(found.group(0)), 0
         return url, 1
 
+    def _flatten_m3u8(self, url):
+        """把 master playlist 展开为第一个子 m3u8 绝对地址（部分内核不解析嵌套 playlist）。
+        仅当内容确为 master（含 #EXT-X-STREAM-INF）时展开；普通/加密 m3u8 原样返回。"""
+        try:
+            if not re.search(r"\.m3u8(\?|$)", url, re.I):
+                return url
+            parts = urllib.parse.urlsplit(url)
+            ref = "%s://%s/" % (parts.scheme or "https", parts.netloc)
+            text = self._fetch(url, ttl=300, headers={"User-Agent": UA, "Referer": ref}) or ""
+            if "#EXT-X-STREAM-INF" in text:
+                for line in text.splitlines():
+                    line = line.strip()
+                    if line and not line.startswith("#"):
+                        child = _abs_url(unescape(line), url)
+                        if re.search(r"\.m3u8(\?|$)", child, re.I) and child != url:
+                            return child
+        except Exception as exc:
+            self._note("flatten m3u8", exc)
+        return url
+
     def _finish_play(self, url, referer=""):
         """按 TVBox / OK影视 通用契约组播放结果；直链用 url 字段。"""
         headers = {"User-Agent": UA}
@@ -751,7 +771,10 @@ class Spider(_BaseSpider):
         if not raw:
             return {"parse": 0, "jx": 0, "url": "", "playUrl": "", "header": {}}
         if self.isVideoFormat(raw):
-            return self._finish_play(raw, SITE + "/")
+            raw = self._flatten_m3u8(raw)
+            parts = urllib.parse.urlsplit(raw)
+            ref = "%s://%s/" % (parts.scheme or "https", parts.netloc) if parts.netloc else ""
+            return self._finish_play(raw, ref)
 
         result = {"parse": 1, "jx": 0, "url": raw, "playUrl": raw, "header": {"User-Agent": UA}}
         try:
@@ -770,8 +793,12 @@ class Spider(_BaseSpider):
                     except Exception:
                         continue
             if not need_parse and target:
-                host = urllib.parse.urlsplit(raw).netloc
-                ref = "https://%s/" % host if host else ""
+                # 展开 master playlist 到子 m3u8（部分内核不解析嵌套列表 → 一直转圈）
+                target = self._flatten_m3u8(target)
+                # 参照模板：Referer 必须是直链自身的域名（加密 m3u8 的相对 key 依赖同源 Referer），
+                # 不能用第三方详情页域名，否则播放器拿到 m3u8 却取不到 key → 有响应但播不出来。
+                parts = urllib.parse.urlsplit(target)
+                ref = "%s://%s/" % (parts.scheme or "https", parts.netloc) if parts.netloc else ""
                 return self._finish_play(target, ref)
             result["url"] = target
             result["playUrl"] = target
