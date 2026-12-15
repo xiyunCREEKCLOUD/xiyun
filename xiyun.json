@@ -64,8 +64,8 @@
       "filterable": 1,
       "playerType": 2
     },
-    {
-      "key": "咸鱼影视.py.py",
+     {
+      "key": "咸鱼影视.py",
       "name": "咸鱼 | 影视",
       "type": 3,
       "api": "./py/jxw888_20261215.py",
@@ -75,6 +75,7 @@
       "filterable": 1,
       "playerType": 2
     },
+
      {
       "key": "咖咖影视.py",
       "name": "咖咖 | 影视",
@@ -86,6 +87,7 @@
       "filterable": 1,
       "playerType": 2
     },
+
     {
       "key": "大白熊影视.py",
       "name": "大白熊 | 影视",
@@ -101,15 +103,13 @@
       "key": "新爱美剧",
       "name": "新爱美剧 | 影视",
       "type": 3,
-      "api": "./py/新爱美剧.py",
+      "api": "./lib/新爱爱美剧.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
     },
-
-
     {
       "key": "爱美剧",
       "name": "爱美剧 | 影视",
