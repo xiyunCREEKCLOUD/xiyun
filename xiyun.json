@@ -4,7 +4,7 @@
   "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/Creek Cloud_3507485b5e251.png",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
-    {
+     {
       "key": "豆瓣",
       "name": "豆瓣 | 首页防失联1139944964",
       "type": 3,
