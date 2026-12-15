@@ -8,7 +8,6 @@
 
 import gzip
 import hashlib
-import http.cookiejar
 import json
 import re
 import threading
@@ -17,6 +16,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
+
+try:
+    import http.cookiejar
+except ImportError:
+    http = type('X', (), {})()
+    http.cookiejar = type('X', (), {'CookieJar': lambda: None})()
 
 try:
     from base.spider import Spider as _BaseSpider
@@ -188,9 +193,24 @@ class Spider(_BaseSpider):
         self._cache = {}
         self._lock = threading.RLock()
         self._blocked = {}
-        self._opener = urllib.request.build_opener(
+        # TVBox / 模拟器 Python 的 CA 证书库常不全，https 会因证书校验失败全挂。
+        # 显式禁用校验（基准行为），否则首页/详情/播放一律为空。
+        _handlers = [
             urllib.request.ProxyHandler({}),
-            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
+        ]
+        try:
+            import ssl
+            _ctx = ssl.create_default_context()
+            _ctx.check_hostname = False
+            _ctx.verify_mode = ssl.CERT_NONE
+            try:
+                _handlers.append(urllib.request.HTTPSHandler(context=_ctx))
+            except Exception:
+                pass
+        except Exception:
+            pass
+        self._opener = urllib.request.build_opener(*_handlers)
 
     def getName(self):
         return '多多影视┃[py]'
@@ -358,13 +378,24 @@ class Spider(_BaseSpider):
             rows = list(data.get('recommend') or [])
             for cat in data.get('categories') or []:
                 rows.extend(cat.get('videos') or [])
-            result = {'class': classes, 'list': self._cards(rows, 60)}
+            cards = self._cards(rows, 60)
+            # 状态卡片：确认新代码是否加载 + 当前域名 + 请求是否成功。
+            status = 'OK' if cards else ('请求失败:' + self.last_error[:60] if self.last_error else '无数据')
+            cards.insert(0, {
+                'vod_id': '__status__',
+                'vod_name': '【状态】%s · %s' % (self.host.replace('https://', ''), status),
+                'vod_pic': '',
+                'vod_remarks': '多多影视v2.1',
+            })
+            result = {'class': classes, 'list': cards}
             if filter:
                 result['filters'] = {c['type_id']: self._filters() for c in classes}
             return result
         except Exception as error:
             self._note(error)
-            return {'class': [{'type_id': t, 'type_name': n} for t, n in CATEGORIES], 'list': []}
+            return {'class': [{'type_id': t, 'type_name': n} for t, n in CATEGORIES],
+                    'list': [{'vod_id': '__status__', 'vod_name': '【状态】异常:' + self.last_error[:60],
+                              'vod_pic': '', 'vod_remarks': '多多影视v2.1'}]}
 
     def homeVideoContent(self):
         self.init('')
