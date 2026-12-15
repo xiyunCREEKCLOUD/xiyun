@@ -43,6 +43,20 @@ CATEGORIES = [
     ("46", "短剧剧场"),
 ]
 
+# 线路英文标识 -> 官网展示中文名（取自站点播放器 lineMeta 映射）
+LINE_META = {
+    "youzi": "佛爷", "ffm3u8": "非凡", "dyttm3u8": "高清", "lzm3u8": "量子",
+    "jsm3u8": "迅捷", "wsym3u8": "备用", "rym3u8": "如意短剧", "ruyi": "如意备用",
+    "ikm3u8": "爱坤", "zuidam3u8": "最大", "modum3u8": "魔都", "z360m3u8": "快",
+    "xiguam3u8": "西瓜", "snm3u8": "索尼", "tpm3u8": "淘片", "tpiframe": "淘片网页版",
+    "360zy": "快备用", "zhuzhu": "咸鱼", "daqi": "玫瑰",
+    "zhuzhu4k": "咸鱼4K", "daqi4k": "玫瑰4K",
+}
+# 支持子线路（/sub.php）的主线路标识
+SUB_SRC_CODES = ("zhuzhu", "youzi", "daqi", "zhuzhu4k", "daqi4k")
+# 子线路中走 mp4 直连后缀的代码（其余走 m3u8）
+MP4_SUB_CODES = ("bytedance", "BBA", "Ace", "youku", "qq", "qiyi")
+
 
 class _Node(object):
     """轻量 DOM 节点。"""
@@ -626,9 +640,105 @@ class Spider(_BaseSpider):
                         built.append({"name": name, "eps": eps})
                 if built:
                     obj["lines"] = built
+            # 解析子线路源 id：window.__SUB_SRC = {"zhuzhu":"1189178"}
+            sub_match = re.search(r"window\.__SUB_SRC\s*=\s*(\{[^}]*\})", html or "")
+            if sub_match:
+                try:
+                    obj["__sub_src"] = json.loads(sub_match.group(1))
+                except (ValueError, TypeError):
+                    obj["__sub_src"] = {}
             return obj
         except (ValueError, TypeError):
             return None
+
+    def _sub_lines(self, src, vid):
+        """调 /sub.php 拉某主线路的中文子线路列表：[(name, code, n), ...]。"""
+        if not src or not vid:
+            return []
+        url = "/sub.php?src={}&v={}".format(urllib.parse.quote(str(src)), urllib.parse.quote(str(vid)))
+        try:
+            text = self._fetch(url, ttl=600)
+            obj = json.loads(text)
+            if not obj.get("ok"):
+                return []
+            result = []
+            for item in obj.get("lines") or []:
+                name = str(item.get("name") or "").strip()
+                code = str(item.get("code") or "").strip()
+                n = item.get("n")
+                if name and code:
+                    result.append((name, code, n))
+            return result
+        except Exception as error:
+            self._note("子线路 {}: {}".format(src, error))
+            return []
+
+    @staticmethod
+    def _rewrite_sub_url(url, code, n):
+        """把主线路某集的 URL 改写成指定子线路（line=n、code、后缀）。"""
+        if not url:
+            return url
+        # line 序号
+        if n is not None:
+            url = re.sub(r"([?&])line=\d+", lambda m: m.group(1) + "line=" + str(n), url)
+        # code
+        if code:
+            if re.search(r"[?&]code=", url):
+                url = re.sub(r"([?&]code=)[^&]*", lambda m: m.group(1) + code, url)
+            else:
+                url += "&code=" + code
+        # 后缀：mp4 类子线路改 .mp4
+        ext = "mp4" if code in MP4_SUB_CODES else "m3u8"
+        url = re.sub(r"/fenzhu/play\.(?:mp4|m3u8)\?", "/fenzhu/play." + ext + "?", url)
+        return url
+
+    def _assemble_lines(self, cfg):
+        """把 VOD 线路组装成 (线路名, 分集串) 列表。
+        - 线路名按官网中文映射（LINE_META）
+        - 有子线路的主线路展开成多条中文子线路，每条给出可直接播放的分集 URL
+        """
+        shows, groups = [], []
+        sub_src = cfg.get("__sub_src") or {}
+        used = set()
+        for line in cfg.get("lines") or []:
+            raw_name = str(line.get("name") or "").strip()
+            eps = line.get("eps") or []
+            if not eps:
+                continue
+            base_label = LINE_META.get(raw_name) or _label(raw_name) or "线路"
+            # 有子线路：展开成多条中文子线路
+            if raw_name in SUB_SRC_CODES and sub_src.get(raw_name):
+                subs = self._sub_lines(raw_name, sub_src.get(raw_name))
+                if subs:
+                    for sub_name, code, n in subs:
+                        show = "{}·{}".format(base_label, sub_name)
+                        if show in used:
+                            continue
+                        pieces = []
+                        for ep in eps:
+                            title = _label(ep.get("t") or "") or "播放"
+                            url = self._rewrite_sub_url(str(ep.get("u") or "").replace("\\/", "/"), code, n)
+                            if url:
+                                pieces.append("{}${}".format(title, url))
+                        if pieces:
+                            used.add(show)
+                            shows.append(show)
+                            groups.append("#".join(pieces))
+                    continue
+            # 普通线路：中文名 + 原始分集
+            if base_label in used:
+                base_label = raw_name or base_label
+            pieces = []
+            for ep in eps:
+                title = _label(ep.get("t") or "") or "播放"
+                url = str(ep.get("u") or "").replace("\\/", "/")
+                if url:
+                    pieces.append("{}${}".format(title, url))
+            if pieces:
+                used.add(base_label)
+                shows.append(base_label)
+                groups.append("#".join(pieces))
+        return shows, groups
 
     def _play_page(self, vid):
         """播放页（第1集/默认线路）包含完整 VOD 配置。"""
@@ -651,18 +761,7 @@ class Spider(_BaseSpider):
                   "vod_remarks": _label(cfg.get("remarks")),
                   "vod_actor": str(cfg.get("actor") or ""), "vod_director": str(cfg.get("director") or ""),
                   "vod_content": str(cfg.get("content") or "")[:2000]}
-        shows, groups = [], []
-        for line in cfg.get("lines") or []:
-            name = _label(line.get("name") or "") or "线路"
-            eps = []
-            for ep in line.get("eps") or []:
-                title = _label(ep.get("t") or "") or "播放"
-                url = str(ep.get("u") or "").replace("\\/", "/")
-                if url:
-                    eps.append("{}${}".format(title, url))
-            if eps:
-                shows.append(name)
-                groups.append("#".join(eps))
+        shows, groups = self._assemble_lines(cfg)
         if shows:
             result["vod_play_from"] = "$$$".join(shows)
             result["vod_play_url"] = "$$$".join(groups)
@@ -727,19 +826,7 @@ class Spider(_BaseSpider):
             if not result.get("type_name") and cfg.get("type_name"):
                 result["type_name"] = str(cfg["type_name"])
         if cfg and cfg.get("lines"):
-            shows, groups = [], []
-            for line in cfg.get("lines") or []:
-                name = _label(line.get("name") or "") or "线路"
-                eps = []
-                for ep in line.get("eps") or []:
-                    title = _label(ep.get("t") or "") or "播放"
-                    url = str(ep.get("u") or "").replace("\\/", "/")
-                    if not url:
-                        continue
-                    eps.append("{}${}".format(title, url))
-                if eps:
-                    shows.append(name)
-                    groups.append("#".join(eps))
+            shows, groups = self._assemble_lines(cfg)
             if shows:
                 result["vod_play_from"] = "$$$".join(shows)
                 result["vod_play_url"] = "$$$".join(groups)
