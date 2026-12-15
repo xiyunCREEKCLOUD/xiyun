@@ -74,12 +74,14 @@ class _HTTP(object):
         if not self.s:
             self.last_error = "缺少 requests 模块"
             return ""
-        headers = {"User-Agent": UA}
+        headers = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate"}
         if referer:
             headers["Referer"] = referer
+        # 本站 CDN 对不带查询串的请求返回 zstd（requests 默认无法解码），
+        # 因此所有 GET 默认带一个变化参数绕开边缘缓存，这是必须的本机适配。
         target = _abs(url)
         try:
-            resp = self.s.get(target, headers=headers, timeout=(6, timeout))
+            resp = self.s.get(self._url(target), headers=headers, timeout=(6, timeout))
             if (resp.headers.get("Content-Encoding") or "").lower() == "zstd":
                 resp = self.s.get(self._url(target), headers=headers, timeout=(6, timeout))
             resp.encoding = resp.apparent_encoding or "utf-8"
@@ -416,11 +418,18 @@ class Spider(BaseSpider):
         hit = self._det_cache.get(vid)
         if hit and now - self._det_at < 120:
             return {"list": [hit]}
-        detail = parse_detail(self._get("/voddetail/%s.html" % vid), vid)
+        html = self._get("/voddetail/%s.html" % vid)
+        detail = parse_detail(html, vid)
         if detail:
             self._det_cache[vid] = detail
             self._det_at = now
             return {"list": [detail]}
+        if self.show_diag and not html:
+            return {"list": [{
+                "vod_id": vid, "vod_name": "诊断：详情页面为空",
+                "vod_content": self.http.last_error or "请求未返回内容",
+                "vod_play_from": "", "vod_play_url": "",
+            }]}
         return {"list": []}
 
     def _play(self, url, kind=""):
