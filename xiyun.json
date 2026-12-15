@@ -53,18 +53,7 @@
       "filterable": 1,
       "playerType": 2
     },
-     {
-      "key": "未知搜索.py",
-      "name": "未知搜索 | 影视",
-      "type": 3,
-      "api": "./py/未知搜索.py",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-  {
+    {
       "key": "HG.py",
       "name": "HG | 影视",
       "type": 3,
