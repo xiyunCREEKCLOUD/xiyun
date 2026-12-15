@@ -1,588 +1,359 @@
 央视,#genre#
-CCTV1 线路3,http://119.91.19.41:1212/migu720.php?id=cctv1
-CCTV5 线路3,http://221.226.51.220:50081/newlive/live/hls/5/live.m3u8
-CCTV5+ 线路3,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=641886773
-CCTV5+ 线路4,http://221.226.51.220:50081/newlive/live/hls/6/live.m3u8
-CCTV7 线路3,http://221.226.51.220:50081/newlive/live/hls/8/live.m3u8
-CCTV7 线路4,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=673168121
-CCTV9 线路3,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=673168140
-CCTV13 线路3,http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
-CCTV14 线路3,http://119.91.19.41:1212/migu720.php?id=cctv14
-CCTV17 线路3,http://119.91.19.41:1212/migu720.php?id=cctv17
-CGTN 线路1,https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
-CGTN 线路2,https://english-liveali.cgtn.com/hls/yypdyyctzb/yypdyyctzbhd/playlist.m3u8
-CGTN 线路3,https://english-livebkali.cgtn.com/live/encgtn_1.m3u8
-CGTN 线路4,http://119.91.19.41:1212/migu720.php?id=cgtn
-CGTN 线路5,https://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8
-CGTN纪录 线路1,https://english-liveali.cgtn.com/hls/yypdjlctzb/yypdjlctzbcd/playlist.m3u8
-CGTN纪录 线路2,https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
-CGTN纪录 线路4,https://english-liveali.cgtn.com/hls/yypdjlctzb/yypdjlctzbhd/playlist.m3u8
-CGTN纪录 线路5,https://english-livebkali.cgtn.com/live/doccgtn_2.m3u8
-CGTN纪录 线路6,https://english-liveali.cgtn.com/hls/yypdjlctzb/playlist.m3u8
-CGTN法语 线路1,http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
-CGTN西语 线路1,https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd/playlist.m3u8
-CGTN西语 线路2,https://0472.org/hls/cgtnx.m3u8
-CGTN阿语 线路1,https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8
-CGTN阿语 线路2,https://0472.org/hls/cgtna.m3u8
-卫视,#genre#
-北京卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=bjws
-北京卫视 线路4,http://47.92.94.193:10086/migu.php?pid=630287636
-北京卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7456.m3u8
-东方卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=dfws
-东方卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7463.m3u8
-江苏卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=jsws
-江苏卫视 线路4,http://59.172.112.202:8000/hls/20/index.m3u8
-广东卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=gdws
-广东卫视 线路4,https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4
-广东卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7471.m3u8
-辽宁卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=lnws
-辽宁卫视 线路4,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=630291707
-辽宁卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7472.m3u8
-河北卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=hbws
-河北卫视 线路4,http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8
-河北卫视 线路5,http://27.211.184.159:3000/962042070
-河北卫视 线路6,https://event.pull.hebtv.com/live/live101.m3u8
-河北卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7480.m3u8
-江西卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=jxws
-江西卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7481.m3u8
-陕西卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=shanxiws
-陕西卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7457.m3u8
-河南卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=henanws
-河南卫视 线路5,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=790187291
-河南卫视 线路6,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7469.m3u8
-湖北卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=hubeiws
-湖北卫视 线路4,http://59.172.112.202:8000/hls/17/index.m3u8
-湖北卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7478.m3u8
-吉林卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=jlws
-吉林卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7461.m3u8
-青海卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=qhws
-海南卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=hainanws
-海南卫视 线路4,http://43.248.116.62:1100/difang/hainan/hainan.php?id=hnws
-海南卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7460.m3u8
-重庆卫视 线路2,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7466.m3u8
-宁夏卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=nxws
-宁夏卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7462.m3u8
-黑龙江卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=hljws
-黑龙江卫视 线路4,http://118.122.144.115:8888/newlive/live/hls/38/live.m3u8
-黑龙江卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7485.m3u8
-大湾区卫视 线路2,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7493.m3u8
-农林卫视 线路2,http://47.92.94.193:10086/migu.php?pid=956904896
-兵团卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=btws
-兵团卫视 线路4,http://112.123.243.37:50085/tsfile/live/0112_1.m3u8?key=txiptv&playlive=0&authid=0
-兵团卫视 线路6,http://47.92.94.193:10086/migu.php?pid=956923145
-兵团卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7482.m3u8
-三沙卫视 线路2,http://43.248.116.62:1100/difang/hainan/hainan.php?id=ssws
-三沙卫视 线路3,https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8
-三沙卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7484.m3u8
-新疆卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=xjws
-新疆卫视 线路3,http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd
-新疆卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7464.m3u8
-山西卫视 线路3,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=sxws
-山西卫视 线路4,http://112.123.243.37:50085/tsfile/live/0120_1.m3u8?key=txiptv&playlive=0&authid=0
-山西卫视 线路5,http://43.248.116.62:1100/difang/shanxi/shanxi.php?id=sxws
-山西卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7476.m3u8
-浙江卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=zjws
-浙江卫视 线路3,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7486.m3u8
-天津卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=tjws
-天津卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7473.m3u8
-西藏卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=xzws
-西藏卫视 线路3,http://43.248.116.62:1100/difang/xizang/xizang.php?id=xzws
-西藏卫视 线路6,http://38.75.136.137:98/gslb/dsdqpub/xzws.m3u8?auth=testpub
-西藏卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7487.m3u8
-甘肃卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=gsws
-甘肃卫视 线路3,https://live.gstv.com.cn/live/oxfhvoy.m3u8
-甘肃卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7494.m3u8
-安徽卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=ahws
-安徽卫视 线路3,http://118.122.144.115:8888/newlive/live/hls/40/live.m3u8
-安徽卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7474.m3u8
-山东卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=sdws
-山东卫视 线路4,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7465.m3u8
-四川卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=scws
-四川卫视 线路4,http://home.szjim.top:4000/udp/239.77.0.159:5146
-四川卫视 线路5,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7483.m3u8
-云南卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=ynws
-云南卫视 线路4,http://43.248.116.62:1100/difang/yunnan/yunnan2.php?id=ynws
-云南卫视 线路6,http://home.szjim.top:4000/udp/239.253.43.37:5146
-云南卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7491.m3u8
-广西卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=gxws
-广西卫视 线路6,http://home.szjim.top:4000/udp/239.253.43.36:5146
-广西卫视 线路7,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7467.m3u8
-内蒙古卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=nmgws
-内蒙古卫视 线路3,http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
-内蒙古卫视 线路4,http://121.57.88.206:898/hls/19/index.m3u8
-内蒙古卫视 线路6,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7458.m3u8
-深圳卫视 线路1,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7468.m3u8
-贵州卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=gzws
-贵州卫视 线路3,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7477.m3u8
-东南卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/xxqg.php?id=dnws
-东南卫视 线路3,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7475.m3u8
-北京,#genre#
-北京卫视 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjws
-北京文艺 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjwy
-纪实科教 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjys
-北京财经 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjcj
-北京体育 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjty
-北京生活 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjsh
-北京新闻 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=bjxw
-北京新闻 线路2,http://livebjsy.chinamcache.com/live/zb01.m3u8
-卡酷少儿 线路1,http://jiu.xiaoyidian.cn:40/beijing/beijing.php?id=kkse
-河北,#genre#
-河北 线路1,https://event.pull.hebtv.com:443/live/live101.m3u8
-河北公共 线路1,http://1.94.31.214/php/hebei.php?id=hbgg
-河北大美河北 线路1,https://event.pull.hebtv.com/live/live102.m3u8
-河北少儿 线路1,http://1.94.31.214/php/hebei.php?id=sekj
-河北影视 线路1,http://tv.pull.hebtv.com/jishi/yingshijupindao.m3u8?t=1893427200&k=2bbbb53c494c02c044ed8805c541df4e
-河北经济 线路1,http://1.94.31.214/php/hebei.php?id=jjsh
-张家口一套 线路1,https://nlive.zjkgdcs.com:8572/live/xwzhpd.m3u8
-张家口二套 线路1,https://nlive.zjkgdcs.com:8572/live/zjktv2.m3u8
-石家庄文化娱乐 线路1,https://live.sjzntv.cn/rftlive/849ad206f7744df093416f1f546d370a/849ad206f7744df093416f1f546d370a.m3u8
-枣强综合 线路1,http://hbzqdb.chinashadt.com:1937/live/zqzh.stream_360p/playlist.m3u8
-山西,#genre#
-山西影视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxys
-山西文体生活 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxwtsh
-山西社会与法治 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxshfz
-山西经济 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxjj
-山西卫视 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxws
-山西黄河 线路2,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=sxhh
-大同新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=dt1
-长治新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsx.php?id=cz1
-垣曲综合 线路1,https://media.yqrmt.com/hls/hd-live.m3u8
-太谷新闻综合 线路1,https://p2.vzan.com/slowlive/596867413819827251/live.m3u8
-安泽综合 线路1,https://qnwjgp6u.live.sxmty.com/live/hls/dbc13d75496d4203ae47dbefbc4ecec2/f6f863a0944346819c63bb413b5bd35c.m3u8
-屯留综合 线路1,https://f3jok3az.live.sxmty.com/live/hls/ebaa2bf2e7f94dc79d4e642ac76d2415/0d97361a940348729fbd0ee3f4eb9e47.m3u8
-左云电视台 线路1,https://wu31afbh.live.sxmty.com/live/hls/c5a0ebd3e73b4c4cbc91ea3b9abf1f54/51859030f2384070bf5bedce43126f6b-1.m3u8
-怀仁综合 线路1,https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8
-阳曲综合 线路1,https://83awgyp5.live.sxmty.com/live/hls/6f6f4b36f9bd42628b718b595ba507ed/724b7e8907a8414d873eb2a2f69bfa18.m3u8
-内蒙古,#genre#
-内蒙古农牧 线路1,http://play1-qk.nmtv.cn/live/1769652168071023.m3u8
-内蒙古新闻综合 线路1,http://play1-qk.nmtv.cn/live/1769652054950003.m3u8
-内蒙古经济生活 线路1,http://play1-qk.nmtv.cn/live/1769652200508020.m3u8
-乌海新闻综合 线路1,http://play1-qk.nmtv.cn/live/1735546358166026.m3u8
-内蒙乌兰察布新闻综合 线路1,http://play1-qk.nmtv.cn/live/1735546836103043.m3u8
-鄂尔多斯新闻综合 线路1,http://play1-qk.nmtv.cn/live/1735546299241021.m3u8
-阿拉善新闻综合 线路1,http://play1-qk.nmtv.cn/live/1735547046115053.m3u8
-辽宁,#genre#
-大连新闻综合 线路1,http://jiu.xiaoyidian.cn:40/sf/dlyun/大连新闻综合.php?id=xwzh
-大连生活 线路1,http://jiu.xiaoyidian.cn:40/sf/dlyun/大连生活.php?id=shpd
-大连文体 线路1,http://jiu.xiaoyidian.cn:40/sf/dlyun/大连文体.php?id=wtpd
-吉林,#genre#
-四平新闻综合 线路1,http://stream2.jlntv.cn/sptv/sd/live.m3u8
-延边卫视 线路1,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
-延边朝鲜语综合 线路1,https://srs.iyb983.cn/video/ybtv1/index.m3u8
-延边汉语综合 线路1,https://srs.iyb983.cn/video/ybtv2/index.m3u8
-松原新闻综合 线路1,http://stream2.jlntv.cn/sytv/sd/live.m3u8
-白城新闻综合 线路1,http://stream2.jlntv.cn/baicheng1/sd/live.m3u8
-白山公共 线路1,http://stream8.jlntv.cn/baishan2/playlist.m3u8?zjild
-白山旅游生活 线路1,http://stream8.jlntv.cn/baishan2/playlist.m3u8
-辽源新闻综合 线路1,http://stream2.jlntv.cn/liaoyuan1/sd/live.m3u8
-通化新闻 线路1,http://stream2.jlntv.cn/tonghua1/sd/live.m3u8
-东丰综合 线路1,http://stream5.jlntv.cn/df/playlist.m3u8
-东辽综合 线路1,http://stream5.jlntv.cn/dl/playlist.m3u8
-临江综合 线路1,http://stream8.jlntv.cn/linjiang/playlist.m3u8
-伊通综合 线路1,http://stream6.jlntv.cn/yt/playlist.m3u8
-公主岭综合 线路1,http://stream5.jlntv.cn/gzl/playlist.m3u8
-吉林辉南综合 线路1,http://stream5.jlntv.cn/hn/playlist.m3u8
-图们综合 线路1,http://stream6.jlntv.cn/tm/playlist.m3u8
-扶余综合 线路1,http://stream6.jlntv.cn/fy/playlist.m3u8
-柳河综合 线路1,http://stream5.jlntv.cn/lh/sd/live.m3u8
-梨树综合 线路1,http://stream6.jlntv.cn/ls/playlist.m3u8
-榆树综合 线路1,http://stream11.jlntv.cn/yushuds/sd/live.m3u8
-梅河口综合 线路1,http://43.248.116.62:1100/difang/jilin/tonghua.php?id=thmhkzh
-永吉综合 线路1,http://stream10.jlntv.cn/yongji/sd/live.m3u8
-珲春新闻综合 线路1,http://stream8.jlntv.cn/hctv/sd/live.m3u8
-白城洮南综合 线路1,http://stream5.jlntv.cn/tn/playlist.m3u8
-磐石综合 线路1,http://stream5.jlntv.cn/ps/playlist.m3u8
-舒兰新闻综合 线路1,http://stream8.jlntv.cn/shulan/sd/live.m3u8
-辉南新闻综合 线路1,http://stream5.jlntv.cn/hn/sd/live.m3u8
-通榆综合 线路1,http://stream6.jlntv.cn/ty/playlist.m3u8
-镇赉综合 线路1,http://stream6.jlntv.cn/zl/playlist.m3u8
-靖宇综合 线路1,http://stream8.jlntv.cn/jytv/sd/live.m3u8?zjild
-龙井综合 线路1,http://stream8.jlntv.cn/ljtv/sd/live.m3u8
-江苏,#genre#
-苏州文化生活 线路1,https://live-auth.51kandianshi.com/szgd/csztv3.m3u8
-苏州新闻综合 线路1,http://36.137.190.15:5021/live_hls/1/playlist.m3u8
-无锡移动电视 线路1,http://m.m3u8.wifiwx.com/live/wifiwx-494.m3u8
-苏州生活资讯 线路1,https://live-auth.51kandianshi.com/szgd/csztv5.m3u8
-苏州电影娱乐信息 线路1,https://live-auth.51kandianshi.com/szgd/csztv4.m3u8
-镇江新闻综合 线路1,http://cm-wshls.homecdn.com/live/2aa50.m3u8
-吴江新闻综合 线路1,https://ctlive2.wjdaily.com/wjtv/ch1.m3u8
-常熟综合 线路1,https://encshplay.21cs.cn/cstv1/cstv1.m3u8
-张家港民生 线路1,http://3gvod.zjgonline.com.cn:1935/live/_definst_/shehuishenghuo_app/chunklist.m3u8
-靖江新闻综合 线路1,http://visit.jjbctv.com:1935/live/xwzhmb/playlist.m3u8
-浙江,#genre#
-浙江少儿 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjse
-浙江新闻 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjxw
-浙江经济生活 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjjjsh
-浙江国际 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjgj
-好易购 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjhyg
-之江纪录 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjzjjl
-浙江教科影视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjjkys
-浙江钱江 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjqj
-浙江卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjws
-浙江民生休闲 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjmsxx
-浙江休闲台 线路1,http://ali-m-l.cztv.com/channels/lantian/channel006/720p.m3u8
-浙江公共新闻 线路1,http://ali-m-l.cztv.com/channels/lantian/channel07/1080p.m3u8
-浙江教科 线路1,http://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
-浙江教育 线路1,http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8
-浙江民生 线路1,https://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
-浙江生活 线路1,http://43.248.116.62:1100/difang/zhejiang/zhejiang.php?id=zjjjsh
-浙江科教 线路1,https://ali-xwl.cztv.com/live/channel041080Plxw.m3u8
-浙江经视 线路1,http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8
-浙江钱江台 线路1,http://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?zzhed
-浙江钱江都市 线路1,https://ali-xwl.cztv.com/live/channel021080Plxw.m3u8
-丽水新闻综合 线路1,https://ali-xwl.cztv.com/live/lishuids.m3u8
-台州新闻综合 线路1,https://l.cztvcloud.com/channels/lantian/sxchannel10/1080p.m3u8
-嘉兴新闻综合 线路1,https://ali-xwl.cztv.com/live/jiaxingds.m3u8
-宁波新闻综合 线路1,https://ali-xwl.cztv.com/live/ningbods.m3u8
-杭州综合 线路1,http://l.cztvcloud.com/channels/lantian/sxchannel01/1080p.m3u8
-温州新闻综合 线路1,http://play-qk.wzrb.com.cn/live/1728463192330572.m3u8?auth_key=2044351793-fa66d1d33e3d426ca3dccb94845595d7-0-4bc36ce83dfac0c77ddd501ffe397bcc
-温州电视台 线路1,http://43.248.116.62:1100/difang/zhejiang/qukan.php?id=wzdt1
-湖州公共 线路1,https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e
-湖州文化娱乐 线路1,https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887
-湖州新闻综合 线路1,http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865
-绍兴公共 线路1,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8
-绍兴文化影视 线路1,http://live.shaoxing.com.cn/video/s10001-sxtv3/index.m3u8
-绍兴新闻综合 线路1,http://live.shaoxing.com.cn/video/s10001-sxhb/index.m3u8
-衢州新闻综合 线路1,https://ali-xwl.cztv.com/live/quzhouds.m3u8
-上虞新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8
-丽水庆元电视台 线路1,http://43.248.116.62:1100/difang/zhejiang/qukan.php?id=lsqy1
-云和新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXyunhe1/720p.m3u8
-余姚姚江文化 线路1,http://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8?zzhed
-余姚新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8
-余杭未来 线路1,http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8
-兰溪新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXlanxi1/720p.m3u8
-宁波余姚生活 线路1,http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8
-嵊州新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8?zzhed#http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8
-嵊泗综合 线路1,http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8?zzhed
-庆元新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXqingyuan1/720p.m3u8
-开化新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXkaihua1/720p.m3u8?zzhed
-文成新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXwencheng1/720p.m3u8
-新昌新闻综合 线路1,https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8
-新昌生活 线路1,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
-普陀新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8
-松阳综合 线路1,http://l.cztvcloud.com/channels/lantian/SXsongyang1/720p.m3u8?zzhed?
-桐庐综合 线路1,https://31666.hlsplay.aodianyun.com/tv_radio_31666/tv_channel_3566.m3u8?auth_key=4867613167-0-0-7e4d136d59c046f779f0c50461de5fe5&extra_key=ZsnRdSSZsd_55ssIU7GXV9vL2bVgmdCUfbd0zhEWRYtF1fIJa_P34oEH8HVCgRtNY3GLWcIgRP1lO0kocw3d7cCCfJYKu980fDypjkFzkHzqrB4amtUEsglZvsGvzYzoDZyioKwM9H2EUg0PFXBSWFJ1WyLLQNoQey-Q6kSGklw
-武义新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8
-永嘉新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXyongjia1/720p.m3u8
-江山电视台 线路1,http://play-sh13.quklive.com/live/1623117710666335.m3u8?auth_key=2027320874-f4ab7bf26c7f450398f90acd51fbe541-0-b9952255f66849bc8e7afaa8e6865488
-洞头综合 线路1,http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8
-缙云综合 线路1,http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8
-舟山普陀新闻综合 线路1,http://43.248.116.62:1100/difang/zhejiang/qukan.php?id=zspt1
-萧山新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8
-萧山生活 线路1,http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed
-萧山电视台 线路1,https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8
-萧山综合 线路1,http://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8
-衢江新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXqujiang1/720p.m3u8
-诸暨新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8
-象山综合 线路1,http://l.cztvcloud.com/channels/lantian/SXxiangshan1/720p.m3u8
-金华东阳综合 线路1,http://l.cztvcloud.com/channels/lantian/SXdongyang1/720p.m3u8
-龙泉综合 线路1,http://l.cztvcloud.com/channels/lantian/SXsongyang1/720p.m3u8
-龙游新闻综合 线路1,http://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8
-龙游生活 线路1,https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8
-安徽,#genre#
-安庆新闻综合 线路1,https://aq-live.media.xinhuamm.net/r/252b77197b104e1aa2456481204fb656.m3u8?auth_key=2341308330-0-0-4e8ffbdb0c0dcfab23e1b8962730f59d
-安庆经济生活 线路1,https://aq-live.media.xinhuamm.net/r/ed093a3514bd4174b1dbd5af8a8e0a9c.m3u8?auth_key=2341308528-0-0-1d8df1d541b495f33875e247c9300fc1
-池州新闻综合 线路1,http://gbds.chiznews.com:8037/live/xwzh.m3u8
-淮北矿业 线路1,http://xcblive.hbcoal.com/3/sd/live.m3u8
-芜湖新闻综合 线路1,http://43.248.116.62:1100/difang/anhui/wuhu.php?id=whxwzh
-芜湖生活 线路1,http://43.248.116.62:1100/difang/anhui/wuhu.php?id=whsh
-马鞍山科教生活 线路1,https://live.masbcx.cn/fe60c7f6a746404590186208394ceb43/935bce782af148c18a8048eabb0d7afa.m3u8?auth_key=2334657804-859d6a4ae6094480b20ff635612cd14d-0-8151ea4280c5f6a71fad438456ffa6df
-固镇新闻 线路1,http://www.guzhenm.com:7001/hls/hd-live.m3u8
-广德生活 线路1,https://live.gdtv.ah.cn/live/newsTV.m3u8
-祁门综合 线路1,http://file.qmxrmt.com/nmip-media/channellive/channel108622/playlist.m3u8
-金寨综合 线路1,http://file.kanjinzhai.cn/hls/jinzhaixw/playlist.m3u8
-福建,#genre#
-福州综合 线路1,http://live.zohi.tv/video/s10001-fztv-1/index.m3u8
-云霄综合 线路1,http://live.zzyxxw.com:85/live/xwzh.m3u8
-江西,#genre#
-上饶新闻综合 线路1,https://hls.quklive.com/live/play-sh-21.quklive.com/1758679893354090.m3u8?auth_key=2074041197-de7f47f4c71546efbd32c81488e7b369-0-e12da583e94c06189c5d3123f72d8270
-上饶经济旅游 线路1,https://hls.quklive.com/live/play-sh-21.quklive.com/1758679936307088.m3u8?auth_key=2074041375-f7420661d0514d3ca7f389cb109e9562-0-beb32b269e29632e1e8d831f168de50a
-吉安公共 线路1,https://play.jarmt.cn/live/b7431049d491429db72abcad0422f98c.m3u8
-吉安新闻综合 线路1,https://play.jarmt.cn/live/c3756d7171c348539cb9598232390460.m3u8
-丰城综合 线路1,http://play-sh13.quklive.com/live/1753663315049013.m3u8?auth_key=2079618218-43a81f8882264506923871b82faf8326-0-1b2ac19fffa1a603da6cb6e67161ac25
-德兴新闻综合 线路1,http://218.64.164.152:5021/live_hls/2/playlist.m3u8
-山东,#genre#
-烟台公共 线路1,http://live.yantaitv.cn/live/e50f104a4ffe4a41b2217cbda534146f/d86092e69df94668b33390278b061700-1.m3u8
-烟台影视 线路1,http://live.yantaitv.cn/live/e9f1d9045d474c31884d13fa4ffbbd16/a4a9b3704d854756907845107cc56129-1.m3u8
-东平民生 线路1,http://1.94.31.214/php/qilu.php?id=tadpms
-东平综合 线路1,http://1.94.31.214/php/qilu.php?id=tadpzh
-东营区新闻综合 线路1,http://1.94.31.214/php/qilu.php?id=dydyqxw
-临朐综合 线路1,http://1.94.31.214/php/qilu.php?id=wflqxw
-临沭生活 线路1,http://1.94.31.214/php/qilu.php?id=lyls2
-临沭综合 线路1,http://1.94.31.214/php/qilu.php?id=lyls1
-临淄生活 线路1,http://1.94.31.214/php/qilu.php?id=zblzsh
-乐陵新闻综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=dzllxw
-乐陵综合 线路1,http://1.94.31.214/php/qilu.php?id=dzllxw
-乐陵综艺 线路1,http://1.94.31.214/php/qilu.php?id=dzllcs
-任城影视 线路1,http://1.94.31.214/php/qilu.php?id=jircys
-任城新闻综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=jircxw
-兰陵综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lyllzh
-冠县综合 线路1,http://1.94.31.214/php/qilu.php?id=lcgxzh
-利津文化 线路1,http://1.94.31.214/php/qilu.php?id=dyljwh
-利津综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=dyljzh
-商河影视 线路1,http://1.94.31.214/php/qilu.php?id=jnshys
-即墨综合 线路1,http://1.94.31.214/php/qilu.php?id=qdjmzh
-商河综合 线路1,http://1.94.31.214/php/qilu.php?id=jnshzh
-嘉祥综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=jijiazh
-夏津公共 线路1,http://1.94.31.214/php/qilu.php?id=dzxjgg
-奎文电视台 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=wfkwtv
-夏津综合 线路1,http://1.94.31.214/php/qilu.php?id=dzxjzh
-威海环翠综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=whhczh
-宁津综合 线路1,http://1.94.31.214/php/qilu.php?id=dznjzh
-宁阳综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=tany1
-安丘综合 线路1,http://1.94.31.214/php/qilu.php?id=wfaqzh
-寿光综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=wfsgzh
-峄城综合 线路1,http://1.94.31.214/php/qilu.php?id=zzyczh
-平度新闻综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=qdpdxw
-平度生活 线路1,http://1.94.31.214/php/qilu.php?id=qdpdsh
-广饶综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=dygrzh
-惠民影视 线路1,http://1.94.31.214/php/qilu.php?id=bzhmys
-惠民综合 线路1,http://1.94.31.214/php/qilu.php?id=bzhmzh
-成武综艺 线路1,http://1.94.31.214/php/qilu.php?id=hzcwzy
-无棣综合 线路1,http://1.94.31.214/php/qilu.php?id=bzwdzh
-无棣综艺 线路1,http://1.94.31.214/php/qilu.php?id=bzwdzy
-昌乐综合 线路1,http://1.94.31.214/php/qilu.php?id=wfclzh
-新泰综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=taxtzh
-曹县综合 线路1,http://1.94.31.214/php/qilu.php?id=hzcxzh
-昌邑经济 线路1,http://1.94.31.214/php/qilu.php?id=wfcyjj
-栖霞综合 线路1,http://1.94.31.214/php/qilu.php?id=ytqxzh
-桓台影视 线路1,http://1.94.31.214/php/qilu.php?id=zbht2
-桓台综合 线路1,http://1.94.31.214/php/qilu.php?id=zbht1
-梁山综合 线路1,http://1.94.31.214/php/qilu.php?id=jilszh
-武城综合 线路1,http://1.94.31.214/php/qilu.php?id=dzwczh
-武城综艺 线路1,http://1.94.31.214/php/qilu.php?id=dzwczy
-沂水生活 线路1,http://1.94.31.214/php/qilu.php?id=lyys2
-沂水综合 线路1,http://1.94.31.214/php/qilu.php?id=lyys1
-沂源生活 线路1,http://1.94.31.214/php/qilu.php?id=zbyysh
-济阳影视 线路1,http://1.94.31.214/php/qilu.php?id=jnjyys
-沂源综合 线路1,http://1.94.31.214/php/qilu.php?id=zbyyzh
-济阳综合 线路1,http://1.94.31.214/php/qilu.php?id=jnjyzh
-海阳综合 线路1,http://1.94.31.214/php/qilu.php?id=ythyzh
-滕州综合 线路1,http://1.94.31.214/php/qilu.php?id=zztzzh
-禹城综合 线路1,http://1.94.31.214/php/qilu.php?id=dzyczh
-牟平综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=ytmpzh
-禹城综艺 线路1,http://1.94.31.214/php/qilu.php?id=dzyczy
-章丘综合 线路1,http://1.94.31.214/php/qilu.php?id=jnzqzh
-肥城生活 线路1,http://1.94.31.214/php/qilu.php?id=tafcsh
-胶州生活 线路1,http://1.94.31.214/php/qilu.php?id=qdjzsh
-胶州综合 线路1,http://1.94.31.214/php/qilu.php?id=qdjzzh
-茌平综合 线路1,http://1.94.31.214/php/qilu.php?id=lccpzh
-莒南影视 线路1,http://1.94.31.214/php/qilu.php?id=lyjnys
-莒南综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lyjnzh
-莒县综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=rzjx1
-莘县生活 线路1,http://1.94.31.214/php/qilu.php?id=lcsxsh
-莘县综合 线路1,http://1.94.31.214/php/qilu.php?id=lcsxzh
-莱州综合 线路1,http://1.94.31.214/php/qilu.php?id=ytlzzh
-莱西生活 线路1,http://1.94.31.214/php/qilu.php?id=qdlxsh
-莱西综合 线路1,http://1.94.31.214/php/qilu.php?id=qdlxzh
-莱阳综合 线路1,http://1.94.31.214/php/qilu.php?id=ytlyzh
-蒙阴综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lymy1
-蓬莱综合 线路1,http://1.94.31.214/php/qilu.php?id=ytplzh
-邹城综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=jizczh
-邹平综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=bzzpzh
-郯城综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lytc1
-费县综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lyfxzh
-鄄城综合 线路1,http://1.94.31.214/php/qilu.php?id=hzjczh
-金乡综合 线路1,http://1.94.31.214/php/qilu.php?id=jijxzh
-阳信新闻综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=bzyxxw
-阳信综合 线路1,http://1.94.31.214/php/qilu.php?id=bzyxxw
-阳谷综合 线路1,http://1.94.31.214/php/qilu.php?id=lcygzh
-青州综合 线路1,http://1.94.31.214/php/qilu.php?id=wfqzzh
-高唐综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=lcgtzh
-高青影视 线路1,http://1.94.31.214/php/qilu.php?id=zbgqys
-高青综合 线路1,http://1.94.31.214/php/qilu.php?id=zbgqzh
-鱼台生活 线路1,http://1.94.31.214/php/qilu.php?id=jiytsh
-黄岛综合 线路1,http://43.248.116.62:1100/difang/shandong/difang.php?id=qdhdzh
-龙口生活 线路1,http://1.94.31.214/php/qilu.php?id=ytlksh
-龙口综合 线路1,http://1.94.31.214/php/qilu.php?id=ytlkzh
-河南,#genre#
-梨园 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnly
-武术世界 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=wspd
-河南新闻 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnxw
-河南都市 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnds
-河南公共 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hngg
-河南卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnws
-河南民生 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnms
-河南法治 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnfz
-河南电视剧 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hndsj
-欢腾购物 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=htgw
-河南乡村 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hnxc
-文物宝库 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=wwbk
-国学 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=gxpd
-周口新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=zkxw
-安阳新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=ayxw
-平顶山新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=pdsxw
-漯河新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=lhxw
-开封新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=kfxw
-濮阳新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=pyxw
-商丘新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=sqxw
-鹤壁新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=hbxw
-南阳新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=nyxw
-三门峡新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=smxxw
-许昌综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=xczh
-郑州新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=zzxw
-新乡新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=xxxw
-信阳新闻综合 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=xyxw
-信阳文旅 线路1,https://rtmp.xytv.cn/live/118cfcf8c6df.m3u8
-信阳综合 线路1,https://rtmp.xytv.cn/live/514f8a62d467.m3u8
-安阳文旅 线路1,http://zhpull.dxhmt.cn/anyang/24edb37167474b17948c6fbaf09890b8/playlist.m3u8
-平顶山教育 线路1,http://219.150.204.175:81/hls/live1.m3u8
-焦作公共 线路1,http://zhpull.dxhmt.cn/jiaozuo/29b65b69130c4ef1a3283cc7b913da05/playlist.m3u8
-郑州教育 线路1,https://livezzutv.chinamcache.com/zb02/zb02.m3u8?auth_key=1694413413-0-0-fdccf5824fa42b4a2e285f73e7d2d12b
-济源一套 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhen.php?id=jy1
-上街电视台 线路1,http://tvpull.dxhmt.cn:9081/tv/10106-1.m3u8
-延津综合 线路1,http://tvpull.dxhmt.cn:9081/tv/10726-1.m3u8
-新野综合 线路1,http://tvpull.dxhmt.cn:9081/tv/11329-1.m3u8
-陕州综合 线路1,http://tvpull.dxhmt.cn:9081/tv/11203-1.m3u8
-湖北,#genre#
-黄梅戏 线路1,http://gcw.bdcdn.shoujiduoduo.com/v/190221/6a38928efbe1f76f04f14a94197cc6d6.mp4
-宜昌旅游生活 线路1,https://liveplay.ycrmt.cn/sxgd/lysh.m3u8
-宜昌综合 线路1,https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8
-恩施文旅 线路1,https://46240.hlsplay.aodianyun.com/tv_radio_46240/tv_channel_1811.m3u8?auth_key=3319694126-0-0-1ba863f6b32d03b00e53bd9ec9d9df5d&extra_key=wAQ9vlCHeL4fzuS3VjIlG2QJKgNspzImYTSsqRkepGDZZXn6UrGPU5kHyU7VOGAGcL13G9UT61GYPrlBgj7-SDOEE_ASvl968tOCgOiZgNlhxgba89zK3AuKiTxpo7LTKXpwh5eNw_LobzUelMLOUg
-荆门新闻综合 线路1,https://jingmen-live21.cjyun.org/10101/s10101-jmnews.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-9bbdf1e961c3ba64dcd8d00f6d5dfff0
-襄阳经济生活 线路1,https://34911-live.hlsplay.aodianyun.com/tv_radio_34911/tv_channel_2675.m3u8?auth_key=3341354196-0-0-4f57d23b9b993662753a7fcc254d244d&extra_key=DvfpyLJ32Vv8klXZFfP-IuLn8RqvXLeY1cyJjgBe8SL4ayNpI7gvFlgroM_-85oAJpNCVJbKFDvFkEhrbok3c1x_3s0yqt_jYRqUczWbiRGefRfLwgZaPDbUv0FS0c4Li6h03g-xAkuRHmAGMLa2n144WBXri9f7s2VqOvjmPjU
-随州农村 线路1,https://34766.hlsplay.aodianyun.com/guangdianyun_34766/tv_channel_305.m3u8?auth_key=3302215637-0-0-ced6f406c4ff6e16edb0959f7d6600c5&extra_key=Z7grDZO4e_1OJTbTzz9CB1XhDyBay1lf_GPwKh_Q1ye7qTAt80lk4bAnyqM1YtS7-cCnEE600CDUMfLyba0O3pOROiZm7BHYTGFQuWxWiS176QsQu9OY_VTcvIkwzij3U_hgBqEW2Ko-M2oKgnFWVKgLft8SROIMGz1ZpWAPorQ
-黄石新闻综合 线路1,https://huangshifb-live21.cjyun.org/10200/s10200-huangshitv01.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-881db406245fb25ab51e962f0b5b23a1
-咸丰新闻综合 线路1,https://46240.hlsplay.aodianyun.com/tv_radio_46240/tv_channel_3567.m3u8?auth_key=4867549325-0-0-cc7ce201270f1bfda8bd5c54e0e5739c&extra_key=hKfYhS2z6614oV0yCs-AFVt7IpvlJJgoGCHOij1q2onFz-Yr5Us2Cd41rIlv4l1XjWrMXCVgYMdOmrNAgjF2W_2a6vxf1HxtHHoYEC6BCIqSeo4VGtaHFxadD2xtzAtmsjFPKB3DP_Ev_ci_KC8TQllAks-AnwmJWoohc4XLA6Q
-嘉鱼新闻综合 线路1,https://jiayu-live21.cjyun.org/10131/s10131-jyzh.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-90997969c48171e39b738519231accac
-江夏新闻综合 线路1,http://59.175.226.142:280/gb28181/xwzh.m3u8
-赤壁综合 线路1,https://chibi-live21.cjyun.org/10138/s10138-CBTV1.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-90d01dc5111710ab4196d08997323917
-广东,#genre#
-南方购物 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=42
-岭南戏曲 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=15
-广东移动 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=74
-广东台经典剧 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=100
-纪录片 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=94
-GRTN健康 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=99
-GRTN生活 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=102
-东莞新闻综合 线路1,http://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
-中山综合 线路1,http://v.zsbtv.com.cn/lsdream/qTl38me/1000/live.m3u8
-广州南国都市 线路1,https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de
-广州新闻 线路1,http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3
-广州综合 线路1,https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=1b3fcaebe0459e7ca2876c2d5493cfac&txTime=18d047b699e
-汕尾综合 线路1,https://iswtv.swrtv.com/live/xwzhpd.m3u8
-汕头综合 线路1,http://mg.hmysapp.cn:177/st.php?id=st1
-韶关综合 线路1,https://live.sgmsw.cn/hls/lhx1FUeZg/playlist.m3u8
-增城综合 线路1,http://live.zccmc.cn:1920/hls/tv1.m3u8
-广西,#genre#
-南宁综合 线路1,http://hls.nntv.cn/nnlive/XWZH_24.m3u8
-梧州教育生活 线路1,http://live.wuzhourm.cn:80/jysh/index.m3u8
-梧州新闻综合 线路1,http://live.wuzhourm.cn/xwzh/index.m3u8
-横州新闻综合 线路1,http://live.nnnews.net/video/s10004-hzstv-hd/index.m3u8
-藤县综合 线路1,http://srs.txdst.cn/live/txtv.m3u8
-海南,#genre#
-海南新闻 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=xwpd
-海南自贸 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=jjpd
-海南文旅 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=wlpd
-海南少儿 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=sepd
-海南卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=hnws
-三沙卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=ssws
-海南公共 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=ggpd
-四川,#genre#
-四川每经AI电视 线路1,http://swiftplay.hxkjmedia.com/tv/yytestW.m3u8
-内江科教生活 线路1,https://njzb.scnj.tv/hls_njtv_direct/9.m3u8
-内江综合 线路1,https://www.scnj.tv/hls_njtv_direct/1.m3u8
-广安公共 线路1,http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8?zsicd
-广安文旅乡村 线路1,http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
-广安综合 线路1,http://live1.gatv.com.cn:85/live/XWZH.m3u8
-甘孜综合 线路1,http://tv.drs.ganzitv.com:8100/channellive/gztv.flv
-自贡文化生活 线路1,https://stream.zgm.cn:8088/zgm/6496c2034e887.m3u8?hash=a10c5fbce2d5f6c839e7d1ea14e13cff
-自贡综合 线路1,https://stream.zgm.cn:8088/zgm/6496c1e950aed.m3u8?hash=c5c10942e0b8bd4e50216fc96961cb93
-阿坝新闻综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=ab1
-仁寿综合 线路1,https://play.scrstv.com.cn/TV/xwzh.m3u8?auth_key=1724660870-0-0-a245e661caf0188f84e8e486754a80ce
-仪陇综合 线路1,https://live.yilongnews.com/live/ylzhpd.m3u8?auth_key=1741134122-0-0-fbf8d764c05b0a2547234f0f9f64e4b6
-会东综合 线路1,http://exfile.schdxww.com/nmip-media/channellive/channel100055/playlist.m3u8
-剑阁综合 线路1,https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8
-凉山甘洛综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=ls_gl1
-华蓥综合 线路1,http://218.89.61.237:83/live/xwzh.m3u8
-双流综合 线路1,http://171.221.250.132:28080/live/3146B3F489F1246E4E542E341B99EEAD.m3u8
-叙州综合 线路1,http://miku-hls.xzcmw.net/jdh-live-miku/112703-374.m3u8
-叙永综合 线路1,http://luzhi.xuyongrongmei.cn:1935/live/_definst_/xyxw/playlist.m3u8
-大英新闻综合 线路1,http://zb.dyxrmt.cn:10086/hls/P6nlSMxSg/playlist.m3u8
-宣汉新闻综合 线路1,http://livexuanhan.chinamcache.com/live/push1.m3u8
-崇州综合 线路1,https://livesec.mudu.tv/watch/x6h90s.m3u8?auth_key=1718591057-413387-0-d86b69d055411656b69ef6be0fc89497
-平昌新闻综合 线路1,http://dcpull.sctvcloud.com/live/9d774482018e1000fec02f9500000000/playlist.m3u8
-广安武胜综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=ga_ws1
-德格综合 线路1,http://dgfile.ganzitv.com:80/nmip-media/channellive/channel101955/playlist.m3u8
-成都简阳新闻综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=cd_jy1
-旺苍新闻综合 线路1,http://live.spccmc.com:90/live/spxwzh.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
-松潘新闻综合 线路1,http://live.spccmc.com:90/live/spxwzh.m3u8
-沐川综合 线路1,http://tvfile.mcrm.org.cn/nmip-media/channellive/channel103064/playlist.m3u8
-眉山丹棱综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=ms_dl1
-绵阳梓潼综合 线路1,http://43.248.116.62:1100/difang/sichuan/difang.php?id=my_zt1
-苍溪综合 线路1,http://118.121.231.225:8081/live/hdmi054.m3u8
-营山电视台 线路1,http://tv.drs.ysxtv.cn:8100/channellive/ystv-bak.flv
-长宁综合 线路1,http://cnpull.sccnfb.com/live/123456.flv?timestamp=20260410093356&encrypt=62b002fe97abffc6fd6ed52584677530
-金堂电视台 线路1,http://live.jtxwzx.com.cn/jtdst/hd/live.m3u8
-通江新闻综合 线路1,http://dcpull.sctvcloud.com/live/04ea69fa018910006ae9ef0600000000/playlist.m3u8
-青神综合 线路1,http://lmt.scqstv.cn/live1/live1.m3u8
-贵州,#genre#
-贵州卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingz.php?id=01
-贵州公共 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingz.php?id=02
-贵州大众生活 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingz.php?id=04
-贵州生态乡村 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingz.php?id=05
-贵州科教健康 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingz.php?id=06
-云南,#genre#
-文山电视台 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel17/playlist.m3u8
-红河州新闻综合 线路1,https://live.hh.cn/hhtv1/index.m3u8
-丘北电视台 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel14/playlist.m3u8
-富宁综合 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel13/playlist.m3u8
-广南综合 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel19/playlist.m3u8
-西畴综合 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel11/playlist.m3u8
-麻栗坡电视台 线路1,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel18/playlist.m3u8
-西藏,#genre#
-西藏卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinxz.php?id=0
-西藏藏语卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinxz.php?id=1
-西藏影视文化 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinxz.php?id=2
-陕西,#genre#
-都市青春 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1128
-秦腔 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1130
-新闻资讯 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1127
-陕西卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1131
-体育休闲 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1179
-农林卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1126
-移动电视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinsn.php?id=1242
-甘肃,#genre#
-甘肃公共应急 线路1,https://live.gstv.com.cn/live/c6gljof.m3u8
-甘肃少儿 线路1,https://live.gstv.com.cn/live/456r6be.m3u8
-甘肃文化影视 线路1,https://live.gstv.com.cn/live/lg2va3a.m3u8
-甘肃科教 线路1,https://live.gstv.com.cn/live/8lr1gvm.m3u8
-甘肃移动电视 线路1,https://live.gstv.com.cn/live/j6od116.m3u8
-兰州文旅 线路1,https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
-兰州新闻综合 线路1,http://43.248.116.62:1100/difang/gansu/lanzhou.php?id=lzxwzh
-庆阳文体旅游 线路1,https://play.kankanlive.com/live/1704770893271981.m3u8
-庆阳综合 线路1,https://play.kankanlive.com/live/1704762690210987.m3u8
-张掖农业旅游 线路1,https://play.kankanlive.com/live/1720583009200246.m3u8
-张掖新闻综合 线路1,https://play.kankanlive.com/live/1720583434627241.m3u8
-天祝电视台 线路1,http://play.kankanlive.com/live/1656487214793905.flv
-玉门综合 线路1,http://live.yumentv.cn:30600/hls/_PfBKgfNR/playlist.m3u8
-金昌永昌综合 线路1,https://play.kankanlive.com/live/1652755738635915.m3u8
-西峰综合 线路1,https://play.kankanlive.com/live/1683944827526991.m3u8
-陇西综合 线路1,https://play.kankanlive.com/live/1733904632183369.m3u8
-靖远综合 线路1,https://play.kankanlive.com/live/1756882864967208.m3u8
-青海,#genre#
-青海卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinqh.php?id=qhws
-青海经视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinqh.php?id=qhjs
-青海都市 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinqh.php?id=qhds
-安多卫视 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinqh.php?id=adws
-新疆,#genre#
-五家渠综合 线路1,http://liveout.btzx.com.cn/62ds9e/d9vi5g.m3u8
-兵团十三师新星综合 线路1,http://test5.btzx.com.cn/live/13TV.stream/playlist.m3u8
-兵团十四师昆玉综合 线路1,http://test5.btzx.com.cn/live/14TV.stream/playlist.m3u8
-奇台综合 线路1,http://117.146.76.46:9090/stream1/m2e2000.m3u8
-玛纳斯综合 线路1,http://218.84.127.245:1026/hls/main1/playlist.m3u8
-体育,#genre#
-四海钓鱼 线路2,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=637444975
-快乐垂钓 线路2,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=961930263
-广东体育 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxingd.php?id=47
-影视,#genre#
-CHC影迷电影 线路2,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7495.m3u8
-CHC动作电影 线路1,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7496.m3u8
-CHC家庭电影 线路1,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7497.m3u8
-重温经典 线路1,https://json.akamaized.cn/api/live.php/5c79d8c1f640812a/7498.m3u8
-少儿,#genre#
-嘉佳卡通 线路2,http://www.52top.com.cn:678/play/咪咕/mg720p.php?id=614952364
-浙江少儿 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinzj.php?id=zjse
-海南少儿 线路1,http://jiu.xiaoyidian.cn:88/sf/juxinsl/juxinhan.php?id=sepd
-河北少儿 线路1,http://1.94.31.214/php/hebei.php?id=sekj
-甘肃少儿 线路1,https://live.gstv.com.cn/live/456r6be.m3u8
+CCTV1,http://120.220.76.78:2206/dl/play.php?c=rde00481f850abd9&k=78f68585214343b103440744207b24a3&s=7559e0b1a1d0597a
+CCTV2,http://120.220.76.78:2206/dl/play.php?c=re5560be5f7de5b3&k=78f68585214343b103440744207b24a3&s=e4fce9bc4f81e85c
+CCTV3,http://120.220.76.78:2206/dl/play.php?c=r9b6ebcfb0b80ef2&k=78f68585214343b103440744207b24a3&s=6d9713100b5a2323
+CCTV4,http://120.220.76.78:2206/dl/play.php?c=r40995ad4de20957&k=78f68585214343b103440744207b24a3&s=febb3e1a3328edf7
+CCTV5,http://120.220.76.78:2206/dl/play.php?c=r02f01743e0081b8&k=78f68585214343b103440744207b24a3&s=f7a8df5f0a7248be
+CCTV5+,http://120.220.76.78:2206/dl/play.php?c=r44f3d7bbac85559&k=78f68585214343b103440744207b24a3&s=1e9152802ca7cdfe
+CCTV6,http://120.220.76.78:2206/dl/play.php?c=r26710a65a12eb43&k=78f68585214343b103440744207b24a3&s=6649cad44e276b43
+CCTV7,http://120.220.76.78:2206/dl/play.php?c=rc68b852093f241e&k=78f68585214343b103440744207b24a3&s=c44dfced6d15ca8d
+CCTV8,http://120.220.76.78:2206/dl/play.php?c=rbd93545bac53ecf&k=78f68585214343b103440744207b24a3&s=f18dac6f32800e15
+CCTV9,http://120.220.76.78:2206/dl/play.php?c=r18c232a56ac0e43&k=78f68585214343b103440744207b24a3&s=2fbef42dc0b58a17
+CCTV10,http://120.220.76.78:2206/dl/play.php?c=r5c59d5c6ab8dfc7&k=78f68585214343b103440744207b24a3&s=25d3768b91e836e5
+CCTV11,http://120.220.76.78:2206/dl/play.php?c=rb032391ab7fd5ea&k=78f68585214343b103440744207b24a3&s=f2382fc4b53845c0
+CCTV12,http://120.220.76.78:2206/dl/play.php?c=rf63149b5c17bdcd&k=78f68585214343b103440744207b24a3&s=d13ecabcf1d67896
+CCTV13,http://120.220.76.78:2206/dl/play.php?c=rcafb2546b6b3023&k=78f68585214343b103440744207b24a3&s=79992f22e8860d43
+CCTV14,http://120.220.76.78:2206/dl/play.php?c=r3914bc85e957169&k=78f68585214343b103440744207b24a3&s=e3c761bf470ebd95
+CCTV15,http://120.220.76.78:2206/dl/play.php?c=ref5d485d87042ef&k=78f68585214343b103440744207b24a3&s=e32e7b8618c9bd4f
+CCTV16,http://120.220.76.78:2206/dl/play.php?c=r1ce8ed624e6a6e3&k=78f68585214343b103440744207b24a3&s=bf03381d367ccb07
+CCTV17,http://120.220.76.78:2206/dl/play.php?c=rf8dba123bf4b582&k=78f68585214343b103440744207b24a3&s=b73b76b1f46d5fc9
+CCTV1,http://120.220.76.78:2206/dl/play.php?c=r184f4e31c227c85&k=78f68585214343b103440744207b24a3&s=b3fd9c2ec630d07d
+CCTV2,http://120.220.76.78:2206/dl/play.php?c=rae9bc6ac650c6fb&k=78f68585214343b103440744207b24a3&s=bdeaa8556eb54207
+CCTV3,http://120.220.76.78:2206/dl/play.php?c=r9370ae167133dd5&k=78f68585214343b103440744207b24a3&s=ba6138e0e37a43cd
+CCTV4,http://120.220.76.78:2206/dl/play.php?c=r0107d2c667abe07&k=78f68585214343b103440744207b24a3&s=5711e4e5cae14969
+CCTV5,http://120.220.76.78:2206/dl/play.php?c=rebd8b9893bdc714&k=78f68585214343b103440744207b24a3&s=3519e9ddce423966
+CCTV5+,http://120.220.76.78:2206/dl/play.php?c=r88daba181706bb1&k=78f68585214343b103440744207b24a3&s=39ec7d1fece3880f
+CCTV6,http://120.220.76.78:2206/dl/play.php?c=rd48f0550508f1dc&k=78f68585214343b103440744207b24a3&s=0a25f4d5db99ea30
+CCTV7,http://120.220.76.78:2206/dl/play.php?c=r69ddf0a409e1f8e&k=78f68585214343b103440744207b24a3&s=5a42c5a0bb240042
+CCTV8,http://120.220.76.78:2206/dl/play.php?c=r3f043e162f19539&k=78f68585214343b103440744207b24a3&s=fee5c378b2a9bc1c
+CCTV9,http://120.220.76.78:2206/dl/play.php?c=r19cfdfbf8e54dca&k=78f68585214343b103440744207b24a3&s=ab1b44595b29f9c4
+CCTV10,http://120.220.76.78:2206/dl/play.php?c=r063030ae24c197b&k=78f68585214343b103440744207b24a3&s=2e541c544cd57975
+CCTV11,http://120.220.76.78:2206/dl/play.php?c=ra3fdaf57cc60568&k=78f68585214343b103440744207b24a3&s=7ed4175090c26be7
+CCTV12,http://120.220.76.78:2206/dl/play.php?c=rb241251a1363c7a&k=78f68585214343b103440744207b24a3&s=950ea1628edf71fb
+CCTV13,http://120.220.76.78:2206/dl/play.php?c=r5b1bbd7876e62da&k=78f68585214343b103440744207b24a3&s=472e98cc14caf628
+CCTV14,http://120.220.76.78:2206/dl/play.php?c=r05144c8f41892ed&k=78f68585214343b103440744207b24a3&s=8c2667be44c429ae
+CCTV15,http://120.220.76.78:2206/dl/play.php?c=r0f878fcefb8b25b&k=78f68585214343b103440744207b24a3&s=3894affc72b014da
+CCTV16,http://120.220.76.78:2206/dl/play.php?c=raf507e7600d52a2&k=78f68585214343b103440744207b24a3&s=fcd931705ebdfccc
+CCTV17,http://120.220.76.78:2206/dl/play.php?c=rb5251e142aef2d7&k=78f68585214343b103440744207b24a3&s=35f915636c417aa6
+CCTV1,http://120.220.76.78:2206/dl/play.php?c=r6807a762c9fd0f0&k=78f68585214343b103440744207b24a3&s=9078e9c435ee6288
+CCTV2,http://120.220.76.78:2206/dl/play.php?c=r15ad4d484ed3666&k=78f68585214343b103440744207b24a3&s=636767a7f4d06c70
+CCTV3,http://120.220.76.78:2206/dl/play.php?c=r13afd7c9bd94dd9&k=78f68585214343b103440744207b24a3&s=42641b836c8c51b5
+CCTV4,http://120.220.76.78:2206/dl/play.php?c=r0d91a0586334df1&k=78f68585214343b103440744207b24a3&s=7eb8c055d47acd57
+CCTV5,http://120.220.76.78:2206/dl/play.php?c=r22530417c5f5aae&k=78f68585214343b103440744207b24a3&s=94bd8b3e49111a6b
+CCTV5+,http://120.220.76.78:2206/dl/play.php?c=r981e7f2d36a59cd&k=78f68585214343b103440744207b24a3&s=0dcd5a2a4982a853
+CCTV6,http://120.220.76.78:2206/dl/play.php?c=ra78693d8ab0bbd2&k=78f68585214343b103440744207b24a3&s=57f095382b69660a
+CCTV7,http://120.220.76.78:2206/dl/play.php?c=reaf18b1987581bc&k=78f68585214343b103440744207b24a3&s=2cd2b582a620b156
+CCTV8,http://120.220.76.78:2206/dl/play.php?c=r2820d6f5c2de4c9&k=78f68585214343b103440744207b24a3&s=f03b19005b7d06c5
+CCTV9,http://120.220.76.78:2206/dl/play.php?c=rce774a62ffc32ba&k=78f68585214343b103440744207b24a3&s=907ea37618abea16
+CCTV10,http://120.220.76.78:2206/dl/play.php?c=r1525db302cd757d&k=78f68585214343b103440744207b24a3&s=519623ef553e7f97
+CCTV11,http://120.220.76.78:2206/dl/play.php?c=r2a33a2e11b45389&k=78f68585214343b103440744207b24a3&s=73eafbd57f3733f0
+CCTV12,http://120.220.76.78:2206/dl/play.php?c=r14371f68dffc6a0&k=78f68585214343b103440744207b24a3&s=9efbf5ddd3767730
+CCTV13,http://120.220.76.78:2206/dl/play.php?c=r589c70b3991869a&k=78f68585214343b103440744207b24a3&s=0efa43f4af2f51e7
+CCTV14,http://120.220.76.78:2206/dl/play.php?c=r5304d49d8a9ff7e&k=78f68585214343b103440744207b24a3&s=cc6fd4e9d1437399
+CCTV15,http://120.220.76.78:2206/dl/play.php?c=r302f1b57489014a&k=78f68585214343b103440744207b24a3&s=398e2e52a25d1f64
+CCTV17,http://120.220.76.78:2206/dl/play.php?c=r1f2f7da00766798&k=78f68585214343b103440744207b24a3&s=ed6bed96a6d50ae6
+CCTV4欧洲,http://120.220.76.78:2206/dl/play.php?c=r225250e7bb87204&k=78f68585214343b103440744207b24a3&s=1b9269e748f8fb5f
+CCTV4美洲,http://120.220.76.78:2206/dl/play.php?c=rd6a42dfd2bee06c&k=78f68585214343b103440744207b24a3&s=95237ae72dabb2fe
+CGTN,http://120.220.76.78:2206/dl/play.php?c=r7bbe75d3a21f2a3&k=78f68585214343b103440744207b24a3&s=3461b765714b690b
+CGTN阿语,http://120.220.76.78:2206/dl/play.php?c=ra63bdaf486a2d7c&k=78f68585214343b103440744207b24a3&s=ba7d15c14e497c6c
+CGTN西语,http://120.220.76.78:2206/dl/play.php?c=r1735ea112bc03a8&k=78f68585214343b103440744207b24a3&s=39fc8825b3e97bad
+CGTN法语,http://120.220.76.78:2206/dl/play.php?c=rc1d957eda6e623a&k=78f68585214343b103440744207b24a3&s=39e969f334b7afe3
+CGTN俄语,http://120.220.76.78:2206/dl/play.php?c=rdad83d7abc25ead&k=78f68585214343b103440744207b24a3&s=3fd6f559b97b7ec2
+
+卫视频道,#genre#
+
+北京卫视,http://120.220.76.78:2206/dl/play.php?c=rc286dd36e92e82b&k=78f68585214343b103440744207b24a3&s=4727ed35fe660a8d
+东方卫视,http://120.220.76.78:2206/dl/play.php?c=r23449fea2aa8f84&k=78f68585214343b103440744207b24a3&s=3f01d085b01266d9
+湖南卫视,http://120.220.76.78:2206/dl/play.php?c=r7c9613c811ed6b6&k=78f68585214343b103440744207b24a3&s=d4e3c726e22d24cc
+浙江卫视,http://120.220.76.78:2206/dl/play.php?c=rd409b6637df4b0b&k=78f68585214343b103440744207b24a3&s=b0c9241b3dce14cf
+江苏卫视,http://120.220.76.78:2206/dl/play.php?c=r69fc776e4ffebe6&k=78f68585214343b103440744207b24a3&s=20304685dd950c03
+广东卫视,http://120.220.76.78:2206/dl/play.php?c=r4af08d8806fe2fc&k=78f68585214343b103440744207b24a3&s=feb1ddf10bab4f0d
+山东卫视,http://120.220.76.78:2206/dl/play.php?c=r31a5b28bd9d882d&k=78f68585214343b103440744207b24a3&s=a492d210f001b8a0
+辽宁卫视,http://120.220.76.78:2206/dl/play.php?c=rf593df47d385787&k=78f68585214343b103440744207b24a3&s=abf4e95e7efc1fbd
+湖北卫视,http://120.220.76.78:2206/dl/play.php?c=rca4595fd6b8cc4d&k=78f68585214343b103440744207b24a3&s=9df00ae1f758dd38
+河北卫视,http://120.220.76.78:2206/dl/play.php?c=r5ff332b731180e8&k=78f68585214343b103440744207b24a3&s=0753d798b62de4f5
+河南卫视,http://120.220.76.78:2206/dl/play.php?c=r2bf4b658d55c553&k=78f68585214343b103440744207b24a3&s=d8ba9a9202331959
+深圳卫视,http://120.220.76.78:2206/dl/play.php?c=r39a5ce7387dc98e&k=78f68585214343b103440744207b24a3&s=954b30696f517c4d
+天津卫视,http://120.220.76.78:2206/dl/play.php?c=r86462a68ed13989&k=78f68585214343b103440744207b24a3&s=1bd89636a8b1588b
+重庆卫视,http://120.220.76.78:2206/dl/play.php?c=r1ecca3ec647edd9&k=78f68585214343b103440744207b24a3&s=77db878c9a88810e
+安徽卫视,http://120.220.76.78:2206/dl/play.php?c=r3f50a7be0bcb9cb&k=78f68585214343b103440744207b24a3&s=0b6fde494b6a3c51
+东南卫视,http://120.220.76.78:2206/dl/play.php?c=rc575357760c9004&k=78f68585214343b103440744207b24a3&s=ec5390de4695f15c
+山西卫视,http://120.220.76.78:2206/dl/play.php?c=r31a58598c92e787&k=78f68585214343b103440744207b24a3&s=241e4574c78faf88
+陕西卫视,http://120.220.76.78:2206/dl/play.php?c=r24a0d4f38f28f01&k=78f68585214343b103440744207b24a3&s=f6a066c11abc626e
+四川卫视,http://120.220.76.78:2206/dl/play.php?c=rede187f7ed844d0&k=78f68585214343b103440744207b24a3&s=3159a4d567c41d7a
+黑龙江卫视,http://120.220.76.78:2206/dl/play.php?c=rd25fc8363443fe4&k=78f68585214343b103440744207b24a3&s=8ba620e6e17a142c
+吉林卫视,http://120.220.76.78:2206/dl/play.php?c=r2181719b67a09fc&k=78f68585214343b103440744207b24a3&s=4c6d271312bbe2f0
+云南卫视,http://120.220.76.78:2206/dl/play.php?c=rac39be69bb171d0&k=78f68585214343b103440744207b24a3&s=66a3cae29327c0be
+贵州卫视,http://120.220.76.78:2206/dl/play.php?c=r7995b1be68b8253&k=78f68585214343b103440744207b24a3&s=3e1080f06176c66d
+广西卫视,http://120.220.76.78:2206/dl/play.php?c=r4c295c6730b2b10&k=78f68585214343b103440744207b24a3&s=e6f84cc420eb8602
+江西卫视,http://120.220.76.78:2206/dl/play.php?c=ra8870630e014565&k=78f68585214343b103440744207b24a3&s=9f144bb60cb4dd73
+海南卫视,http://120.220.76.78:2206/dl/play.php?c=rd4c733f18d3342e&k=78f68585214343b103440744207b24a3&s=cae4b8e18889f055
+甘肃卫视,http://120.220.76.78:2206/dl/play.php?c=r062683e41000919&k=78f68585214343b103440744207b24a3&s=bc4c19e2b03b6fa8
+青海卫视,http://120.220.76.78:2206/dl/play.php?c=r6053f5a08fcb500&k=78f68585214343b103440744207b24a3&s=69a14d06eea6b401
+宁夏卫视,http://120.220.76.78:2206/dl/play.php?c=re56b164a75c0811&k=78f68585214343b103440744207b24a3&s=5a8c069aa62f5c7e
+内蒙古卫视,http://120.220.76.78:2206/dl/play.php?c=rba49324095ef77e&k=78f68585214343b103440744207b24a3&s=f2d3ea20c2b5f19b
+新疆卫视,http://120.220.76.78:2206/dl/play.php?c=r00059bba763f328&k=78f68585214343b103440744207b24a3&s=6bf4e779533d6acc
+西藏卫视,http://120.220.76.78:2206/dl/play.php?c=rcb0fb68129a9c8a&k=78f68585214343b103440744207b24a3&s=c495cbc1c97b4c6f
+大湾区卫视,http://120.220.76.78:2206/dl/play.php?c=r1349c2b71b3d726&k=78f68585214343b103440744207b24a3&s=28b9ddb2d8357ec8
+北京卫视,http://120.220.76.78:2206/dl/play.php?c=rcb59f6987695e37&k=78f68585214343b103440744207b24a3&s=3d2913a045725aeb
+东方卫视,http://120.220.76.78:2206/dl/play.php?c=r9bbf82115839e29&k=78f68585214343b103440744207b24a3&s=bb8cb9ba7046f3fe
+湖南卫视,http://120.220.76.78:2206/dl/play.php?c=r7994bf95ae2e3b8&k=78f68585214343b103440744207b24a3&s=61286b319a5bc56c
+浙江卫视,http://120.220.76.78:2206/dl/play.php?c=r6ca8a4bc6166724&k=78f68585214343b103440744207b24a3&s=9ca4be72a436ed74
+江苏卫视,http://120.220.76.78:2206/dl/play.php?c=r4c5b8f20409dda4&k=78f68585214343b103440744207b24a3&s=73ab39f8aaaa62f2
+广东卫视,http://120.220.76.78:2206/dl/play.php?c=r6792c1d083777b5&k=78f68585214343b103440744207b24a3&s=1145573a65d2641e
+山东卫视,http://120.220.76.78:2206/dl/play.php?c=r24c0dc354f8eb54&k=78f68585214343b103440744207b24a3&s=069dc978d6d23eca
+辽宁卫视,http://120.220.76.78:2206/dl/play.php?c=rfc14c904beb19a6&k=78f68585214343b103440744207b24a3&s=f7bbad234735d824
+湖北卫视,http://120.220.76.78:2206/dl/play.php?c=rb298ad8daeb7367&k=78f68585214343b103440744207b24a3&s=c2d91f5abe6298e0
+河北卫视,http://120.220.76.78:2206/dl/play.php?c=rb3d6346701b18fc&k=78f68585214343b103440744207b24a3&s=fe29776b9fbc4d7e
+河南卫视,http://120.220.76.78:2206/dl/play.php?c=r95a6e6243a86a6a&k=78f68585214343b103440744207b24a3&s=24ca68278813521c
+深圳卫视,http://120.220.76.78:2206/dl/play.php?c=rac907aa61c2831b&k=78f68585214343b103440744207b24a3&s=ce6461b436fa4de5
+天津卫视,http://120.220.76.78:2206/dl/play.php?c=r4b84e3383b55b1c&k=78f68585214343b103440744207b24a3&s=d83d30672230323e
+重庆卫视,http://120.220.76.78:2206/dl/play.php?c=ra7014b0bf2304ed&k=78f68585214343b103440744207b24a3&s=e231b18f74473126
+安徽卫视,http://120.220.76.78:2206/dl/play.php?c=r323b322c8623ec3&k=78f68585214343b103440744207b24a3&s=81c5f74d61d640f6
+东南卫视,http://120.220.76.78:2206/dl/play.php?c=re8a66366cb272c1&k=78f68585214343b103440744207b24a3&s=63985916dcf002e1
+山西卫视,http://120.220.76.78:2206/dl/play.php?c=ra833e151e59027a&k=78f68585214343b103440744207b24a3&s=b596cf3e09dfd41c
+陕西卫视,http://120.220.76.78:2206/dl/play.php?c=r28cf0ddc90a0a1d&k=78f68585214343b103440744207b24a3&s=f3e19d6cb44de576
+四川卫视,http://120.220.76.78:2206/dl/play.php?c=r1476af97bb7ed11&k=78f68585214343b103440744207b24a3&s=b86229b0c2bf4475
+黑龙江卫视,http://120.220.76.78:2206/dl/play.php?c=r5677c450a26fa1c&k=78f68585214343b103440744207b24a3&s=356303298bfc2193
+吉林卫视,http://120.220.76.78:2206/dl/play.php?c=rf00a9736e7518d3&k=78f68585214343b103440744207b24a3&s=0159ba25f9e7f82a
+云南卫视,http://120.220.76.78:2206/dl/play.php?c=ra85af9d7964cc8b&k=78f68585214343b103440744207b24a3&s=32583bd41f72e1c0
+贵州卫视,http://120.220.76.78:2206/dl/play.php?c=r8f8258f627b680e&k=78f68585214343b103440744207b24a3&s=c8196bc7ed04171b
+广西卫视,http://120.220.76.78:2206/dl/play.php?c=rd5e39e7bbfca66a&k=78f68585214343b103440744207b24a3&s=32e036159831475f
+江西卫视,http://120.220.76.78:2206/dl/play.php?c=r334a3e90fa64140&k=78f68585214343b103440744207b24a3&s=a242f0d456523045
+海南卫视,http://120.220.76.78:2206/dl/play.php?c=r7f839594a798554&k=78f68585214343b103440744207b24a3&s=f373be0facb46200
+甘肃卫视,http://120.220.76.78:2206/dl/play.php?c=rdf5a19ccbb220c7&k=78f68585214343b103440744207b24a3&s=eba78ae911a52db1
+青海卫视,http://120.220.76.78:2206/dl/play.php?c=ra92642f324ad891&k=78f68585214343b103440744207b24a3&s=0feb375c8faf1a18
+宁夏卫视,http://120.220.76.78:2206/dl/play.php?c=ra9e3ca306e8a57b&k=78f68585214343b103440744207b24a3&s=29d8b086e7ac0ea2
+内蒙古卫视,http://120.220.76.78:2206/dl/play.php?c=r7efa17efad2e103&k=78f68585214343b103440744207b24a3&s=52f9690f20602ac0
+新疆卫视,http://120.220.76.78:2206/dl/play.php?c=re7f19a644a4f873&k=78f68585214343b103440744207b24a3&s=ec5870e300b2a968
+西藏卫视,http://120.220.76.78:2206/dl/play.php?c=r8324dbb2d237167&k=78f68585214343b103440744207b24a3&s=7ec68dfb6503585b
+东方卫视,http://120.220.76.78:2206/dl/play.php?c=r428f6707d606365&k=78f68585214343b103440744207b24a3&s=32db84e35190e587
+江苏卫视,http://120.220.76.78:2206/dl/play.php?c=rc9403b714bfe928&k=78f68585214343b103440744207b24a3&s=3c3fe6b6fffa13f0
+广东卫视,http://120.220.76.78:2206/dl/play.php?c=r3848517f6f1e825&k=78f68585214343b103440744207b24a3&s=d2659050f9eb21f1
+北京卫视,http://120.220.76.78:2206/dl/play.php?c=ra02aa101ab1c8c5&k=78f68585214343b103440744207b24a3&s=3e2fe29783684eec
+辽宁卫视,http://120.220.76.78:2206/dl/play.php?c=r0779107744214c5&k=78f68585214343b103440744207b24a3&s=1442f1feefa81aab
+河北卫视,http://120.220.76.78:2206/dl/play.php?c=raa6a9c76593a939&k=78f68585214343b103440744207b24a3&s=7d269f18bd41f855
+江西卫视,http://120.220.76.78:2206/dl/play.php?c=r515133b8b8c7cb2&k=78f68585214343b103440744207b24a3&s=d6197c352782b512
+河南卫视,http://120.220.76.78:2206/dl/play.php?c=rb20fde03a81526d&k=78f68585214343b103440744207b24a3&s=d44ebb1cbc1aee3b
+陕西卫视,http://120.220.76.78:2206/dl/play.php?c=r48c12bdd9c3f9b1&k=78f68585214343b103440744207b24a3&s=ee4addb28a67b307
+湖北卫视,http://120.220.76.78:2206/dl/play.php?c=rb4356a01bded434&k=78f68585214343b103440744207b24a3&s=cb50e9a78e8f6cb9
+吉林卫视,http://120.220.76.78:2206/dl/play.php?c=rba3a90c96dcf74b&k=78f68585214343b103440744207b24a3&s=5573f7825942f949
+青海卫视,http://120.220.76.78:2206/dl/play.php?c=rac23e75dce93c39&k=78f68585214343b103440744207b24a3&s=c747f47456fe22be
+东南卫视,http://120.220.76.78:2206/dl/play.php?c=r512ca76ca651891&k=78f68585214343b103440744207b24a3&s=3016d0cdb051b125
+海南卫视,http://120.220.76.78:2206/dl/play.php?c=rcef8ad3aace400e&k=78f68585214343b103440744207b24a3&s=896ecb4618ff6d31
+宁夏卫视,http://120.220.76.78:2206/dl/play.php?c=r97a8e85fc514711&k=78f68585214343b103440744207b24a3&s=bec8c1001f293ce8
+重庆卫视,http://120.220.76.78:2206/dl/play.php?c=r51bbe3aa4479c45&k=78f68585214343b103440744207b24a3&s=72087f6ead9500fe
+黑龙江卫视,http://120.220.76.78:2206/dl/play.php?c=r016779a2ef3f905&k=78f68585214343b103440744207b24a3&s=7ebd5047c1ad9676
+大湾区卫视,http://120.220.76.78:2206/dl/play.php?c=r0e801abf81f72df&k=78f68585214343b103440744207b24a3&s=8ec8d9324533cbee
+海峡卫视,http://120.220.76.78:2206/dl/play.php?c=r8093af6937cdf12&k=78f68585214343b103440744207b24a3&s=b29c968ff58f9090
+三沙卫视,http://120.220.76.78:2206/dl/play.php?c=r5177c2ac500bd49&k=78f68585214343b103440744207b24a3&s=4c5015d0407997da
+农林卫视,http://120.220.76.78:2206/dl/play.php?c=r3432d1c910ee72e&k=78f68585214343b103440744207b24a3&s=c47df664add546bb
+兵团卫视,http://120.220.76.78:2206/dl/play.php?c=r8097df8a72426a0&k=78f68585214343b103440744207b24a3&s=c21e45ca925cab53
+
+数字频道,#genre#
+
+重温经典,http://120.220.76.78:2206/dl/play.php?c=rf997726ea301afb&k=78f68585214343b103440744207b24a3&s=6896c30ecff00e23
+JJ斗地主,http://120.220.76.78:2206/dl/play.php?c=r0bd280cc0375200&k=78f68585214343b103440744207b24a3&s=75d05b5ac5d8e89a
+JJ掼蛋精英赛,http://120.220.76.78:2206/dl/play.php?c=r9154934823c6a47&k=78f68585214343b103440744207b24a3&s=e2d89792c0a67841
+CHC动作电影,http://120.220.76.78:2206/dl/play.php?c=rec8092e5ad2faa4&k=78f68585214343b103440744207b24a3&s=1f9df527615f3d3a
+CHC影迷电影,http://120.220.76.78:2206/dl/play.php?c=r136c0795d0d6ca1&k=78f68585214343b103440744207b24a3&s=9a3388697abbfdec
+CHC家庭影院,http://120.220.76.78:2206/dl/play.php?c=r17335d5f47664d3&k=78f68585214343b103440744207b24a3&s=6397bf05f2399f10
+CCTV4K,http://120.220.76.78:2206/dl/play.php?c=r8c97b5463bcf5b6&k=78f68585214343b103440744207b24a3&s=2289f7d36c82af4b
+CCTV8K,http://120.220.76.78:2206/dl/play.php?c=r33af8cc101e2c17&k=78f68585214343b103440744207b24a3&s=29c7373424f95213
+CCTV第一剧场,http://120.220.76.78:2206/dl/play.php?c=r333f49adf6471c9&k=78f68585214343b103440744207b24a3&s=9801c03d8898a80d
+CCTV风云剧场,http://120.220.76.78:2206/dl/play.php?c=r9ad23c51f25d133&k=78f68585214343b103440744207b24a3&s=48468973ec4eb3c4
+CCTV风云音乐,http://120.220.76.78:2206/dl/play.php?c=r75df0b97a4d932a&k=78f68585214343b103440744207b24a3&s=ee598a4ba1cb4d21
+CCTV风云足球,http://120.220.76.78:2206/dl/play.php?c=r9bad54d965c6061&k=78f68585214343b103440744207b24a3&s=d484d86ae4f474ef
+CCTV央视台球,http://120.220.76.78:2206/dl/play.php?c=r8b4fccefbfda3d0&k=78f68585214343b103440744207b24a3&s=9af32af8c4055b12
+CCTV高尔夫网球,http://120.220.76.78:2206/dl/play.php?c=re8a757e2879d60e&k=78f68585214343b103440744207b24a3&s=8cda70f2e08788b2
+CCTV怀旧剧场,http://120.220.76.78:2206/dl/play.php?c=rcf82cb15ba0fead&k=78f68585214343b103440744207b24a3&s=66415d9610bb175d
+CCTV兵器科技,http://120.220.76.78:2206/dl/play.php?c=rd52e86ba4fd66bb&k=78f68585214343b103440744207b24a3&s=8bd4f1b7f0cc1646
+CCTV世界地理,http://120.220.76.78:2206/dl/play.php?c=rebbf3e854f6c304&k=78f68585214343b103440744207b24a3&s=b1c30d5adf7ed569
+CCTV女性时尚,http://120.220.76.78:2206/dl/play.php?c=r26a4021a8bb2314&k=78f68585214343b103440744207b24a3&s=ac8fac4e73c7375c
+CCTV电视指南,http://120.220.76.78:2206/dl/play.php?c=r071f79796c51ad2&k=78f68585214343b103440744207b24a3&s=e391d835afe301ba
+CCTV央视文化精品,http://120.220.76.78:2206/dl/play.php?c=r3cb43a51390bf4a&k=78f68585214343b103440744207b24a3&s=c1a37222e6429ea4
+CCTV卫生健康,http://120.220.76.78:2206/dl/play.php?c=r4217f4b5923e012&k=78f68585214343b103440744207b24a3&s=7f31324f99055b63
+CCTV4K,http://120.220.76.78:2206/dl/play.php?c=r157af3109eff8f9&k=78f68585214343b103440744207b24a3&s=c4f48fda1eb1eb0b
+CCTV8K,http://120.220.76.78:2206/dl/play.php?c=r1c069bfe3c0dd77&k=78f68585214343b103440744207b24a3&s=b53f3089b69e915f
+CCTV第一剧场,http://120.220.76.78:2206/dl/play.php?c=r84887a05d9684f5&k=78f68585214343b103440744207b24a3&s=d64bf17b25363cb4
+CCTV怀旧剧场,http://120.220.76.78:2206/dl/play.php?c=r81f23ed749a32e6&k=78f68585214343b103440744207b24a3&s=3101ce6107b69337
+CCTV风云剧场,http://120.220.76.78:2206/dl/play.php?c=r411cbba0cabd013&k=78f68585214343b103440744207b24a3&s=5ec1ae8191929ea3
+CCTV风云音乐,http://120.220.76.78:2206/dl/play.php?c=rc951e2d408e999c&k=78f68585214343b103440744207b24a3&s=5f238c2798a2df23
+CCTV风云足球,http://120.220.76.78:2206/dl/play.php?c=r0afc5c9259dd74a&k=78f68585214343b103440744207b24a3&s=b69dc7828a800150
+CCTV央视台球,http://120.220.76.78:2206/dl/play.php?c=r4de00b6a66bd18e&k=78f68585214343b103440744207b24a3&s=25aadcde91cc76bb
+CCTV高尔夫网球,http://120.220.76.78:2206/dl/play.php?c=r3170d990adf27e9&k=78f68585214343b103440744207b24a3&s=ce4a84adc6d1ca9f
+CCTV兵器科技,http://120.220.76.78:2206/dl/play.php?c=r20999d6d31decc6&k=78f68585214343b103440744207b24a3&s=090662b4541b8dc2
+CCTV世界地理,http://120.220.76.78:2206/dl/play.php?c=r084237af3ec7a49&k=78f68585214343b103440744207b24a3&s=5de6831caaa02894
+CCTV女性时尚,http://120.220.76.78:2206/dl/play.php?c=r2956e5ac19baf23&k=78f68585214343b103440744207b24a3&s=ec80d734a0dddd5c
+CCTV央视文化精品,http://120.220.76.78:2206/dl/play.php?c=re86829757254d64&k=78f68585214343b103440744207b24a3&s=e6b5532bad16a2e5
+CCTV卫生健康,http://120.220.76.78:2206/dl/play.php?c=rdab2899e8f2ecd3&k=78f68585214343b103440744207b24a3&s=89f754f8175cfc39
+CCTV电视指南,http://120.220.76.78:2206/dl/play.php?c=r959871d729660f4&k=78f68585214343b103440744207b24a3&s=c840df6f45e3e73a
+CHC动作电影,http://120.220.76.78:2206/dl/play.php?c=reb0786158055873&k=78f68585214343b103440744207b24a3&s=dc72b86d2ee94206
+CHC影迷电影,http://120.220.76.78:2206/dl/play.php?c=r105302918748a69&k=78f68585214343b103440744207b24a3&s=1e82ee6f236e5be7
+CHC家庭影院,http://120.220.76.78:2206/dl/play.php?c=r5a0fc24663846c6&k=78f68585214343b103440744207b24a3&s=458b819c5bfca503
+卡酷少儿,http://120.220.76.78:2206/dl/play.php?c=rfbfa2ff1dc883b2&k=78f68585214343b103440744207b24a3&s=5e170d37cfe380d0
+哈哈炫动,http://120.220.76.78:2206/dl/play.php?c=r0d663158517daee&k=78f68585214343b103440744207b24a3&s=f785971aacb30e00
+少儿动漫,http://120.220.76.78:2206/dl/play.php?c=rceb6b048cf22839&k=78f68585214343b103440744207b24a3&s=0f81260e632d78ff
+环球旅游,http://120.220.76.78:2206/dl/play.php?c=r739aa3a27c1175c&k=78f68585214343b103440744207b24a3&s=05efc7278151e461
+中华特产,http://120.220.76.78:2206/dl/play.php?c=rffc4125efd2af68&k=78f68585214343b103440744207b24a3&s=01dc25f1dc6823cb
+求索纪录,http://120.220.76.78:2206/dl/play.php?c=r55f583bd811e184&k=78f68585214343b103440744207b24a3&s=ef85522c2d538106
+求索动物,http://120.220.76.78:2206/dl/play.php?c=r4d436813f4223d9&k=78f68585214343b103440744207b24a3&s=5f67ad77b79c7b8d
+求索海淘,http://120.220.76.78:2206/dl/play.php?c=r401880f54bbb635&k=78f68585214343b103440744207b24a3&s=9a557552e78d6f74
+求索生活,http://120.220.76.78:2206/dl/play.php?c=r138840332eacf53&k=78f68585214343b103440744207b24a3&s=e908bfb045d5a885
+风尚音乐,http://120.220.76.78:2206/dl/play.php?c=r4013df4ee4f417d&k=78f68585214343b103440744207b24a3&s=eb326de88a0644f0
+精彩影视,http://120.220.76.78:2206/dl/play.php?c=r8c1a37bf20ea818&k=78f68585214343b103440744207b24a3&s=32da16edea692f96
+精品剧场,http://120.220.76.78:2206/dl/play.php?c=r4eac73b5df61ba5&k=78f68585214343b103440744207b24a3&s=b36e7d4fea5842ff
+欧美影院,http://120.220.76.78:2206/dl/play.php?c=rbf231919a176581&k=78f68585214343b103440744207b24a3&s=a7de4a4e1f402ea0
+亚洲影院,http://120.220.76.78:2206/dl/play.php?c=r10785a30e9f09fd&k=78f68585214343b103440744207b24a3&s=8ec00d0aa7172329
+探索纪录,http://120.220.76.78:2206/dl/play.php?c=r2809ef91c116f44&k=78f68585214343b103440744207b24a3&s=6e6012c11090dbd3
+金鹰纪实,http://120.220.76.78:2206/dl/play.php?c=rf24741380fc0244&k=78f68585214343b103440744207b24a3&s=bb541ad67975a381
+劲爆体育,http://120.220.76.78:2206/dl/play.php?c=r866e73beffe9b10&k=78f68585214343b103440744207b24a3&s=0f8532d1fe486575
+五星体育,http://120.220.76.78:2206/dl/play.php?c=r12e120ecfa351d5&k=78f68585214343b103440744207b24a3&s=c0a5913b6bc3cb81
+睛彩广场舞,http://120.220.76.78:2206/dl/play.php?c=rea058e4716dc391&k=78f68585214343b103440744207b24a3&s=b0e5813a15f31894
+睛彩竞技,http://120.220.76.78:2206/dl/play.php?c=r5995b5832c9ff21&k=78f68585214343b103440744207b24a3&s=2975725c83e7265b
+睛彩青少,http://120.220.76.78:2206/dl/play.php?c=r0a595ddbb08b983&k=78f68585214343b103440744207b24a3&s=476728e5e66a16bf
+睛彩篮球,http://120.220.76.78:2206/dl/play.php?c=r856318dcc0f9095&k=78f68585214343b103440744207b24a3&s=77e456d3d7d3890d
+
+体育频道,#genre#
+
+Hami大联盟1,http://120.220.76.78:2206/dl/play.php?c=ra0eb9d326ab8ddf&k=78f68585214343b103440744207b24a3&s=c6fc642209b91454
+Hami大联盟2,http://120.220.76.78:2206/dl/play.php?c=rdee81549017ad3e&k=78f68585214343b103440744207b24a3&s=c2a5ac0fbe391483
+哈米足球1,http://120.220.76.78:2206/dl/play.php?c=r69ceb7718455954&k=78f68585214343b103440744207b24a3&s=a10f732f5f413c84
+Hami WBC1,http://120.220.76.78:2206/dl/play.php?c=r9928f632c98d90e&k=78f68585214343b103440744207b24a3&s=40fc9c4cddcfa412
+Hami体育1,http://120.220.76.78:2206/dl/play.php?c=r85f8748163cec1e&k=78f68585214343b103440744207b24a3&s=c20c03fe79dad06b
+Hami体育2台,http://120.220.76.78:2206/dl/play.php?c=r9060e6d06e04307&k=78f68585214343b103440744207b24a3&s=8074a76f2dbdb804
+爱尔达综合,http://120.220.76.78:2206/dl/play.php?c=ra612fae6ee2299c&k=78f68585214343b103440744207b24a3&s=5f31d35163369485
+爱尔达日韩,http://120.220.76.78:2206/dl/play.php?c=r1d8a4c0ce97bd7e&k=78f68585214343b103440744207b24a3&s=5ba8b4a05c1f2a0e
+爱尔达影剧,http://120.220.76.78:2206/dl/play.php?c=r65a05cc22c2cf2a&k=78f68585214343b103440744207b24a3&s=345ba722ed6cb229
+爱尔达宠物运动,http://120.220.76.78:2206/dl/play.php?c=rd3bdbc8360a5f01&k=78f68585214343b103440744207b24a3&s=1976cf3743c958f0
+爱尔达体育1,http://120.220.76.78:2206/dl/play.php?c=r9d296ccc29683f2&k=78f68585214343b103440744207b24a3&s=0575bd6b89c79ae5
+爱尔达体育2,http://120.220.76.78:2206/dl/play.php?c=r14a8ad56c917d62&k=78f68585214343b103440744207b24a3&s=0ce8f9847723d9e9
+爱尔达体育3,http://120.220.76.78:2206/dl/play.php?c=r37e3a3c02a42717&k=78f68585214343b103440744207b24a3&s=77417a22938b76e9
+爱尔达体育4,http://120.220.76.78:2206/dl/play.php?c=rc45d0581c6fcc70&k=78f68585214343b103440744207b24a3&s=7a318fa1f0fbffbf
+爱尔达体育MAX1,http://120.220.76.78:2206/dl/play.php?c=rd0da1daeb0332cf&k=78f68585214343b103440744207b24a3&s=9aa3aa55831c3c06
+爱尔达体育MAX2,http://120.220.76.78:2206/dl/play.php?c=rf43d6b4727546fb&k=78f68585214343b103440744207b24a3&s=ad70db019ba5508a
+爱尔达体育MAX3,http://120.220.76.78:2206/dl/play.php?c=r174e82408c503ce&k=78f68585214343b103440744207b24a3&s=6dabaa1d7773c146
+爱尔达体育MAX4,http://120.220.76.78:2206/dl/play.php?c=r65893bf58345cff&k=78f68585214343b103440744207b24a3&s=08f73aef8788b2ae
+博斯运动一,http://120.220.76.78:2206/dl/play.php?c=r4d3efcb3d43d108&k=78f68585214343b103440744207b24a3&s=245887f49582a483
+博斯运动二,http://120.220.76.78:2206/dl/play.php?c=rf9c03b3cf282737&k=78f68585214343b103440744207b24a3&s=84c4b9f994a864d9
+博斯高球一,http://120.220.76.78:2206/dl/play.php?c=r5c8e2d8d12bbd86&k=78f68585214343b103440744207b24a3&s=e4deb7de852ea9b8
+博斯高球二,http://120.220.76.78:2206/dl/play.php?c=r24414c4fb29f78e&k=78f68585214343b103440744207b24a3&s=114f52946b3bd169
+博斯魅力,http://120.220.76.78:2206/dl/play.php?c=rea00519b6856bf4&k=78f68585214343b103440744207b24a3&s=4dc704d18be1fba4
+博斯网球,http://120.220.76.78:2206/dl/play.php?c=r7d2bb4ff52d0690&k=78f68585214343b103440744207b24a3&s=7e3527cbde4645d0
+博斯无限,http://120.220.76.78:2206/dl/play.php?c=r727103c5613cf05&k=78f68585214343b103440744207b24a3&s=a00a4d40041f9ac4
+博斯无限二,http://120.220.76.78:2206/dl/play.php?c=r152bfa0f180a298&k=78f68585214343b103440744207b24a3&s=74d7041b4d67145f
+TNTSports2,http://120.220.76.78:2206/dl/play.php?c=r4a21e233a6c2960&k=78f68585214343b103440744207b24a3&s=cea817e7d54e73c7
+TNTSports3,http://120.220.76.78:2206/dl/play.php?c=reaeca198b04f3da&k=78f68585214343b103440744207b24a3&s=ffb3f98ef99a46c2
+TNTSports4,http://120.220.76.78:2206/dl/play.php?c=r0b0735f1e3d524d&k=78f68585214343b103440744207b24a3&s=6058b2630863dcaa
+beINSports1,http://120.220.76.78:2206/dl/play.php?c=r0d1fcf3e2da7a60&k=78f68585214343b103440744207b24a3&s=948fa6842af30444
+beINSports2,http://120.220.76.78:2206/dl/play.php?c=rf7469280af5c9d3&k=78f68585214343b103440744207b24a3&s=d0061a9f3561b86f
+beINSports3,http://120.220.76.78:2206/dl/play.php?c=r382cac51a56725d&k=78f68585214343b103440744207b24a3&s=4fa29ea5a9bb1081
+beINSports XTRA,http://120.220.76.78:2206/dl/play.php?c=rd8fad346d9e1513&k=78f68585214343b103440744207b24a3&s=77648d06d093ca50
+TSN1,http://120.220.76.78:2206/dl/play.php?c=reece008198f20e5&k=78f68585214343b103440744207b24a3&s=56ae0488619fd81d
+TSN2,http://120.220.76.78:2206/dl/play.php?c=ra5423cb346bad74&k=78f68585214343b103440744207b24a3&s=37caaaf912f18f38
+TSN3,http://120.220.76.78:2206/dl/play.php?c=r88f4d78e4366c65&k=78f68585214343b103440744207b24a3&s=1aa5a59a846f1735
+TSN4,http://120.220.76.78:2206/dl/play.php?c=r6e331a966fdd15f&k=78f68585214343b103440744207b24a3&s=e9afc996b430d064
+TSN5,http://120.220.76.78:2206/dl/play.php?c=r138105ab2235e93&k=78f68585214343b103440744207b24a3&s=413b5aba36f84cbe
+欧洲体育1,http://120.220.76.78:2206/dl/play.php?c=r47d9274b8069810&k=78f68585214343b103440744207b24a3&s=c06a6e8dc30601b6
+欧洲体育2,http://120.220.76.78:2206/dl/play.php?c=r6f043f9fa009e9f&k=78f68585214343b103440744207b24a3&s=3e8171dbff25a436
+ESPNU,http://120.220.76.78:2206/dl/play.php?c=r5f382cfc8563296&k=78f68585214343b103440744207b24a3&s=3ce733bc3b3ddbe2
+ESPN,http://120.220.76.78:2206/dl/play.php?c=ra9eff88a59834cc&k=78f68585214343b103440744207b24a3&s=1996c39018952d40
+ESPN2,http://120.220.76.78:2206/dl/play.php?c=r8f73a5ab04262ca&k=78f68585214343b103440744207b24a3&s=d32684c2887acea3
+NBA TV INTERNATIONAL,http://120.220.76.78:2206/dl/play.php?c=r4adf0babc26a015&k=78f68585214343b103440744207b24a3&s=b8570839c63d9773
+Sky_Mix,http://120.220.76.78:2206/dl/play.php?c=r5434fd5c785e54e&k=78f68585214343b103440744207b24a3&s=7737d282fcae3041
+Sky_Cricket,http://120.220.76.78:2206/dl/play.php?c=rb3d19a44154e603&k=78f68585214343b103440744207b24a3&s=2f4f3c8205482c26
+Sky_MainEvent,http://120.220.76.78:2206/dl/play.php?c=r2c0f9c6d31df565&k=78f68585214343b103440744207b24a3&s=e95733c39aaab094
+SKY_PREMIER_LEAGUE,http://120.220.76.78:2206/dl/play.php?c=re28a2b4978560fd&k=78f68585214343b103440744207b24a3&s=296659ea87536244
+Sky_Racing,http://120.220.76.78:2206/dl/play.php?c=re9d6ff16ecf7aa5&k=78f68585214343b103440744207b24a3&s=3ebe3962cf8c64c6
+beIN SPORTS NBA （MSG_NBA）,http://120.220.76.78:2206/dl/play.php?c=r28d589e517675b9&k=78f68585214343b103440744207b24a3&s=966fbf22f255d8e9
+Sky_sports+,http://120.220.76.78:2206/dl/play.php?c=rb3510f32c427543&k=78f68585214343b103440744207b24a3&s=c6c1cd1812026eca
+Sky_Tennis,http://120.220.76.78:2206/dl/play.php?c=r1fe86f2be882678&k=78f68585214343b103440744207b24a3&s=c40ee903e897b55c
+NBA SportsNet 360,http://120.220.76.78:2206/dl/play.php?c=re165d3458d26430&k=78f68585214343b103440744207b24a3&s=3091c5b29ef6f665
+JSports1,http://120.220.76.78:2206/dl/play.php?c=re0aeac9edc8f109&k=78f68585214343b103440744207b24a3&s=2f36b36ffcc0b4da
+JSports2,http://120.220.76.78:2206/dl/play.php?c=r17029336d560828&k=78f68585214343b103440744207b24a3&s=37271ad237fc6c98
+JSports3,http://120.220.76.78:2206/dl/play.php?c=rc69ebad91d8bed2&k=78f68585214343b103440744207b24a3&s=97d81bfcb6d88d36
+JSports4,http://120.220.76.78:2206/dl/play.php?c=red06c3d6d48eb75&k=78f68585214343b103440744207b24a3&s=cb32a7daf51b961b
+博斯无限,http://120.220.76.78:2206/dl/play.php?c=rc9996afe45a5f2a&k=78f68585214343b103440744207b24a3&s=83f86fad9e78fd3f
+UFC,http://120.220.76.78:2206/dl/play.php?c=rc4a29a80fb5543f&k=78f68585214343b103440744207b24a3&s=afbe6ddb0550d6af
+NBATV,http://120.220.76.78:2206/dl/play.php?c=rca91370516507ed&k=78f68585214343b103440744207b24a3&s=d2ffd97fe679d3fe
+RED BULL TV 红牛极限运动,http://120.220.76.78:2206/dl/play.php?c=re474506c9ab9e8c&k=78f68585214343b103440744207b24a3&s=f35c3fc35a570431
+WWE,http://120.220.76.78:2206/dl/play.php?c=r7e771c5d005fd40&k=78f68585214343b103440744207b24a3&s=af5c598c4980cf88
+getwin sport运动,http://120.220.76.78:2206/dl/play.php?c=r70aa28e1bea6730&k=78f68585214343b103440744207b24a3&s=79388e6e463d8883
+GINX Esports TV,http://120.220.76.78:2206/dl/play.php?c=rddd53290a241516&k=78f68585214343b103440744207b24a3&s=f5e212fa8ac2c6d9
+智林体育,http://120.220.76.78:2206/dl/play.php?c=r120c8baab81a115&k=78f68585214343b103440744207b24a3&s=4b528e7b81b921cc
+甘霖体育,http://120.220.76.78:2206/dl/play.php?c=ra4f8c7a88710c06&k=78f68585214343b103440744207b24a3&s=1a557827a9edf9c0
+MyVideo体育,http://120.220.76.78:2206/dl/play.php?c=r5f2e6f2c131c536&k=78f68585214343b103440744207b24a3&s=a6d5e91479649503
+DAZN体育,http://120.220.76.78:2206/dl/play.php?c=re2c9419d4ceefcd&k=78f68585214343b103440744207b24a3&s=72816cd4ea3e24bc
+Now英超,http://120.220.76.78:2206/dl/play.php?c=r7358aaa6b51876f&k=78f68585214343b103440744207b24a3&s=a063545e27c47625
+五星体育,http://120.220.76.78:2206/dl/play.php?c=r8db8aa64789cd70&k=78f68585214343b103440744207b24a3&s=ab6a91964eb82f50
+劲爆体育,http://120.220.76.78:2206/dl/play.php?c=r48ea7a4abbef9a8&k=78f68585214343b103440744207b24a3&s=38809ff99141cc18
+ESPN3,http://120.220.76.78:2206/dl/play.php?c=r3aaf9abf884be00&k=78f68585214343b103440744207b24a3&s=a142e7c86bbc9c93
+ESPN4,http://120.220.76.78:2206/dl/play.php?c=r1ddfae9aedb0f4a&k=78f68585214343b103440744207b24a3&s=a21cb5f959627516
+
+广东频道,#genre#
+
+广东珠江,http://120.220.76.78:2206/dl/play.php?c=r3c2bcefae71c2ac&k=78f68585214343b103440744207b24a3&s=e5109f2af341d309
+广东体育,http://120.220.76.78:2206/dl/play.php?c=rf75c48e03735658&k=78f68585214343b103440744207b24a3&s=e896d7c4f27d0ade
+广东体育,http://120.220.76.78:2206/dl/play.php?c=r05e27cb38044e48&k=78f68585214343b103440744207b24a3&s=8fc0f37e957da8e0
+广东珠江,http://120.220.76.78:2206/dl/play.php?c=r36fe3f2834b8044&k=78f68585214343b103440744207b24a3&s=2be607ac4fd7acf6
+广东少儿,http://120.220.76.78:2206/dl/play.php?c=rf90fea8506cba1c&k=78f68585214343b103440744207b24a3&s=35b103d5499b1629
+广东影视,http://120.220.76.78:2206/dl/play.php?c=r861f3737f925b9d&k=78f68585214343b103440744207b24a3&s=15dabe34cbfcc650
+广东经济,http://120.220.76.78:2206/dl/play.php?c=r9d98c4d12217a9b&k=78f68585214343b103440744207b24a3&s=125d294b6e26aae7
+广东新闻,http://120.220.76.78:2206/dl/play.php?c=re9ec18fc0ecdc0f&k=78f68585214343b103440744207b24a3&s=f8e5d322494e003b
+广东民生,http://120.220.76.78:2206/dl/play.php?c=red008e6ca43f91d&k=78f68585214343b103440744207b24a3&s=225d578df8887f5d
+嘉佳卡通,http://120.220.76.78:2206/dl/play.php?c=r7bf3a5df06e9dee&k=78f68585214343b103440744207b24a3&s=b0424d958a9a6dbe
+岭南戏曲,http://120.220.76.78:2206/dl/play.php?c=r2cde50732c0a983&k=78f68585214343b103440744207b24a3&s=593c57dfe93a8425
+广州综合,http://120.220.76.78:2206/dl/play.php?c=r2518acfe2f61075&k=78f68585214343b103440744207b24a3&s=20641654fb92d3a2
+广州新闻,http://120.220.76.78:2206/dl/play.php?c=reac4f71c151c7ed&k=78f68585214343b103440744207b24a3&s=86776132f53e2108
+广州影视,http://120.220.76.78:2206/dl/play.php?c=r98075534c0de0df&k=78f68585214343b103440744207b24a3&s=767627842f68d055
+广州法治,http://120.220.76.78:2206/dl/play.php?c=rbc964ef92945411&k=78f68585214343b103440744207b24a3&s=9ae5f377b0f0c173
+广州南国都市,http://120.220.76.78:2206/dl/play.php?c=rb46fe3bd1862a0f&k=78f68585214343b103440744207b24a3&s=b9c62f413ae5bb9f
+番禺电视台,http://120.220.76.78:2206/dl/play.php?c=r08e7caec3b84ce7&k=78f68585214343b103440744207b24a3&s=9d235639ba25b952
+东莞新闻综合,http://120.220.76.78:2206/dl/play.php?c=r3a1fb6b47b2992a&k=78f68585214343b103440744207b24a3&s=026909e6c1f4018a
+东莞生活资讯,http://120.220.76.78:2206/dl/play.php?c=re9f24f7d600022f&k=78f68585214343b103440744207b24a3&s=8d5ad488b99eb597
+河源综合,http://120.220.76.78:2206/dl/play.php?c=r8aee9dc6ba9fb2a&k=78f68585214343b103440744207b24a3&s=f74a1795d3ff6473
+河源公共,http://120.220.76.78:2206/dl/play.php?c=rfdae7b71a394df0&k=78f68585214343b103440744207b24a3&s=5142a499acda84c5
+五华综合,http://120.220.76.78:2206/dl/play.php?c=r08210794fe8c53a&k=78f68585214343b103440744207b24a3&s=ef1003d787e35a73
+韶关新闻综合,http://120.220.76.78:2206/dl/play.php?c=r9ad79e40079854e&k=78f68585214343b103440744207b24a3&s=0d178e916023e754
+清远新闻综合,http://120.220.76.78:2206/dl/play.php?c=r0e761fe23d26135&k=78f68585214343b103440744207b24a3&s=b0890dcdcd592738
+清远文旅生活,http://120.220.76.78:2206/dl/play.php?c=r2ca1c3b7824e4cf&k=78f68585214343b103440744207b24a3&s=3cae08a0d7410d13
+云浮综合,http://120.220.76.78:2206/dl/play.php?c=rc41252e039f88b9&k=78f68585214343b103440744207b24a3&s=5df25f2058c12b68
+云浮文旅,http://120.220.76.78:2206/dl/play.php?c=rbfe42ff55cfb1fe&k=78f68585214343b103440744207b24a3&s=96d01e72c730ba34
+肇庆综合,http://120.220.76.78:2206/dl/play.php?c=rb1b584c2dafecd7&k=78f68585214343b103440744207b24a3&s=84e43c9e4c97a56f
+肇庆生活,http://120.220.76.78:2206/dl/play.php?c=rb025c89e95fe396&k=78f68585214343b103440744207b24a3&s=32980ee8868064b8
+怀集综合,http://120.220.76.78:2206/dl/play.php?c=rf89cdb369dd53a3&k=78f68585214343b103440744207b24a3&s=d69c8455c664bb0d
+中山综合,http://120.220.76.78:2206/dl/play.php?c=rd1edf89d9f8951d&k=78f68585214343b103440744207b24a3&s=2396706146401294
+汕头综合,http://120.220.76.78:2206/dl/play.php?c=rabe422c8b008134&k=78f68585214343b103440744207b24a3&s=4837aa8b2449133f
+汕头经济,http://120.220.76.78:2206/dl/play.php?c=r866b50ca6f71108&k=78f68585214343b103440744207b24a3&s=edfb6cbbcfc5f931
+
+
+
+明星轮播,#genre#,
+
+电影发哥,http://149.88.74.169:89/cctv/cntv.php?id=279
+电影成龙,http://149.88.74.169:89/cctv/cntv.php?id=280
+电影王晶,http://149.88.74.169:89/cctv/cntv.php?id=281
+电影沈腾,http://149.88.74.169:89/cctv/cntv.php?id=282
+电影黄渤,http://149.88.74.169:89/cctv/cntv.php?id=283
+电影强森,http://149.88.74.169:89/cctv/cntv.php?id=284
+电影漫威,http://149.88.74.169:89/cctv/cntv.php?id=285
+经典频道,#genre#,
+雪豹电视轮播,http://120.220.76.78:2103/huya.php?key=8899&id=29580970.flv
+雪豹电视轮播,http://cfss.cc/cdn/huya/29580970.flv
+寻秦记播频道,http://cfss.cc/cdn/huya/29465848.flv
+寻秦记播频道,http://cfss.cc/cdn/huya/29633850.flv
+西游记播频道,http://cfss.cc/cdn/huya/29465859.flv
+楚汉骄雄频道,http://cfss.cc/cdn/huya/29465854.flv
+陀枪师姐频道,http://cfss.cc/cdn/huya/29465857.flv
+法证先锋频道,http://cfss.cc/cdn/huya/29465861.flv
+刑事侦缉频道,http://cfss.cc/cdn/huya/29465856.flv
+笑看风云频道,http://cfss.cc/cdn/huya/29465858.flv
+大唐双龙频道,http://cfss.cc/cdn/huya/29465850.flv
+洗冤录播频道,http://cfss.cc/cdn/huya/29465851.flv
+金枝欲孽频道,http://cfss.cc/cdn/huya/29465847.flv
+
+
+
+
+
+
