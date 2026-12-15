@@ -76,22 +76,21 @@
       "playerType": 2
     },
     {
-      "key": "[影]555影视12-14 (1)",
-      "name": "555 | 影视",
+      "key": "大白熊影视.py",
+      "name": "大白熊 | 影视",
       "type": 3,
-      "api": "./py/[影]555影视12-14 (1)",
+      "api": "./py/大白熊影视.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
     },
-
-    {
-      "key": "大白熊影视.py",
-      "name": "大白熊 | 影视",
+     {
+      "key": "55影视12-14 ",
+      "name": "555 | 影视",
       "type": 3,
-      "api": "./py/大白熊影视.py",
+      "api": "./py/[影]555影视12-14 (1)",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
