@@ -54,10 +54,10 @@
       "playerType": 2
     },
     {
-      "key": "大白熊影视.py",
+      "key": "[影]555影视12-14.py",
       "name": "大白熊 | 影视",
       "type": 3,
-      "api": "./大白熊影视.py",
+      "api": "./py/[影]555影视12-14.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
@@ -65,10 +65,33 @@
       "playerType": 2
     },
   {
-      "key": "HG影视.py",
-      "name": "HG | 影视",
+      "key": "未知搜索.py",
+      "name": "未知搜索 | 影视",
       "type": 3,
-      "api": "./js/HG影视.py",
+      "api": "./py/未知搜索.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+  {
+      "key": "看片狂人.py",
+      "name": "狂人 | 影视",
+      "type": 3,
+      "api": "./lib/看片狂人.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+    {
+      "key": "大白熊影视.py",
+      "name": "大白熊 | 影视",
+      "type": 3,
+      "api": "./大白熊影视.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
