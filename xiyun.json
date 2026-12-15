@@ -97,6 +97,17 @@
       "filterable": 1,
       "playerType": 2
     },
+  {
+      "key": "爱美剧",
+      "name": "爱美剧 | 影视",
+      "type": 3,
+      "api": "./py/爱美剧.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
 
     {
       "key": "八戒影视",
