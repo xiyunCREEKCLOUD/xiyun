@@ -57,7 +57,7 @@
       "key": "HG.py",
       "name": "HG | 影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/js/HG%E5%BD%B1%E8%A7%86.py",
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/js/HG%E5%BD%B1%E8%A7%86.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
