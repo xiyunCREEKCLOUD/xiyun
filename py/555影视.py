@@ -411,9 +411,16 @@ class Spider(_BaseSpider):
 
     def homeContent(self, filter):
         self.init("")
+        # class / filters 必须先给兜底，任何异常路径都要返回完整三字段结构，
+        # 否则部分播放器不渲染首页分类导航。
+        classes = self._categories(_Node())
+        result = {"class": classes, "list": [], "filters": {}}
         try:
             root = self._document(self.host + "/")
-            result = {"class": self._categories(root), "list": self._items(root)[:60]}
+            fetched = self._categories(root)
+            if fetched:
+                result["class"] = fetched
+            result["list"] = self._items(root)[:60]
             if filter:
                 groups = {}
                 for cat in result["class"]:
@@ -423,12 +430,11 @@ class Spider(_BaseSpider):
                             groups[cat["type_id"]] = values
                     except Exception as error:
                         self._note(error)
-                if groups:
-                    result["filters"] = groups
+                result["filters"] = groups
             return result
         except Exception as error:
             self._note(error)
-            return {"class": self._categories(_Node()), "list": []}
+            return result
 
     def homeVideoContent(self):
         self.init("")
