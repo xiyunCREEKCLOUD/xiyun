@@ -379,14 +379,31 @@ class Spider(_BaseSpider):
     def _filters(self, tid):
         root = self._document("/list/{}.html".format(tid), ttl=300)
         filters = []
-        # 二级分类
+        # 二级分类：只从「二级分类条」这个 div.chips 容器里抓。
+        # 页面有 4 个 div.chips：一级导航 / 二级分类 / 年份 / 地区，
+        # 不能全局抓 a.chip（会把一级导航混进来）。用「含 /list/数字.html
+        # 且不含 ? 查询」的链接数最多、且不是当前分类自身的那个容器来定位。
         entries = []
-        for link in root.nodes("a", "chip"):
-            match = re.fullmatch(r"/list/(\d+)\.html", link.get("href"))
-            name = _text(link)
-            if match and name and name != "全部" and match.group(1) != str(tid):
-                if all(e["v"] != match.group(1) for e in entries):
-                    entries.append({"n": name, "v": match.group(1)})
+        sub_box = None
+        for box in root.nodes("div", "chips"):
+            links = [a.get("href") or "" for a in box.nodes("a")]
+            if not links:
+                continue
+            # 一级导航容器含 href="/"（首页）或 djchip；年份/地区容器含 "?"。
+            # 二级分类容器：链接全是 /list/数字.html（无分页、无查询）。
+            if any(href == "/" or "kids.php" in href or "?" in href for href in links):
+                continue
+            if all(re.fullmatch(r"/list/(\d+)\.html", href) for href in links):
+                sub_box = box
+                break
+        if sub_box is not None:
+            for link in sub_box.nodes("a"):
+                href = link.get("href") or ""
+                match = re.fullmatch(r"/list/(\d+)\.html", href)
+                name = _text(link)
+                if match and name and name != "全部" and match.group(1) != str(tid):
+                    if all(e["v"] != match.group(1) for e in entries):
+                        entries.append({"n": name, "v": match.group(1)})
         if entries:
             filters.append({"key": "class", "name": "分类",
                             "value": [{"n": "全部", "v": ""}] + entries})
