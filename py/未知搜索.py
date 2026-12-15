@@ -22,6 +22,13 @@ import zlib
 from html import unescape
 
 try:
+    import concurrent.futures
+    _HAS_FUTURES = True
+except ImportError:
+    concurrent.futures = None
+    _HAS_FUTURES = False
+
+try:
     from base.spider import Spider as _BaseSpider
 except ImportError:
     _BaseSpider = object
@@ -30,7 +37,7 @@ SITE = "https://projext.run"
 SITE_NAME = "未知搜索"
 UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36")
-TIMEOUT = 15
+TIMEOUT = 8
 CACHE_TTL = 120
 CACHE_MAX = 120
 _BREAK_SEC = 180
@@ -265,6 +272,7 @@ class Spider(_BaseSpider):
         self._cache = {}
         self._lock = threading.RLock()
         self._failed_until = {}
+        self._alt_urls = []
         self.last_error = ""
 
     # ------------------------------------------------------------------ net
@@ -579,7 +587,7 @@ class Spider(_BaseSpider):
                     desc = desc or _clean(tmdb.get("snippet") or first.get("snippet"))
 
             # 同名站点合并为一条线路
-            flags, plays = [], []
+            merged = []
             seen = {}
             for site, episodes in sources:
                 key = site
@@ -589,11 +597,37 @@ class Spider(_BaseSpider):
                 else:
                     seen[key] = 1
                     flag = site
-                flags.append(flag)
-                plays.append("#".join("%s$%s" % (n, u) for n, u in episodes))
+                merged.append([flag, site, list(episodes)])
+
+            # 静态排序：已知可直连解析的 maccms 站排前面（TVBox 默认点第一条），需外部解析的排后面兜底
+            direct_keys = ("饭搭子", "fdzys", "番茄", "fqdm")
+            parse_keys = ("sotvla", "ikanbot", "爱看", "机器人")
+
+            def _rank(entry):
+                low = (entry[0] + entry[1]).lower()
+                if any(k in low for k in direct_keys):
+                    return 0
+                if any(k in low for k in parse_keys):
+                    return 2
+                return 1
+
+            merged.sort(key=_rank)
+
+            flags, plays = [], []
+            for entry in merged:
+                flags.append(entry[0])
+                plays.append("#".join("%s$%s" % (n, u) for n, u in entry[2]))
+
+            # 把每条线路的首个分集链接编码进 vod_id，供 playerContent 跨线路回退解析
+            probe_urls = []
+            for entry in merged:
+                if entry[2]:
+                    probe_urls.append(entry[2][0][1])
+            self._alt_urls = probe_urls
+            detail_id = vod_id
 
             result["list"] = [{
-                "vod_id": vod_id,
+                "vod_id": detail_id,
                 "vod_name": title,
                 "vod_pic": pic,
                 "vod_content": desc,
@@ -624,20 +658,37 @@ class Spider(_BaseSpider):
 
     # ------------------------------------------------------------------ play
 
+    def _first_episode(self, html_text, base):
+        """从详情页提取第一个分集播放链接，兼容 maccms 及常见模板。"""
+        patterns = (
+            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>\s*第[\s\d零一二三四五六七八九十]+集',
+            r'href=["\']([^"\']*(?:/play/|/vod/play|play\.php|/detail/)[^"\']*)["\']',
+            r'<div\s+class="listitem[^"]*"[^>]*>\s*<a\s+href="([^"]+)"',
+            r'<a[^>]+class="[^"]*(?:play-list-link|stui-vodlist__btn|module-play-list-link)[^"]*"[^>]*href="([^"]+)"',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, html_text, re.I)
+            if match:
+                href = unescape(match.group(1))
+                if href.startswith("javascript:") or href.startswith("#"):
+                    continue
+                target = _abs_url(href, base)
+                if target != base:
+                    return target
+        return ""
+
     def _resolve_page(self, url):
         """解析第三方播放页的 player_aaaa / 直链；返回 (play_url, need_parse)。"""
         html_text = self._fetch(url, ttl=180)
         if not html_text:
             return url, 1
         obj = _json_object_after(html_text, "player_aaaa") or _json_object_after(html_text, "player_data")
-        # 详情/列表页没有 player_aaaa，先跟进第一个分集链接
+        # 详情/列表页没有 player_aaaa，跟进第一个分集链接
         if not obj:
-            episode = re.search(r'<div\s+class="listitem[^"]*"[^>]*>\s*<a\s+href="([^"]+)"', html_text)
-            if episode:
-                next_url = _abs_url(unescape(episode.group(1)), url)
-                if next_url != url:
-                    html_text = self._fetch(next_url, ttl=180) or html_text
-                    obj = _json_object_after(html_text, "player_aaaa") or _json_object_after(html_text, "player_data")
+            next_url = self._first_episode(html_text, url)
+            if next_url and next_url != url:
+                html_text = self._fetch(next_url, ttl=180) or html_text
+                obj = _json_object_after(html_text, "player_aaaa") or _json_object_after(html_text, "player_data")
         if obj:
             try:
                 play_url = obj.get("url") or obj.get("link") or ""
@@ -674,23 +725,56 @@ class Spider(_BaseSpider):
                 return unescape(found.group(0)), 0
         return url, 1
 
+    def _finish_play(self, url, referer=""):
+        """按 TVBox / OK影视 通用契约组播放结果；直链用 url 字段。"""
+        headers = {"User-Agent": UA}
+        if referer:
+            headers["Referer"] = referer
+        content_type = ""
+        path = urllib.parse.urlsplit(url).path.lower()
+        if path.endswith(".m3u8"):
+            content_type = "application/vnd.apple.mpegurl"
+        elif path.endswith((".mp4", ".m4v")):
+            content_type = "video/mp4"
+        return {"parse": 0, "jx": 0, "url": url, "playUrl": url,
+                "header": headers, "contentType": content_type}
+
     def playerContent(self, flag, id, vipFlags):
-        result = {"parse": 1, "playUrl": "", "url": "", "header": {"Referer": ""}}
+        raw = str(id or "").strip()
+        # 关键：TVBox 可能把 "集名$URL" 整串传入，先剥离分隔符取真正的 URL
+        for sep in ("$", "@"):
+            if sep in raw:
+                tail = raw.rsplit(sep, 1)[-1].strip()
+                if _http_url(tail):
+                    raw = tail
+                    break
+        if not raw:
+            return {"parse": 0, "jx": 0, "url": "", "playUrl": "", "header": {}}
+        if self.isVideoFormat(raw):
+            return self._finish_play(raw, SITE + "/")
+
+        result = {"parse": 1, "jx": 0, "url": raw, "playUrl": raw, "header": {"User-Agent": UA}}
         try:
-            play_id = id or ""
-            if self.isVideoFormat(play_id):
-                result["playUrl"] = play_id
-                result["url"] = play_id
-                result["parse"] = 0
-                return result
-            target, need_parse = self._resolve_page(play_id)
-            host = urllib.parse.urlsplit(play_id).netloc
-            result["playUrl"] = target
+            target, need_parse = self._resolve_page(raw)
+            # 当前线路解析不出直链时，跨线路找第一条能出直链的（只要用户网络能通任一源即可播）
+            if need_parse:
+                for alt in (self._alt_urls or []):
+                    if not alt or alt == raw:
+                        continue
+                    try:
+                        alt_target, alt_parse = self._resolve_page(alt)
+                        if not alt_parse and alt_target:
+                            target, need_parse = alt_target, 0
+                            raw = alt
+                            break
+                    except Exception:
+                        continue
+            if not need_parse and target:
+                host = urllib.parse.urlsplit(raw).netloc
+                ref = "https://%s/" % host if host else ""
+                return self._finish_play(target, ref)
             result["url"] = target
-            result["parse"] = need_parse
-            result["header"] = {"Referer": "https://%s/" % host} if host else {}
+            result["playUrl"] = target
         except Exception as exc:
             self._note("playerContent", exc)
-            result["playUrl"] = id or ""
-            result["url"] = id or ""
         return result
