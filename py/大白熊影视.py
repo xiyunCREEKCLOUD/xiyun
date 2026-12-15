@@ -27,6 +27,28 @@ CATEGORIES = [
     ("4", "综艺"), ("5", "短剧"), ("6", "AI漫剧"),
 ]
 
+# 首页导航：与站点侧边栏顺序保持一致
+NAV = [
+    ("home", "首页"),
+    ("1", "电影"), ("2", "电视剧"), ("3", "动漫"),
+    ("4", "综艺"), ("5", "短剧"), ("6", "AI漫剧"),
+    ("rank", "排行榜"),
+]
+
+# 排行榜筛选：分类对应页面上的 panel，榜单对应统计周期
+RANK_FILTERS = [
+    {"key": "class", "name": "分类", "value": [
+        {"n": "全部", "v": "all"}, {"n": "电影", "v": "t1"},
+        {"n": "电视剧", "v": "t2"}, {"n": "动漫", "v": "t3"},
+        {"n": "综艺", "v": "t4"}, {"n": "短剧", "v": "t5"},
+        {"n": "AI漫剧", "v": "t6"},
+    ]},
+    {"key": "by", "name": "榜单", "value": [
+        {"n": "日榜", "v": "day"}, {"n": "周榜", "v": "hits_week"},
+        {"n": "月榜", "v": "hits_month"}, {"n": "总榜", "v": "hits"},
+    ]},
+]
+
 # 分类筛选配置：按分类 ID 组织，key 为 URL 查询段名
 FILTERS = {
     "1": [
@@ -1778,6 +1800,57 @@ def parse_cards(html):
     return out
 
 
+def parse_rank(html, panel=None, rank_by=None):
+    """解析排行榜条目：panel 为 all/t1~t6，rank_by 为 hits_week/hits_month/hits。"""
+    out = []
+    soup = BeautifulSoup(html or "", "html.parser")
+    if panel and panel != "all":
+        board = soup.select_one('.tv-rank-board[data-panel="%s"]' % panel)
+        scope = board if board else soup
+    else:
+        scope = soup
+    if rank_by:
+        col = scope.select_one('.tv-rank-col[data-rank-by="%s"]' % rank_by)
+        items = col.select("a.tv-rank__item[href]") if col else []
+    else:
+        items = scope.select("a.tv-rank__item[href]")
+    seen = set()
+    for a in items:
+        href = a.get("href") or ""
+        m = re.search(r"/voddetail/(\d+)", href)
+        if not m:
+            continue
+        vid = m.group(1)
+        if vid in seen:
+            continue
+        seen.add(vid)
+        img = a.select_one("img")
+        pic = _https(img.get("data-tv-cover-original") or img.get("src") or "") if img else ""
+        t = a.select_one(".tv-rank__title")
+        name = t.get_text(strip=True) if t else (a.get("title") or "")
+        if _is_blocked(name):
+            continue
+        no = a.select_one(".tv-rank__no")
+        sub = a.select_one(".tv-rank__sub")
+        meta = a.select_one(".tv-rank__meta")
+        blurb = a.select_one(".tv-rank__blurb")
+        heat = a.select_one(".tv-rank__heat")
+        remark = ((no.get_text(strip=True) if no else "") + " " + (sub.get_text(strip=True) if sub else "")).strip()
+        out.append({
+            "vod_id": vid,
+            "vod_name": name,
+            "vod_pic": pic,
+            "vod_remarks": remark,
+            "vod_content": ((meta.get_text(" ", strip=True) if meta else "") + " " + (blurb.get_text(" ", strip=True) if blurb else "")).strip(),
+        })
+    return out
+
+
+def parse_rank_day(html):
+    """解析日榜页（无分类 panel，整页即一个榜单）。"""
+    return parse_rank(html)
+
+
 def parse_page_count(html):
     soup = BeautifulSoup(html or "", "html.parser")
     mx = 1
@@ -1822,7 +1895,7 @@ class Spider(BaseSpider):
         return self.http.get(_abs(path), referer=referer or HOST + "/")
 
     def homeContent(self, filter):
-        classes = [{"type_id": t, "type_name": n} for t, n in CATEGORIES]
+        classes = [{"type_id": t, "type_name": n} for t, n in NAV]
         cards = []
         try:
             cards = parse_cards(self._get("/"))
@@ -1830,7 +1903,9 @@ class Spider(BaseSpider):
             pass
         result = {"class": classes, "list": cards[:60]}
         if filter:
-            result["filters"] = FILTERS
+            flt = dict(FILTERS)
+            flt["rank"] = RANK_FILTERS
+            result["filters"] = flt
         return result
 
     def homeVideoContent(self):
@@ -1846,6 +1921,14 @@ class Spider(BaseSpider):
             page = 1
         tid = str(tid or "1").strip()
         extend = extend or {}
+        if tid == "rank":
+            panel = str(extend.get("class") or "all").strip() or "all"
+            rk = str(extend.get("by") or "hits_week").strip() or "hits_week"
+            if rk == "day":
+                cards = parse_rank_day(self._get("/label/rank_day.html"))
+            else:
+                cards = parse_rank(self._get("/label/rank.html"), panel=panel, rank_by=rk)
+            return {"list": cards, "page": 1, "pagecount": 1, "limit": 20, "total": 0}
         seg = "/vodshow/"
         by = str(extend.get("by") or "").strip()
         cls = str(extend.get("class") or "").strip()
