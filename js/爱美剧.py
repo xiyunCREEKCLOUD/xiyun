@@ -172,33 +172,44 @@ class Spider(BaseSpider):
 
     def _fetch(self, path, ttl=120, ref=""):
         url = _abs(path, self.host + "/")
-        parts = urllib.parse.urlsplit(url)
-        scope = (parts.netloc, parts.path.strip("/").split("/")[0])
         now = time.time()
         with self._lock:
             cached = self._cache.get(url)
             if ttl and cached and now - cached[0] < ttl:
                 return cached[1]
-            if now - self._blocked.get(scope, -1000) < 180:
-                raise IOError("该页面暂不可访问，稍后重试")
+            # 熔断粒度到单个 URL（不再按整个目录分组），且熔断期内若有旧缓存就复用，
+            # 绝不让页面因为一次偶发限流而变空。
+            if now < self._blocked.get(url, 0) and cached:
+                return cached[1]
         last = None
-        for attempt in range(3):
+        result = None
+        for attempt in range(4):
             try:
                 result = self._request(url, ref or self.host + "/")
+                with self._lock:
+                    self._blocked.pop(url, None)
                 break
             except urllib.error.HTTPError as error:
+                last = error
                 if error.code in (403, 429):
-                    with self._lock:
-                        self._blocked[scope] = now
-                raise
+                    time.sleep(0.5 * (attempt + 1))
+                    continue
+                if error.code >= 500:
+                    time.sleep(0.4 * (attempt + 1))
+                    continue
+                break
             except Exception as error:
                 last = error
-                time.sleep(0.3 * (attempt + 1))
-        else:
-            self._note(last)
-            raise last
+                time.sleep(0.4 * (attempt + 1))
+        if result is None:
+            with self._lock:
+                self._blocked[url] = time.time() + 45
+            self._note(last or IOError("empty response"))
+            if cached:
+                return cached[1]
+            raise last or IOError("empty response")
         with self._lock:
-            if len(self._cache) >= 80:
+            if len(self._cache) >= 120:
                 oldest = min(self._cache, key=lambda key: self._cache[key][0])
                 self._cache.pop(oldest, None)
             self._cache[url] = (now, result)
@@ -206,6 +217,23 @@ class Spider(BaseSpider):
 
     def _get(self, path, ref=""):
         return self._fetch(path, ttl=120, ref=ref)
+
+    def _home_html(self):
+        """首页多入口兜底：主入口失败/空数据时依次尝试备用入口。"""
+        candidates = ["/", "/index.html", "/?t=%d" % int(time.time())]
+        best = ""
+        for path in candidates:
+            try:
+                html = self._get(path)
+            except Exception as error:
+                self._note(error)
+                continue
+            if not html:
+                continue
+            best = html
+            if self._cards(html):
+                return html
+        return best
 
     # ---------- 解析 ----------
 
@@ -300,18 +328,40 @@ class Spider(BaseSpider):
         if thumb:
             remarks = _text(thumb)
 
-        # 选集：ul.stui-content__playlist a[href*="/play/"]
-        seen_ep, ep_list = set(), []
-        for a in soup.select('ul.stui-content__playlist a[href*="/play/"]'):
-            href = a.get("href") or ""
-            m = re.search(r"(/play/\d+-\d+-\d+\.html)", href)
-            if not m or m.group(1) in seen_ep:
+        # 线路名映射：下拉菜单 <a href="#playlistN">线路名</a>
+        source_names = {}
+        for a in soup.select('ul.dropdown-menu a[href^="#playlist"]'):
+            key = (a.get("href") or "")[1:]
+            label = _text(a)
+            if key and label:
+                source_names[key] = label
+
+        # 每个面板一个来源，按面板顺序输出线路（下拉里 playlist 顺序不固定）
+        froms, urls = [], []
+        panel_nodes = [p for p in soup.select("div[id^=playlist]")
+                       if re.fullmatch(r"playlist\d+", p.get("id") or "")]
+        if not panel_nodes:
+            panel_nodes = [soup]
+        for panel in panel_nodes:
+            pid = panel.get("id") or ""
+            eps, seen = [], set()
+            for a in panel.select('a[href*="/play/"]'):
+                href = a.get("href") or ""
+                mm = re.search(r"(/play/\d+-\d+-\d+\.html)", href)
+                if not mm or mm.group(1) in seen:
+                    continue
+                seen.add(mm.group(1))
+                ep_name = (a.get("title") or _text(a) or "播放").strip()
+                eps.append("%s$%s" % (ep_name, _abs(mm.group(1), self.host + "/")))
+            if not eps:
                 continue
-            seen_ep.add(m.group(1))
-            ep_name = (a.get("title") or _text(a) or "播放").strip()
-            ep_list.append("%s$%s" % (ep_name, _abs(m.group(1), self.host + "/")))
-        if not ep_list:
-            ep_list = ["播放$%s" % _abs("/play/%s-0-0.html" % vid, self.host + "/")]
+            froms.append(source_names.get(pid, pid or "云播资源"))
+            urls.append("#".join(eps))
+        if not urls:
+            froms = ["云播资源"]
+            urls = ["播放$%s" % _abs("/play/%s-0-0.html" % vid, self.host + "/")]
+        play_from = "$$$".join(froms)
+        play_url = "$$$".join(urls)
 
         return {
             "vod_id": vid,
@@ -325,8 +375,8 @@ class Spider(BaseSpider):
             "vod_type": category,
             "vod_score": score,
             "vod_content": content[:2000],
-            "vod_play_from": "云播资源",
-            "vod_play_url": "#".join(ep_list),
+            "vod_play_from": play_from,
+            "vod_play_url": play_url,
         }
 
     @staticmethod
@@ -342,11 +392,7 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         self.init("")
         classes = [{"type_id": t, "type_name": n} for t, n in CATEGORIES]
-        try:
-            root = self._get("/")
-        except Exception as error:
-            self._note(error)
-            root = ""
+        root = self._home_html()
         result = {"class": classes, "list": self._cards(root)[:60]}
         if filter:
             groups = self._filters()
@@ -355,11 +401,7 @@ class Spider(BaseSpider):
 
     def homeVideoContent(self):
         self.init("")
-        try:
-            return {"list": self._cards(self._get("/"))[:60]}
-        except Exception as error:
-            self._note(error)
-            return {"list": []}
+        return {"list": self._cards(self._home_html())[:60]}
 
     def categoryContent(self, tid, pg, filter, extend):
         self.init("")
