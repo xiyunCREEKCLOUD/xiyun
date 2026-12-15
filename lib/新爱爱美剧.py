@@ -53,9 +53,12 @@ TIMEOUT = 12
 # 首页/兜底分类（tid 来自导航 /vodshow/{tid}-----------.html）
 CATEGORIES = [
     ("1", "电影"), ("2", "连续剧"), ("126", "短剧"),
-    ("4", "动漫"), ("3", "综艺"), ("124", "福利"),
+    ("4", "动漫"), ("3", "综艺"),
 ]
 CATEGORY_NAMES = dict(CATEGORIES)
+# 屏蔽分类：不出现在导航，访问其内容直接返回空
+BLOCKED_TIDS = {"124"}
+BLOCKED_NAMES = {"福利"}
 
 
 class _Node(object):
@@ -346,6 +349,8 @@ class Spider(_BaseSpider):
             match = re.search(r"/vodshow/(\d+)-----------\.html", href)
             name = _text(link).strip()
             if match and name and match.group(1) not in seen:
+                if match.group(1) in BLOCKED_TIDS or name in BLOCKED_NAMES:
+                    continue
                 seen.add(match.group(1))
                 cats.append({"type_id": match.group(1), "type_name": name})
         if not cats:
@@ -459,7 +464,7 @@ class Spider(_BaseSpider):
         tid = str(tid)
         if tid.startswith("t_"):
             tid = tid[2:]
-        if not tid.isdigit():
+        if not tid.isdigit() or tid in BLOCKED_TIDS:
             return self._page_result([], page)
         state = (tid, tuple(sorted((str(k), str(v)) for k, v in _ext_dict(ext).items() if v)))
         url = self._list_url(tid, page, ext)
@@ -621,6 +626,8 @@ class Spider(_BaseSpider):
         vid = self._video_id(value)
         try:
             detail = self._detail(vid) if vid else None
+            if detail and detail.get("type_name") in BLOCKED_NAMES:
+                detail = None
             return {"list": [detail] if detail else []}
         except Exception as error:
             self._note(error)
