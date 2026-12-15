@@ -75,18 +75,7 @@
       "filterable": 1,
       "playerType": 2
     },
-     {
-      "key": "55影视12-14 ",
-      "name": "555 | 影视",
-      "type": 3,
-      "api": "./py/555影视",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-  {
+    {
       "key": "爱美剧",
       "name": "爱美剧 | 影视",
       "type": 3,
