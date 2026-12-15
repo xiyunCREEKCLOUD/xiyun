@@ -68,7 +68,7 @@
       "key": "多多影视.py.py",
       "name": "多多 | 影视",
       "type": 3,
-      "api": "./py/多多影视.py.py",
+      "api": "./js/多多影视.py.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
