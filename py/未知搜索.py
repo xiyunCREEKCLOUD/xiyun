@@ -677,53 +677,163 @@ class Spider(_BaseSpider):
                     return target
         return ""
 
-    def _resolve_page(self, url):
-        """解析第三方播放页的 player_aaaa / 直链；返回 (play_url, need_parse)。"""
+    # 各类第三方播放页里承载媒体地址的 JS 变量名（按命中优先级排列）
+    _MEDIA_VARS = (
+        "player_aaaa", "player_data", "player_config", "play_config",
+        "main", "url", "video_url", "playurl", "play_url", "m3u8", "video", "src",
+    )
+
+    def _extract_media(self, html_text, base):
+        """从任意页面 HTML 中提取媒体直链；返回绝对 url 或 ''。集中所有常见写法。"""
+        if not html_text:
+            return ""
+        # 1) JSON 形式（player_aaaa / player_data 等），含 encrypt 解密
+        for marker in ("player_aaaa", "player_data", "player_config", "play_config"):
+            obj = _json_object_after(html_text, marker)
+            if not obj:
+                continue
+            try:
+                value = obj.get("url") or obj.get("link") or obj.get("playUrl") or ""
+                encrypt = str(obj.get("encrypt", "0"))
+                if encrypt == "1":
+                    value = urllib.parse.unquote(value)
+                elif encrypt == "2":
+                    try:
+                        value = urllib.parse.unquote(base64.b64decode(value).decode("utf-8"))
+                    except Exception:
+                        pass
+                value = str(value).replace("\\/", "/")
+                if value and self.isVideoFormat(value):
+                    return _abs_url(value, base)
+            except Exception as exc:
+                self._note("media json", exc)
+        # 2) JS 变量赋值：var/const/let + 变量名 = "地址"（地址含 m3u8/mp4）
+        media_pat = r"[^" + "\x27\"" + r"]*?(?:\.m3u8|\.mp4)[^" + "\x27\"" + r"]*"
+        for name in self._MEDIA_VARS:
+            for quote in ("\"", "\x27"):
+                pat = r"(?:var|const|let)\s+" + re.escape(name) + r"\s*=\s*" + quote + "(" + media_pat + ")" + quote
+                match = re.search(pat, html_text, re.I)
+                if match:
+                    value = unescape(match.group(1)).replace("\\/", "/")
+                    return _abs_url(value, base)
+        # 3) <video>/<source src>，以及 data-* 里的直链
+        for pat in (r"<(?:video|source)[^>]+src=[\"\x27]([^\"\x27]+)[\"\x27]",
+                    r"data-(?:url|video|src)=[\"\x27]([^\"\x27]+)[\"\x27]"):
+            match = re.search(pat, html_text, re.I)
+            if match and self.isVideoFormat(match.group(1)):
+                return _abs_url(unescape(match.group(1)), base)
+        # 4) 内联 m3u8 / mp4（绝对或相对）
+        for pat in (r"https?://[^\s\"\'<>\\]+\.m3u8[^\s\"\'<>\\]*",
+                    r"(?:https?:)?//[^\s\"\'<>\\]+\.m3u8[^\s\"\'<>\\]*",
+                    r"/[^\s\"\'<>\\]+\.m3u8[^\s\"\'<>\\]*",
+                    r"https?://[^\s\"\'<>\\]+\.mp4[^\s\"\'<>\\]*"):
+            match = re.search(pat, html_text, re.I)
+            if match:
+                return _abs_url(unescape(match.group(0)), base)
+        return ""
+
+    def _resolve_page(self, url, _depth=0):
+        """多轮解析第三方页：JSON / JS变量 / 分集页 / iframe / 落地页 / maccms API。
+        返回 (play_url, need_parse)。"""
+        if _depth > 4:
+            return url, 1
         html_text = self._fetch(url, ttl=180)
         if not html_text:
             return url, 1
-        obj = _json_object_after(html_text, "player_aaaa") or _json_object_after(html_text, "player_data")
-        # 详情/列表页没有 player_aaaa，跟进第一个分集链接
-        if not obj:
-            next_url = self._first_episode(html_text, url)
-            if next_url and next_url != url:
-                html_text = self._fetch(next_url, ttl=180) or html_text
-                obj = _json_object_after(html_text, "player_aaaa") or _json_object_after(html_text, "player_data")
+
+        # 当前页直接出直链
+        direct = self._extract_media(html_text, url)
+        if direct:
+            return direct, 0
+
+        # player_aaaa 里的 url 若是落地页（非媒体），跟进
+        obj = (_json_object_after(html_text, "player_aaaa")
+               or _json_object_after(html_text, "player_data"))
+        landing = ""
         if obj:
             try:
-                play_url = obj.get("url") or obj.get("link") or ""
+                cand = str(obj.get("url") or obj.get("link") or "").replace("\\/", "/")
                 encrypt = str(obj.get("encrypt", "0"))
                 if encrypt == "1":
-                    play_url = urllib.parse.unquote(play_url)
+                    cand = urllib.parse.unquote(cand)
                 elif encrypt == "2":
-                    try:
-                        play_url = urllib.parse.unquote(base64.b64decode(play_url).decode("utf-8"))
-                    except Exception:
-                        pass
-                if play_url:
-                    if self.isVideoFormat(play_url):
-                        return play_url, 0
-                    # 分享落地页再取一次 main / 内联 m3u8
-                    share = self._fetch(play_url, ttl=180)
-                    if share:
-                        direct = re.search(r'var\s+main\s*=\s*"([^"]+\.m3u8[^"]*)"', share)
-                        if not direct:
-                            direct = re.search(r'var\s+main\s*=\s*\x27([^\x27]+\.m3u8[^\x27]*)\x27', share)
-                        if not direct:
-                            found = re.search(r'https?://[^\s\"\'<>]+\.m3u8[^\s\"\'<>]*', share)
-                            direct = found
-                        if direct:
-                            return _abs_url(unescape(direct.group(1)), play_url), 0
-                    return play_url, 1
-            except Exception as exc:
-                self._note("resolve json", exc)
-        # 页面内联直链
-        for pattern in (r"https?://[^\s\"'<>]+\.m3u8[^\s\"'<>]*",
-                        r"https?://[^\s\"'<>]+\.mp4[^\s\"'<>]*"):
-            found = re.search(pattern, html_text)
-            if found:
-                return unescape(found.group(0)), 0
+                    cand = urllib.parse.unquote(base64.b64decode(cand).decode("utf-8"))
+                if cand.startswith("http"):
+                    landing = cand
+            except Exception:
+                pass
+
+        # 跟进顺序：分集页 → iframe → 落地页
+        following = []
+        ep = self._first_episode(html_text, url)
+        if ep and ep != url:
+            following.append(ep)
+        for pat in (r"<iframe[^>]+src=[\"\x27]([^\"\x27]+)[\"\x27]",
+                    r"<frame[^>]+src=[\"\x27]([^\"\x27]+)[\"\x27]"):
+            m = re.search(pat, html_text, re.I)
+            if m:
+                following.append(_abs_url(unescape(m.group(1)), url))
+        if landing:
+            following.append(landing)
+
+        visited = {url}
+        for next_url in following:
+            if not next_url or next_url in visited:
+                continue
+            visited.add(next_url)
+            nxt = self._fetch(next_url, ttl=180)
+            if not nxt:
+                continue
+            direct = self._extract_media(nxt, next_url)
+            if direct:
+                return direct, 0
+            # 下一层（例如 detail → 分集页 → share 落地页）
+            deeper, need = self._resolve_page(next_url, _depth + 1)
+            if not need and deeper and deeper != next_url:
+                return deeper, 0
+
+        # maccms API 兜底：从域名推导 api.php/provide/vod，用 URL 里的数字 id 查询
+        api_direct = self._maccms_api(url)
+        if api_direct:
+            return api_direct, 0
         return url, 1
+
+    def _maccms_api(self, url):
+        """maccms 站兜底：api.php/provide/vod/?ac=detail&ids=<id> 取 vod_play_url。"""
+        try:
+            parts = urllib.parse.urlsplit(url)
+            if not parts.netloc:
+                return ""
+            ids = ""
+            for pat in (r"[?&](?:vod_)?id=(\d+)", r"/(?:id|play)/(\d+)", r"vod_id=(\d+)", r"(\d+)\.html"):
+                m = re.search(pat, url, re.I)
+                if m:
+                    ids = m.group(1)
+                    break
+            if not ids:
+                return ""
+            base = "%s://%s" % (parts.scheme or "http", parts.netloc)
+            for api in (base + "/api.php/provide/vod/?ac=detail&ids=" + ids,
+                        base + "/api.php/provide/vod?ac=detail&ids=" + ids):
+                text = self._fetch(api, ttl=300)
+                if not text or "closed" in text.lower() or len(text) < 40:
+                    continue
+                try:
+                    data = json.loads(text)
+                    videos = (data.get("list") or []) if isinstance(data, dict) else []
+                    if not videos:
+                        continue
+                    play_url = str(videos[0].get("vod_play_url") or "")
+                    # 取第一段：$ 后是地址，# 分隔集
+                    first = play_url.split("#", 1)[0]
+                    addr = first.split("$", 1)[-1]
+                    if self.isVideoFormat(addr):
+                        return _abs_url(unescape(addr), api)
+                except Exception:
+                    continue
+        except Exception as exc:
+            self._note("maccms api", exc)
+        return ""
 
     def _flatten_m3u8(self, url, referer=""):
         """把 master playlist 展开为第一个子 m3u8 绝对地址（部分内核不解析嵌套 playlist）。
