@@ -61,6 +61,27 @@ def _abs_url(url, base=SITE):
         return url or ""
 
 
+def _ext_dict(value):
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str) and value.strip():
+        try:
+            result = json.loads(value)
+            if isinstance(result, dict):
+                return result
+        except (ValueError, TypeError):
+            return dict(urllib.parse.parse_qsl(value, keep_blank_values=True))
+    return {}
+
+
+def _http_url(value):
+    try:
+        parts = urllib.parse.urlsplit(str(value))
+        return parts.scheme.lower() in ("http", "https") and bool(parts.netloc)
+    except ValueError:
+        return False
+
+
 def _pick_image(value):
     if isinstance(value, list):
         for item in value:
@@ -227,11 +248,16 @@ def _decode_data(text):
 
 
 class Spider(_BaseSpider):
+    VERSION = "未知搜索 v1.0"
+
     def __init__(self):
-        try:
-            super().__init__()
-        except Exception:
-            pass
+        if _BaseSpider is not object:
+            try:
+                _BaseSpider.__init__(self)
+            except Exception:
+                pass
+        self.host = SITE
+        self.inited = False
         self._opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
@@ -322,10 +348,19 @@ class Spider(_BaseSpider):
     # ------------------------------------------------------------- interface
 
     def getName(self):
-        return SITE_NAME
+        return SITE_NAME + "┃[py]"
 
-    def init(self):
-        pass
+    def init(self, extend=""):
+        if self.inited:
+            return
+        config = _ext_dict(extend)
+        address = str(config.get("host") or "")
+        if not address and isinstance(extend, str) and _http_url(extend):
+            address = extend
+        if _http_url(address):
+            parts = urllib.parse.urlsplit(address)
+            self.host = urllib.parse.urlunsplit((parts.scheme, parts.netloc, "", "", ""))
+        self.inited = True
 
     def isVideoFormat(self, url):
         return bool(re.search(r"\.(m3u8|mp4|mkv|avi|flv|ts|wmv)(\?|$)", str(url), re.I))
@@ -422,14 +457,44 @@ class Spider(_BaseSpider):
 
     # --------------------------------------------------------------- content
 
+    # 网站番组日历的真实维度：年份 × 季度
+    YEARS = ["2026", "2025"]
+    SEASONS = [("winter", "冬季"), ("spring", "春季"),
+               ("summer", "夏季"), ("autumn", "秋季")]
+
+    def _categories(self):
+        """按网站结构生成导航：年份新番 + 热门推荐。"""
+        cats = [{"type_id": "rec", "type_name": "热门推荐"}]
+        for year in self.YEARS:
+            cats.append({"type_id": year, "type_name": year + "新番"})
+        return cats
+
+    def _filters(self, tid):
+        """对应网站日历的季度筛选（年份已作为导航分类）。"""
+        season_values = [{"n": "全部", "v": ""}]
+        season_values += [{"n": name, "v": key} for key, name in self.SEASONS]
+        return [{"key": "season", "name": "季度", "value": season_values}]
+
+    def _current_season(self):
+        month = time.localtime().tm_mon
+        return {1: "winter", 2: "winter", 3: "winter",
+                4: "spring", 5: "spring", 6: "spring",
+                7: "summer", 8: "summer", 9: "summer",
+                10: "autumn", 11: "autumn", 12: "autumn"}[month]
+
     def homeContent(self, filter):
-        result = {"class": [], "list": []}
+        self.init("")
+        result = {"class": self._categories(), "list": []}
         try:
-            result["class"] = [
-                {"type_id": "0", "type_name": "新番日历"},
-                {"type_id": "1", "type_name": "热门推荐"},
-            ]
             result["list"] = self._calendar()[:24]
+            if filter:
+                groups = {}
+                for cat in result["class"]:
+                    values = self._filters(cat["type_id"])
+                    if values:
+                        groups[cat["type_id"]] = values
+                if groups:
+                    result["filters"] = groups
         except Exception as exc:
             self._note("homeContent", exc)
         return result
@@ -447,18 +512,18 @@ class Spider(_BaseSpider):
         try:
             extend = extend or {}
             tid = str(tid)
-            if tid == "0":
-                year = extend.get("year")
-                season = extend.get("season")
-                videos = self._calendar(year, season)
-            elif tid == "1":
+            limit = 24
+            if tid == "rec":
                 data = self._api("/")
                 videos = [self._video_from_query(t) for t in (data.get("recommendation") or [])]
                 if not videos:
                     videos = self._calendar()
+            elif tid in self.YEARS:
+                year = extend.get("year") or tid
+                season = extend.get("season") or self._current_season()
+                videos = self._calendar(year, season)
             else:
                 videos = self._calendar()
-            limit = 24
             start = (max(1, int(pg or 1)) - 1) * limit
             page = videos[start:start + limit]
             result["list"] = page
