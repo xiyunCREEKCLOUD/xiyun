@@ -725,14 +725,13 @@ class Spider(_BaseSpider):
                 return unescape(found.group(0)), 0
         return url, 1
 
-    def _flatten_m3u8(self, url):
+    def _flatten_m3u8(self, url, referer=""):
         """把 master playlist 展开为第一个子 m3u8 绝对地址（部分内核不解析嵌套 playlist）。
         仅当内容确为 master（含 #EXT-X-STREAM-INF）时展开；普通/加密 m3u8 原样返回。"""
         try:
             if not re.search(r"\.m3u8(\?|$)", url, re.I):
                 return url
-            parts = urllib.parse.urlsplit(url)
-            ref = "%s://%s/" % (parts.scheme or "https", parts.netloc)
+            ref = referer or self._ref_for(url)
             text = self._fetch(url, ttl=300, headers={"User-Agent": UA, "Referer": ref}) or ""
             if "#EXT-X-STREAM-INF" in text:
                 for line in text.splitlines():
@@ -744,6 +743,17 @@ class Spider(_BaseSpider):
         except Exception as exc:
             self._note("flatten m3u8", exc)
         return url
+
+    def _ref_for(self, source_url):
+        """生成 Referer：用来源站域名（模板 self.host 语义）。
+        来源站 CDN 通常要求 Referer 指向它自己（如饭搭子要求 fdzys.com）。"""
+        try:
+            parts = urllib.parse.urlsplit(source_url or "")
+            if parts.netloc:
+                return "%s://%s/" % (parts.scheme or "https", parts.netloc)
+        except Exception:
+            pass
+        return ""
 
     def _finish_play(self, url, referer=""):
         """按 TVBox / OK影视 通用契约组播放结果；直链用 url 字段。"""
@@ -771,10 +781,9 @@ class Spider(_BaseSpider):
         if not raw:
             return {"parse": 0, "jx": 0, "url": "", "playUrl": "", "header": {}}
         if self.isVideoFormat(raw):
-            raw = self._flatten_m3u8(raw)
-            parts = urllib.parse.urlsplit(raw)
-            ref = "%s://%s/" % (parts.scheme or "https", parts.netloc) if parts.netloc else ""
-            return self._finish_play(raw, ref)
+            raw_ref = self._ref_for(raw)
+            raw = self._flatten_m3u8(raw, raw_ref)
+            return self._finish_play(raw, raw_ref)
 
         result = {"parse": 1, "jx": 0, "url": raw, "playUrl": raw, "header": {"User-Agent": UA}}
         try:
@@ -794,12 +803,12 @@ class Spider(_BaseSpider):
                         continue
             if not need_parse and target:
                 # 展开 master playlist 到子 m3u8（部分内核不解析嵌套列表 → 一直转圈）
-                target = self._flatten_m3u8(target)
-                # 参照模板：Referer 必须是直链自身的域名（加密 m3u8 的相对 key 依赖同源 Referer），
-                # 不能用第三方详情页域名，否则播放器拿到 m3u8 却取不到 key → 有响应但播不出来。
-                parts = urllib.parse.urlsplit(target)
-                ref = "%s://%s/" % (parts.scheme or "https", parts.netloc) if parts.netloc else ""
-                return self._finish_play(target, ref)
+                source_ref = self._ref_for(raw)
+                target = self._flatten_m3u8(target, source_ref)
+                # Referer 用来源站（raw 详情页）域名：
+                # 饭搭子 v4.ppqrrs.com 的 CDN 要求 Referer=fdzys.com，用直链同源反而超时；
+                # 番茄 xluuss 两种都接受。模板的 self.host 也是"来源站"语义。
+                return self._finish_play(target, source_ref)
             result["url"] = target
             result["playUrl"] = target
         except Exception as exc:
