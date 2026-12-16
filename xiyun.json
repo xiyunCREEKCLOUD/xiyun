@@ -1,5 +1,5 @@
 {
-  "spider": "./xiyun1215.jar",
+  "spider": "./xiyun1216.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
    "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
@@ -60,6 +60,39 @@
       "name": "HG | 影视",
       "type": 3,
       "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/js/HG%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+      {
+      "key": "VS.py",
+      "name": "VS | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%5B%E5%BD%B1%5DVS%E5%BD%B1%E9%99%A2.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+   {
+      "key": "vidhub.py",
+      "name": "vidhub | 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%5B%E5%BD%B1%5Dvidhub.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+    {
+      "key": "磁力熊 .py",
+      "name": "磁力熊 | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%E7%A3%81%E5%8A%9B%E7%86%8A.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
