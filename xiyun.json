@@ -1766,7 +1766,7 @@
     }
   ],
   "lives": [
-  {
+    {
             "name": "溪云直播",
             "type": 0,
             "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/live-tenfeitest.txt",
@@ -1775,7 +1775,23 @@
             "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
             "logo": "https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
             "ua": "okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"
-        }
+        },
+ {
+      "name": "央卫",
+      "type": 0,
+      "url": "http://129.204.52.87:1800",
+      "timeout": 10,
+      "changeable": 1,
+      "playerType": 2
+    },
+    {
+      "name": "聚合",
+      "type": 0,
+      "url": "http://45.192.97.170:5211/801210",
+      "timeout": 10,
+      "changeable": 1,
+      "playerType": 2
+    }
   ],
   "parses": [
     {
