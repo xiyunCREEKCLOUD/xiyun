@@ -767,18 +767,7 @@
       "playerType": 2
     },
 
- {
-      "key": "IK",
-      "name": "爱坤| 免扫4K",
-      "type": 3,
-      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/ik4k%E6%97%8B%E8%BD%AC%E7%9B%BE.py",
-      "searchable": 1,
-      "changeable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "playerType": 2
-    },
-   {
+    {
       "key": "kaifei4k",
       "name": "kaifei4k| 免扫4K",
       "type": 3,
