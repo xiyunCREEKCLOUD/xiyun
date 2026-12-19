@@ -1,9 +1,9 @@
 {
-  "spider": "./xiyun1216.jar",
+  "spider": "./xiyun1218.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
    "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
-  "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/Creek Cloud_3507485b5e251.png",
+  "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/溪云_像素复古_59a5618a0022e.gif",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
    {
@@ -121,6 +121,62 @@
       "filterable": 1,
       "playerType": 2
     },
+   {
+      "key": "joyfulday",
+      "name": "joyfulday | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/joyfulday.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    }, 
+     {
+      "key": "爱影视界",
+      "name": "爱影 | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%E7%88%B1%E5%BD%B1%E8%A7%86%E7%95%8C.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+   {
+      "key": "微光",
+      "name": "微光 | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%E5%BE%AE%E5%85%89.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+   {
+      "key": "微光",
+      "name": "微光 | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%E5%BE%AE%E5%85%89.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+   {
+      "key": "爱追剧",
+      "name": "爱追剧 | 影视",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/%E7%88%B1%E8%BF%BD%E5%89%A7.js",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
     {
       "key": "大白熊影视.py",
       "name": "大白熊 | 影视",
@@ -699,6 +755,41 @@
       },
       "timeout": 60
     },
+ {
+      "key": "移动",
+      "name": "移动| 免扫4K",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/yidong4k.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
+ {
+      "key": "IK",
+      "name": "爱坤| 免扫4K",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/ik4k%E6%97%8B%E8%BD%AC%E7%9B%BE.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+   {
+      "key": "kaifei4k",
+      "name": "kaifei4k| 免扫4K",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/kaifei4k_enc.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+
    {
       "key": "珀末.py",
       "name": "珀末 | 免扫4K",
