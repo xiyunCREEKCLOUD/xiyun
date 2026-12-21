@@ -1,5 +1,5 @@
 {
-  "spider": "./xiyun1218.jar",
+  "spider": "./xiyun122.jar",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
    "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
@@ -357,9 +357,9 @@
       "type": 3,
       "api": "csp_Duboku"
     },
-    {
+   {
       "key": "瓜子影视",
-      "name": "瓜子 | 影视",
+      "name": "瓜子 |  影视",
       "type": 3,
       "api": "csp_Gz360",
       "ext": {
@@ -760,6 +760,17 @@
       "name": "新移动| 免扫4K",
       "type": 3,
       "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/yidong4k.py",
+      "searchable": 1,
+      "changeable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+  {
+      "key": "4K",
+      "name": "光影| 免扫4K",
+      "type": 3,
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/lib/ysbox.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
