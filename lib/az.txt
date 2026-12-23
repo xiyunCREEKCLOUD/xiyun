@@ -1,1 +1,1 @@
-{"domain":"http://vip1.hzhcbkj.cn","enabled":true}
+{"domain":"https://vip1.hzhcbkj.cn","enabled":true}
