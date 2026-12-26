@@ -1,5 +1,5 @@
 {
-  "spider": "./xiyun1225.png",
+  "spider": "./xiyun1226.png;md5;8ba9a4e40e9402627b7ac5b2f3a58f53",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
    "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
@@ -15,7 +15,7 @@
     },
     {
       "key": "配置中心",
-      "name": "配置  | 中心",
+      "name": "配置  |  中心",
       "type": 3,
       "api": "csp_Config",
       "searchable": 0,
