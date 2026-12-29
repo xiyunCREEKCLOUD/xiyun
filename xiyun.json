@@ -1686,7 +1686,7 @@
     },
     {
       "key": "听友听书",
-      "name": "听友 • 听书",
+      "name": "听友 | 听书",
       "type": 3,
       "api": "csp_TingTingyou",
       "searchable": 1,
@@ -1707,7 +1707,7 @@
     },
     {
       "key": "堇夏听书",
-      "name": "堇夏  | 听书",
+      "name": "堇夏  |  听书",
       "type": 3,
       "api": "csp_TingJinxia",
       "searchable": 1,
@@ -1720,7 +1720,7 @@
     },
     {
       "key": "博看听书",
-      "name": "博看  | 听书",
+      "name": "博看  |  听书",
       "type": 3,
       "api": "csp_TingBokan",
       "searchable": 1,
@@ -1732,7 +1732,7 @@
     },
     {
       "key": "戏曲多多",
-      "name": "戏曲  | 多多",
+      "name": "戏曲  |  多多",
       "type": 3,
       "api": "csp_AppLY",
       "searchable": 0,
@@ -1744,7 +1744,7 @@
     },
     {
       "key": "兔小贝",
-      "name": "兔小贝 | 儿童",
+      "name": "兔小贝 |  儿童",
       "type": 3,
       "api": "csp_TuXiaoBei",
       "searchable": 1,
@@ -1757,7 +1757,7 @@
     },
     {
       "key": "贝乐虎",
-      "name": "贝乐虎 | 儿童",
+      "name": "贝乐虎 |  儿童",
       "type": 3,
       "api": "csp_BeiLeHu",
       "searchable": 1,
@@ -1770,7 +1770,7 @@
     },
     {
       "key": "哔哩哔哩音乐",
-      "name": "哔哩 |• 音乐",
+      "name": "哔哩 |  音乐",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1804,7 +1804,7 @@
     },
     {
       "key": "哔哩哔哩相声",
-      "name": "哔哩  | 相声",
+      "name": "哔哩  |  相声",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1855,7 +1855,7 @@
     },
     {
       "key": "少儿教育",
-      "name": "少儿 | 教育",
+      "name": "少儿 |  教育",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1872,7 +1872,7 @@
     },
     {
       "key": "小学课堂",
-      "name": "小学 | 课堂",
+      "name": "小学 |  课堂",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1889,7 +1889,7 @@
     },
     {
       "key": "初中课堂",
-      "name": "初中  | 课堂",
+      "name": "初中  |  课堂",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1906,7 +1906,7 @@
     },
     {
       "key": "高中课堂",
-      "name": "高中  |课堂",
+      "name": "高中  | 课堂",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1923,7 +1923,7 @@
     },
     {
       "key": "急救教学",
-      "name": "急救 | 教学",
+      "name": "急救 |  教学",
       "type": 3,
       "api": "csp_FirstAid",
       "searchable": 0,
@@ -1937,7 +1937,7 @@
     },
     {
       "key": "养生堂",
-      "name": "养生 | 知识",
+      "name": "养生 |  知识",
       "type": 3,
       "api": "csp_YST",
       "searchable": 0,
