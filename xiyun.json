@@ -788,10 +788,10 @@
       "playerType": 2
     },
  {
-      "key": "绮梦星河4k.py",
-      "name": "绮梦星河  | 免扫4K",
+      "key": "椰子4k.py",
+      "name": "椰子 | 免扫4K",
       "type": 3,
-      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/py/qmxh4k_noad_plain.py",
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/py/%E6%A4%B0%E5%AD%904K%E7%89%88_%E5%8E%BB%E5%B9%BF%E5%91%8A.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
