@@ -1,7 +1,7 @@
 {
   "spider": "./xiyun01.02-1.png;md5;05d96f3ed694b73236af3035516130fe",
   "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
-   "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
+  "warningText": "免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用",
   "notice": "【免费仅限测试用，请勿演示贩卖购买！提示:\n📢接口软件永远免费\n📢长期维护切勿贩卖请勿单独使用】",
   "logo": "https://pic2.ziyuan.wang/user/xiyun/2026/12/溪云_像素复古_59a5618a0022e.gif",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
@@ -1985,9 +1985,9 @@
       "changeable": 0,
       "timeout": 60
     }
-    ],
+  ],
   "lives": [
-    {
+     {
             "name": "溪云直播",
             "type": 0,
             "url": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/live-tenfeitest.txt",
@@ -2025,7 +2025,6 @@
       "type": 1,
       "url": "http://127.0.0.1:9978/proxy?do=jxp&url="
     },
-
     {
       "name": "虾米",
       "type": 0,
