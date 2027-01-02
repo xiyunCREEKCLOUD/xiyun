@@ -1,6 +1,6 @@
 # coding=utf-8
 # !/usr/bin/python
-# QQ群：807916734 @Dc
+# QQ群：1139944964 @Dc
 import time
 import requests
 import json
