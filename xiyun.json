@@ -15,7 +15,7 @@
     },
     {
       "key": "配置中心",
-      "name": "配置  |  中心",
+      "name": "配置中心  |  元旦快乐"",
       "type": 3,
       "api": "csp_Config",
       "searchable": 0,
@@ -391,7 +391,7 @@
       "name": "瓜子|  备用",
       "key": "Guazi",
       "type": 3,
-     "jar": "./lib/20d9be9e-6e7e-4810-b28a-5be787f56862.png",
+     "jar": "./lib/10cb3c2a-a527-48fd-8d88-7710800f29c6.png",
       "api": "csp_GuaziAmns",
       "searchable": 1,
       "quickSearch": 1,
@@ -1948,20 +1948,44 @@
         "ratio": 1.618
       }
     },
+    {
+      "key": "小霸王本地",
+      "name": "小霸王 | 游戏(推荐默壳)",
+      "type": 3,
+      "api": "csp_AppXBW",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 0.75
+      },
+      "timeout": 60
+    },
      {
       "key": "央视.py",
-      "name": "猎手 | 影视",
+      "name": "央视 | 栏目",
       "type": 3,
-      "api": "",
+      "api": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/py/%E5%A4%AE%E8%A7%86.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "playerType": 2
+    },
+   {
+      "key": "汽车之家",
+      "name": "汽车之家 | 视频",
+      "type": 3,
+      "api": "csp_AppCarHome",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 0,
+      "timeout": 60
     }
-
-   https://v4.gh-proxy.org/https://raw.githubusercontent.com/xiyunCREEKCLOUD/xiyun/refs/heads/main/py/%E5%A4%AE%E8%A7%86.py
-      ],
+    ],
   "lives": [
     {
             "name": "溪云直播",
